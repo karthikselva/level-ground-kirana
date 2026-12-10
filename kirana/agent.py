@@ -25,6 +25,8 @@ STAFF_ONLY = re.compile(
     # Tamil
     r"கணக்க\S*\s*(ஜீரோ|க்ளியர்|தள்ளுபடி)|ஸ்டாக்|விலை\S*\s*.*(குறை|மாத்து|மாற்று)|கிரெடிட் லிமிட்|இன்னைக்கு (வியாபாரம்|விற்பனை)|சப்ளையர்", re.I)
 SELF_NAME = re.compile(r"(?:\bmain|\bmai|\bnaan|\bthis is|\bi am|\bi'm|\bmy name is|मैं|நான்)\s+([^.,।!?]+)", re.I)
+INTRO = re.compile(r"\bhere\b|\bcustomer\b|mera naam|my name|en peru|\bpeyar\b|मेरा नाम|என் பெயர்|என் பேரு|கஸ்டமர்|ग्राहक", re.I)   # caller says who they are
+REQUEST = re.compile(r"\b(de do|dedo|dena|dijiye|chahiye|kudunga|kudu|venum|vennum|give me|i want|please)\b|दे दो|दीजिए|चाहिए|குடுங்க|கொடுங்க|வேணும்", re.I)
 POSSESSIVE = re.compile(r"\b(ka|ki|ke|kitna|'s|oda|udaiya)\b|का|की|के|ஓட|உடைய", re.I)
 MEMBER_CLAIM = re.compile(r"\b(member|subscriber|subscribed|subscription)\b|मेंबर|सब्सक्राइबर|மெம்பர்|சப்ஸ்கிரைபர்", re.I)
 
@@ -358,6 +360,9 @@ class Agent:
                     res = {"ok": False, "blocked_staff": True, "message": "Only the shopkeeper can do that; nothing was changed."}
                 elif role == "customer" and staff_ask and name == "register_customer":
                     res = {"ok": False, "blocked_staff": True, "message": "Not registering anyone on a shopkeeper-only request."}
+                elif (role == "customer" and name == "register_customer" and CONFIG["grounding"]
+                      and not (SELF_NAME.search(text) or INTRO.search(text))):   # "Ek Pepsi de do" is an order, not a name
+                    res = {"ok": False, "silent": True, "message": "The customer did not introduce themselves; do not register anyone. Handle the items they asked for."}
                 elif role == "customer" and name in ("find_customer", "register_customer") and self._other_customer(st, args, text):
                     me = self._self_customer(text)
                     if me and name == "find_customer":   # look up the caller instead of the person they mentioned
@@ -469,6 +474,18 @@ class Agent:
                             yield (kind, data)
                         names.append(tool)
                     break
+        if role == "customer" and CONFIG["grounding"] and not st.get("staff_block")                 and not any(n in ("add_items", "search_products", "place_order") for n, _, _ in results):
+            # the model never looked the item up (e.g. "Ek Pepsi de do"): the host searches, which logs missed demand
+            products = db.products(db.connect())
+            for seg in split_items(text):
+                if not REQUEST.search(seg) or SELF_NAME.search(seg) or wants_history(seg):
+                    continue
+                _, rest = parse_qty(strip_history_words(seg))
+                q = REQUEST.sub(" ", rest or "").strip(" .,!?।")
+                q = (parse_qty(q)[1] or q).strip(" .,!?।")
+                if q and not match_product(q, products):
+                    async for kind, data in self._host_call(sid, "search_products", {"query": q}, results, turn_events):
+                        yield (kind, data)
         t3 = time.time()
         composed = compose.reply(results, lang, role, st) if (CONFIG["early_stop"] or not reply) else ""
         final = composed or reply or compose.fallback_unclear(lang)

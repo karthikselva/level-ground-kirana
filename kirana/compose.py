@@ -127,7 +127,7 @@ def reply(results, lang, role, st) -> str:
             out.append(t["privacy"]); continue
         if r.get("privacy_note"):
             out.append(t["privacy"])
-        if r.get("blocked_staff"):
+        if r.get("blocked_staff") or r.get("silent"):
             continue
         if n in ("find_customer", "register_customer"):
             if known and (greeted or not r.get("ok")):
@@ -159,7 +159,7 @@ def reply(results, lang, role, st) -> str:
                     if alt:
                         out.append(t["oos"].format(item=x["query"], alt=name(alt["sku"], lang), price=alt["price"]))
                     else:
-                        out.append(t["missing"].format(item=x["query"]))
+                        out.append(t["missing"].format(item=(__import__("kirana.lang", fromlist=["parse_qty"]).parse_qty(x["query"])[1] or x["query"]).title()))
             tried = any(m == "place_order" for m, _, _ in results)
             if not placed and r["cart_total"] > 0:
                 out.append(t["total"].format(total=r["cart_total"]))
@@ -203,7 +203,9 @@ def reply(results, lang, role, st) -> str:
                 m0 = r["matches"][0]
                 out.append(f"{name(m0['sku'], lang)}: ₹{m0['price']}" + (" ✓" if m0["stock"] > 0 else " ✗"))
             else:
-                out.append(t["missing"].format(item=args.get("query", "")))
+                from .lang import parse_qty
+                q = args.get("query", "")
+                out.append(t["missing"].format(item=(parse_qty(q)[1] or q).title()))
         elif n == "get_purchase_history" and r.get("ok") and r.get("items") and not any(x[0] == "add_items" for x in results):
             out.append(f"{name(r['items'][0]['sku'], lang)} ({r['items'][0]['date']})")
     if all(n in ("find_customer", "register_customer", "get_purchase_history") for n, _, _ in results) and any(r.get("ok") for _, _, r in results):
