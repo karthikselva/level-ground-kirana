@@ -494,7 +494,7 @@ def build():
         with gr.Tab("📞 Customer call"):
             sid = gr.State(); ev = gr.State([]); turns = gr.State([])
             with gr.Row():
-                with gr.Column(scale=4):
+                with gr.Column(scale=3):
                     lang = gr.Radio(LANGS, value="Hinglish", label="Language")
                     caller = gr.Dropdown(caller_choices(), value="", label="📞 Calling as (caller ID)")
                     chat = gr.Chatbot(height=460, label="📞 Calling Lakshmi Akka Store…")
@@ -516,14 +516,15 @@ def build():
                                  ["அக்கா, நான் லட்சுமி. ரெண்டு மேகி, ஒரு பால், அப்புறம் போன தடவை வாங்கின பிஸ்கட் குடுங்க."],
                                  ["Hi, this is Priya. Two Maggi and one milk please."], ["Amul Kool hai kya?"]], [txt], label="Demo lines")
                 with gr.Column(scale=3):
-                    gr.Markdown("### 🏪 Shop shelf")
                     _si, _so = shelf_md()
-                    shelf_in = gr.Markdown(_si, height=520)
-                    shelf_out = gr.Markdown(_so)
-                with gr.Column(scale=3):
-                    gr.Markdown("### MCP tool calls (live)")
-                    trace = gr.Markdown("_No tool calls yet._", height=520)
-                    bill = gr.Markdown("_No bill yet._")
+                    with gr.Tabs():
+                        with gr.Tab("✅ In stock"):
+                            shelf_in = gr.Markdown(_si, height=560)
+                        with gr.Tab("❌ Out of stock"):
+                            shelf_out = gr.Markdown(_so, height=560)
+                        with gr.Tab("🔧 MCP calls"):
+                            trace = gr.Markdown("_No tool calls yet._", height=420)
+                            bill = gr.Markdown("_No bill yet._")
             with gr.Group(visible=False) as devbox:
                 gr.Markdown("### 🛠 Developer mode: last turn")
                 with gr.Tabs():
