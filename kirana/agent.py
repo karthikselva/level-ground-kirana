@@ -68,6 +68,30 @@ RATE: dict[str, dict] = {}       # cloud endpoint label -> last seen rate-limit 
 MIN_REQUESTS_LEFT = int(os.environ.get("MIN_REQUESTS_LEFT", "50"))   # skip a cloud endpoint below this
 
 
+SHEET_SYNC = {"status": "", "at": ""}
+
+
+def sync_orders_to_sheet():
+    """Write the Orders tab of the shop's Google Sheet through the Google Sheets MCP server, in a background thread
+    (the customer never waits). Only the Orders tab: Products and Customers stay read-only, so edits made on the phone
+    are never overwritten. No-op unless the Sheet is configured."""
+    sheet_id = os.environ.get("KIRANA_SHEET_ID")
+    if not (sheet_id and os.environ.get("KIRANA_SHEETS_MCP") == "1" and os.environ.get("SERVICE_ACCOUNT_PATH")):
+        return
+    import threading
+
+    def run():
+        from . import sheets
+        try:
+            rows = [db.ORDER_COLS] + db.order_rows(db.connect())
+            n = sheets.write_tab_sync(sheet_id, "Orders", rows, allow={"Orders", "Tests"})
+            SHEET_SYNC.update(status=f"Orders tab updated ({n - 1} rows)", at=time.strftime("%H:%M:%S"))
+        except Exception as e:
+            SHEET_SYNC.update(status=f"Orders tab sync failed: {str(e)[:120]}", at=time.strftime("%H:%M:%S"))
+        print("[sheets]", SHEET_SYNC["status"], flush=True)
+    threading.Thread(target=run, daemon=True).start()
+
+
 class _Tap:
     """Wraps an MCP client stream and records every JSON-RPC message that crosses it (the real wire traffic)."""
     def __init__(self, stream, server, direction):
@@ -231,9 +255,12 @@ class Agent:
         self.last_wire = [m for m in WIRE[i0:] if m["msg"].get("method") == "tools/call" or "result" in m["msg"] or "error" in m["msg"]]
         text = res.content[0].text if res.content else "{}"
         try:
-            return json.loads(text)
+            out = json.loads(text)
         except json.JSONDecodeError:
-            return {"ok": not res.isError, "message": text}
+            out = {"ok": not res.isError, "message": text}
+        if name == "place_order" and out.get("ok"):
+            sync_orders_to_sheet()   # background: the Orders tab of the shop's Google Sheet gets the new bill
+        return out
 
     # ---------- LLM ----------
     async def llm(self, messages: list[dict], tools: list[dict]) -> dict:

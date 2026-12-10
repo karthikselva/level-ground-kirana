@@ -108,7 +108,9 @@ bash scripts/run_demo.sh                                    # http://127.0.0.1:7
   **Architecture** diagram with RAM and CPU per part, redrawn from the current settings.
 
 Shop data (Products, Customers, Orders) is read from a Google Sheet through the Google Sheets MCP server when a service account is set
-(`SERVICE_ACCOUNT_PATH`, `KIRANA_SHEET_ID`); otherwise from `data/`.
+(`SERVICE_ACCOUNT_PATH`, `KIRANA_SHEET_ID`); otherwise from `data/`. Every placed order is written back to the Sheet's **Orders** tab in
+the background (same MCP server). Products and Customers are never written by the app, so price or stock edits made on the phone are
+never overwritten. `scripts/create_sheet_via_mcp.py` resets all tabs to the sample data.
 
 ## Evidence
 

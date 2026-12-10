@@ -48,6 +48,15 @@ ORDER_COLS = ["order_id", "date", "customer_id", "customer_name", "payment", "sk
 HONORIFIC = {"ji", "sir", "madam", "aunty", "uncle", "akka", "anna", "didi", "bhai", "bhaiya"}
 
 
+def order_rows(conn) -> list[list]:
+    """Every order in the shop database as Orders-tab rows (ORDER_COLS): the history loaded at start plus today's orders."""
+    q = ("SELECT o.order_id, substr(o.created_at, 1, 10) d, COALESCE(o.customer_id, '') cid, COALESCE(c.name, 'walk-in (UPI)') cname, "
+         "o.payment_mode, oi.sku, COALESCE(p.name, oi.sku) pname, oi.qty FROM orders o JOIN order_items oi ON oi.order_id = o.order_id "
+         "LEFT JOIN customers c ON c.customer_id = o.customer_id LEFT JOIN products p ON p.sku = oi.sku ORDER BY o.created_at, o.order_id")
+    return [[r["order_id"], r["d"], r["cid"], r["cname"], r["payment_mode"], r["sku"], r["pname"],
+             int(r["qty"]) if float(r["qty"]).is_integer() else r["qty"]] for r in conn.execute(q)]
+
+
 def slug(*parts) -> str:
     return re.sub(r"[^a-z0-9]+", "-", " ".join(str(p) for p in parts).lower()).strip("-")
 
