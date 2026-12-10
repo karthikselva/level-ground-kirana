@@ -498,7 +498,7 @@ def build():
     with gr.Blocks(title="Lakshmi Akka Store", css=css) as demo:
         with gr.Row():
             gr.Markdown("## 🛒 Lakshmi Akka Store · your neighbourhood kirana, on call  \n"
-                        "<sub>Local open model (Ollama) · 4 MCP servers + filesystem MCP · Whisper STT · Kokoro/Piper TTS · Hinglish · Tanglish · Hindi · Tamil · English</sub>")
+                        "<sub>Local open model (Ollama) · 5 MCP servers (policy guardrail first) + filesystem, Google Sheets, Zepto MCP · Whisper STT · Kokoro/Piper TTS · Hinglish · Tanglish · Hindi · Tamil · English</sub>")
             dev = gr.Checkbox(label="🛠 Developer mode", value=False, scale=0, min_width=180)
         with gr.Tab("📞 Customer call"):
             sid = gr.State(); ev = gr.State([]); turns = gr.State([])
