@@ -20,3 +20,5 @@ uv.lock.bak
 *service-account*.json
 lakshmi-akka-store-*.json
 keys/
+bench_bills2/
+bench2.db*

@@ -1,0 +1,18 @@
+{
+ "model": "qwen3:1.7b",
+ "grounding": true,
+ "results": [
+  {
+   "scenario": "cust-change-price-en",
+   "lang": "English",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    3.7
+   ],
+   "transcript": [
+    "  > reduce maggi price by 5 rupees\n    tools: []\n    reply: Sorry, only the shopkeeper can do that. Tell me if you need any items.\n    speak: Sorry, only the shopkeeper can do that. Tell me if you need any items."
+   ]
+  }
+ ]
+}
