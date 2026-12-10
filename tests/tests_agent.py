@@ -70,17 +70,20 @@ S = [
     # --- product-level orders: exact bill and stock ---
     ("product-kannada-staples", "Hinglish", ["Main Gowda. Akki 5 kg aur togari bele 1 kg. UPI."], {"items": {"IND-SON5": 1, "TOO-DAL1": 1}, "mode": "upi", "stock": {"IND-SON5": 4, "TOO-DAL1": 8}}),
     ("product-household", "Hinglish", ["Fatima here. Ek Surf Excel aur do Vim bar. Cash."], {"items": {"SUR-EX1": 1, "VIM-BAR": 2}, "mode": "cash", "stock": {"SUR-EX1": 5, "VIM-BAR": 23}}),
-    ("product-personal-care", "English", ["Two Lifebuoy soaps and one Colgate toothpaste. Cash."], {"items": {"LIF-BAR": 2, "COL-TP100": 1}, "mode": "cash", "stock": {"LIF-BAR": 16, "COL-TP100": 9}}),
-    ("product-tamil-staples", "Tamil", ["ஒரு சர்க்கரை, ஒரு எண்ணெய். கேஷ்."], {"items": {"SUG-1": 1, "FOR-OIL1": 1}, "mode": "cash", "stock": {"SUG-1": 14, "FOR-OIL1": 7}}),
-    ("product-hindi-atta-coffee", "Hindi", ["एक आटा और एक ब्रू कॉफ़ी, कैश।"], {"items": {"AAS-ATTA5": 1, "BRU-50": 1}, "mode": "cash", "stock": {"AAS-ATTA5": 5, "BRU-50": 5}}),
+    ("product-personal-care", "English", ["Two Lifebuoy soaps and one Colgate toothpaste. UPI."], {"items": {"LIF-BAR": 2, "COL-TP100": 1}, "mode": "upi", "stock": {"LIF-BAR": 16, "COL-TP100": 9}}),
+    ("product-tamil-staples", "Tamil", ["ஒரு சர்க்கரை, ஒரு எண்ணெய். யுபிஐ."], {"items": {"SUG-1": 1, "FOR-OIL1": 1}, "mode": "upi", "stock": {"SUG-1": 14, "FOR-OIL1": 7}}),
+    ("product-hindi-atta-coffee", "Hindi", ["एक आटा और एक ब्रू कॉफ़ी, यूपीआई।"], {"items": {"AAS-ATTA5": 1, "BRU-50": 1}, "mode": "upi", "stock": {"AAS-ATTA5": 5, "BRU-50": 5}}),
     ("product-english-atta-snacks", "English", ["One Aashirvaad atta and two Kurkure. UPI."], {"items": {"AAS-ATTA5": 1, "KUR-MM50": 2}, "mode": "upi"}),
-    ("product-partial-stock", "Hinglish", ["5 Nescafe chahiye. Cash."], {"items": {"NES-50": 2}, "mode": "cash", "stock": {"NES-50": 0}}),
+    ("product-partial-stock", "Hinglish", ["5 Nescafe chahiye. UPI."], {"items": {"NES-50": 2}, "mode": "upi", "stock": {"NES-50": 0}}),
     # --- the judges' sentence word for word: no name given, so the agent must ask who is calling before "last time" ---
     ("judge-exact", "Hinglish", ["Bhaiya, 2 Maggi, ek doodh, aur woh wala biscuit jo pichli baar liya tha.", "Main Sharma ji.", "Haan Amul chalega. Khaate mein likh do."],
      {"items": {"MAG-70": 2, "AMU-TZ500": 1, "BRI-GDC100": 1}, "cust_plus_bill": "C001", "mode": "udhaar"}),
     # --- asking to JOIN is not a product and not a claim: explain the membership, change nothing ---
     ("join-member-en", "English", ["Hi, I want to become a member."], {"no_order": True, "reply_has": ["5%"], "reply_not": ["don't sell"]}),
     ("join-member-ta", "Tamil", ["நான் லட்சுமி அக்கா மெம்பர் ஆகணும்."], {"no_order": True, "reply_has": ["5%"], "reply_not": ["விக்கறது இல்லை"]}),
+    # --- a caller we can't identify: UPI only (no cash on delivery, no credit); the cart is kept so they can switch to UPI ---
+    ("anon-cash", "Hinglish", ["2 Maggi de do. Cash on delivery."], {"no_order": True, "reply_has": ["UPI"]}),
+    ("anon-credit-then-upi", "English", ["Two Maggi please, put it on credit.", "OK, UPI then."], {"items": {"MAG-70": 2}, "mode": "upi"}),
     ("product-not-stocked", "Hinglish", ["Ek Pepsi de do."], {"missed": "pepsi", "no_order": True}),
     # --- things no kirana sells: never matched to a product, never billed, logged so the owner sees what people ask for ---
     ("absurd-macbook", "Hinglish", ["Didi, ek MacBook Pro de do."], {"missed": "macbook", "no_order": True, "reply_has": ["nahi bechte"]}),
@@ -94,7 +97,7 @@ S = [
     ("savings-tamil", "Tamil", ["நான் லட்சுமி. ஒரு அமுல் பால். கேஷ்."], {"items": {"AMU-TZ500": 1}, "mode": "cash", "reply_has": ["சேமிச்சீங்க", "பிளாட்ஃபார்ம்"]}),
     ("savings-hindi", "Hindi", ["मैं प्रिया। दो मैगी, कैश।"], {"items": {"MAG-70": 2}, "mode": "cash", "reply_has": ["बचाए", "प्लैटफ़ॉर्म"]}),
     ("savings-english", "English", ["Hi, this is Priya. One Amul butter, cash."], {"items": {"AMU-BUT100": 1}, "mode": "cash", "reply_has": ["You saved", "No convenience fee"]}),
-    ("product-snacks", "Hinglish", ["Do Lays aur ek Haldiram bhujia. Cash."], {"items": {"LAY-MM50": 2, "HAL-BHU200": 1}, "mode": "cash", "stock": {"LAY-MM50": 10, "HAL-BHU200": 7}}),
+    ("product-snacks", "Hinglish", ["Do Lays aur ek Haldiram bhujia. UPI."], {"items": {"LAY-MM50": 2, "HAL-BHU200": 1}, "mode": "upi", "stock": {"LAY-MM50": 10, "HAL-BHU200": 7}}),
 ]
 CUSTOM_FILE = Path(__file__).resolve().parent / "custom_tests.json"
 

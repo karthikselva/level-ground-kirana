@@ -14,6 +14,8 @@ flowchart LR
   end
   H -- "3 chat: prompt + history + tool schemas" --> LLM[(LLM · Ollama<br/>qwen3:1.7b open weights · CPU)]
   LLM -- "4 tool_calls" --> H
+  H -- "4b before EVERY tool call: check_call(role, tier, tool, payment)" --> POL[MCP policy · guardrail<br/>shopkeeper / member / regular / anonymous<br/>allowed actions · allow or deny + reason]
+  POL -- "allow / deny" --> H
   H -- "5 tools/call (stdio JSON-RPC)" --> INV[MCP inventory<br/>search · alternatives · low stock · update stock]
   H -- "5" --> ORD[MCP orders<br/>add_items · remove · view · place_order · daily_summary]
   H -- "5" --> CUS[MCP customer-memory<br/>find · register · history · payments]
@@ -46,6 +48,7 @@ flowchart LR
 | **TTS: Kokoro for Hindi, Piper for Tamil/English** | Piper is 8–10× faster, but both Piper Hindi voices are CC-BY-NC-SA (non-commercial). Kokoro is Apache-2.0. Tamil rasa and English alba are CC-BY-4.0. |
 | **Speak a short line in the right script** | Romanised Hinglish through a Hindi voice is unintelligible (15–18% round-trip). |
 | **filesystem server is called by the host, never offered to the model** | Receipts are deterministic; the model can't write arbitrary files. |
+| **A policy MCP server in front of every other server** | Before running any tool call (the model's or the host's own), the host asks `policy.check_call` who is calling and whether this call is allowed. Tiers: **shopkeeper** (stock, payments, sales, reorders), **member** and **regular** customers (their own order; cash, UPI, or credit within their own limit), **anonymous** callers (their own order, **UPI only**: no cash on delivery, no credit). No customer tier can change prices, stock or credit limits, or see the shop's sales. The model never sees the policy tools; every verdict shows in the trace. If the policy server is down, the same rules still run inside the host. |
 | **Zepto MCP for the "you saved ₹X" line** | Live, read-only: the shop's own location picks the dark store; only location / store / search tools are allowed (19 of 23 Zepto tools, incl. cart, orders, payments, profile, are blocked in code). The host matches same brand + same pack and rejects variants (Special, Organic, multipacks), so a wrong comparison is never shown. Zepto's raw text, which contains instructions aimed at AI models, never reaches our LLM. Off by default; falls back to the price snapshot. |
 | **The shop's back office is a Google Sheet, read through a third-party MCP server** | Owners and helpers edit Products / Customers / Orders on any Android phone. `mcp-google-sheets` is started with only `get_sheet_data,list_sheets`; the service account is a Viewer on one sheet. Read at start and on Reset (≈1.4 s per tab), never per turn, so turns stay offline-fast; any failure (or an empty tab) falls back to local files. |
 

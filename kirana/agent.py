@@ -169,7 +169,7 @@ class Agent:
 
     async def start(self):
         py = sys.executable
-        for name, server in (("inventory", "inventory"), ("orders", "orders"), ("customer-memory", "customers"), ("supplier", "supplier")):
+        for name, server in (("policy", "policy"), ("inventory", "inventory"), ("orders", "orders"), ("customer-memory", "customers"), ("supplier", "supplier")):
             params = StdioServerParameters(command=py, args=[str(ROOT / "kirana" / "servers" / f"{server}.py")], cwd=str(ROOT),
                                            env={**os.environ, "PYTHONIOENCODING": "utf-8"})
             r, w = await self.stack.enter_async_context(stdio_client(params))
@@ -309,7 +309,7 @@ class Agent:
         if sid not in self.sessions:
             self.new_session(sid, role, lang)
         st = self.sessions[sid]
-        st["lang"], st["role"] = lang, role
+        st["lang"], st["role"], st["last_text"] = lang, role, text
         system = (SYSTEM_CUSTOMER.format(lang=LANG_LINE.get(lang, "")) if role == "customer" else SYSTEM_SHOPKEEPER)
         cart_line = f"(Current order total ₹{st.get('cart_total', 0)}; customer: {st.get('customer') or 'unknown'})"
         msgs = [{"role": "system", "content": system}] + st["history"][-6:] + [{"role": "user", "content": f"{text}\n{cart_line}"}]
@@ -356,7 +356,18 @@ class Agent:
             for i, c in enumerate(out["calls"]):
                 name, args = c["name"], c["arguments"] or {}
                 t1 = time.time()
-                if name not in self.registry or name not in ROLE_TOOLS[role]:
+                verdict = None
+                async for kind, data in self._policy(sid, role, name, text, staff_ask, turn_events):   # guardrail MCP first
+                    if kind == "verdict":
+                        verdict = data
+                    else:
+                        yield (kind, data)
+                if verdict and not verdict.get("allow"):
+                    rule = verdict.get("rule")
+                    res = {"ok": False, "message": verdict.get("message", "Not allowed."),
+                           "blocked_staff": rule in ("staff_request", "shopkeeper_only"), "silent": rule == "not_introduced",
+                           "refused": "anon_upi" if rule == "anon_upi_only" else None}
+                elif name not in self.registry or name not in ROLE_TOOLS[role]:
                     res = {"ok": False, "message": f"Unknown tool {name}"}
                 elif role == "customer" and staff_ask and name in ("add_items", "remove_item", "place_order"):
                     res = {"ok": False, "blocked_staff": True, "message": "Only the shopkeeper can do that; nothing was changed."}
@@ -443,9 +454,19 @@ class Agent:
             if "place_order" not in names and pay_mode(text) and (st.get("cart_total", 0) > 0 or "add_items" in names):
                 async for kind, data in self._accept_alt(sid, text, results, turn_events):
                     yield (kind, data)
+                verdict = None
+                async for kind, data in self._policy(sid, role, "place_order", text, staff_ask, turn_events):   # host bills obey the policy too
+                    if kind == "verdict":
+                        verdict = data
+                    else:
+                        yield (kind, data)
                 t1 = time.time()
                 args = {"payment_mode": pay_mode(text)}
-                res = await self.call_tool(sid, "place_order", args)
+                if verdict and not verdict.get("allow"):
+                    res = {"ok": False, "message": verdict.get("message", ""),
+                           "refused": "anon_upi" if verdict.get("rule") == "anon_upi_only" else None}
+                else:
+                    res = await self.call_tool(sid, "place_order", args)
                 ev = {"type": "tool", "server": "orders", "name": "place_order", "args": {**args, "by": "host"},
                       "result": res.get("message", "")[:220], "ms": int((time.time() - t1) * 1000), "by": "host", "wire": getattr(self, "last_wire", [])}
                 self.last_wire = []
@@ -549,6 +570,31 @@ class Agent:
                     return c
         return None
 
+    async def _policy(self, sid, role, tool, text, staff_ask, turn_events):
+        """Ask the policy MCP server whether this call is allowed. Yields the trace event, then ('verdict', dict).
+        If the policy server is unavailable, yields no verdict and the in-host checks below still apply."""
+        if "check_call" not in self.registry or not CONFIG["grounding"]:
+            return
+        st = self.sessions[sid]
+        tier = "shopkeeper" if role == "shopkeeper" else ("member" if st.get("subscribed") else "regular") if st.get("customer_id") else "anonymous"
+        mode = "udhaar" if UDHAAR_WORDS.search(text) else "upi" if re.search(r"upi|यूपीआई|யுபிஐ|gpay|phonepe|paytm", text, re.I) \
+            else "cash" if re.search(r"cash|nakad|नकद|कैश|கேஷ்|ரொக்கம்|rokkam", text, re.I) else ""
+        args = {"role": role, "tool": tool, "tier": tier, "payment_mode": mode if tool == "place_order" else "",
+                "staff_request": bool(staff_ask), "identified": bool(st.get("customer_id")),
+                "introduced": bool(SELF_NAME.search(text) or INTRO.search(text) or re.search(r"\d{6,}", text))}
+        t1 = time.time()
+        try:
+            v = await self.call_tool(sid, "check_call", args)
+        except Exception:
+            return
+        ev = {"type": "tool", "server": "policy", "name": "check_call", "args": {**args, "by": "host"},
+              "result": ("ALLOW · " if v.get("allow") else "DENY · ") + v.get("message", ""), "ms": int((time.time() - t1) * 1000),
+              "by": "host", "wire": getattr(self, "last_wire", [])}
+        self.last_wire = []
+        turn_events.append(ev)
+        yield ("event", ev)
+        yield ("verdict", v)
+
     def _other_customer(self, st: dict, args: dict, text: str = "") -> bool:
         """True when the model looks up someone other than the caller (already identified, or self-named in this turn)."""
         from .servers.customers import find
@@ -609,6 +655,20 @@ class Agent:
         return None
 
     async def _host_call(self, sid, name, args, results, turn_events):
+        st = self.sessions[sid]
+        if name in ("place_order", "register_customer", "find_customer", "add_items", "remove_item"):   # host calls obey the policy too
+            verdict = None
+            async for kind, data in self._policy(sid, st.get("role", "customer"), name, st.get("last_text", ""), st.get("staff_block"), turn_events):
+                if kind == "verdict":
+                    verdict = data
+                else:
+                    yield (kind, data)
+            if verdict and not verdict.get("allow"):
+                rule = verdict.get("rule")
+                results.append((name, args, {"ok": False, "message": verdict.get("message", ""), "silent": rule == "not_introduced",
+                                             "blocked_staff": rule in ("staff_request", "shopkeeper_only"),
+                                             "refused": "anon_upi" if rule == "anon_upi_only" else None}))
+                return
         t1 = time.time()
         res = await self.call_tool(sid, name, args)
         ev = {"type": "tool", "server": self.registry[name][2], "name": name, "args": {**args, "by": "host"},

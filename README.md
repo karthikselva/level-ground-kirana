@@ -28,6 +28,17 @@ all through four MCP servers: **inventory**, **billing**, **customer-memory** an
 > Status: **working rehearsal build** (speech → LLM → MCP → speech, 5 languages, 16/16 scenarios). The public
 > hackathon repo is started fresh at the venue and may reuse components from here.
 
+
+Entry for **Bangalore Hackathon: Beyond Tool Calling with MCP** (Hackmamba × KNOTiC, 10 Dec 2026),
+Problem Statement 3: *Kirana Store Agent*.
+
+An AI agent that runs a neighbourhood kirana store: it takes Hinglish orders, remembers regulars,
+checks and updates stock, suggests substitutes, bills (including udhaar), and drafts supplier reorders,
+all through four MCP servers: **inventory**, **billing**, **customer-memory** and **supplier**.
+
+> Status: **working rehearsal build** (speech → LLM → MCP → speech, 5 languages, 16/16 scenarios). The public
+> hackathon repo is started fresh at the venue and may reuse components from here.
+
 ## Run it (Windows, Git Bash; CPU only)
 
 ```bash
@@ -50,24 +61,42 @@ uv run python -m kirana.app                                 # http://127.0.0.1:7
 Tests: `uv run python tests/tests_match.py` · `uv run python tests/tests_mcp.py` · `uv run python tests/tests_agent.py` (16 scenarios, needs Ollama).
 Benchmarks: `bash benchmarks/run_llm_bench.sh` · `uv run python benchmarks/bench_voice.py` · `uv run python benchmarks/measure_ram.py`.
 
+- [docs/BUILD-INSTRUCTIONS.md](docs/BUILD-INSTRUCTIONS.md): **the build runbook for 10 Dec** (speech → LLM → MCP → speech)
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): **the built system**: diagram, decisions and the benchmark evidence behind them
 - [docs/BENCHMARKS.md](docs/BENCHMARKS.md): LLM, STT, TTS and RAM results on the i3 laptop
 - [docs/QCOMMERCE.md](docs/QCOMMERCE.md): Zepto / Swiggy Instamart MCP research and product mapping
+- [docs/TONIGHT.md](docs/TONIGHT.md): laptop setup and the model test
+- [docs/STACK-I3.md](docs/STACK-I3.md): stack, user flows and the 3-minute demo for the i3 / 32 GB laptop
+- [docs/PLAN.md](docs/PLAN.md): architecture, MCP tools, timeline, demo flow
+- [docs/RULES-AND-MODELS.md](docs/RULES-AND-MODELS.md): what's mandatory, the free and open-source rule, model choice, deferred desktop hosting
 - [docs/WHY-MCP.md](docs/WHY-MCP.md): the MCP tools, and why they're MCP and not plain function calls
+- [docs/LATER-ON-DEVICE.md](docs/LATER-ON-DEVICE.md): later: the agent on the iPhone with MLX, MCP servers on the laptop
+- [docs/hackathon-context.md](docs/hackathon-context.md): rules, judging, deadlines
+- [docs/participant-guide.md](docs/participant-guide.md): the organisers' guide (copy)
 - [data/](data/): sample products, customers with purchase history and credit limits, suppliers, missed demand, demo script
 
 ## MCP tool calls
 
-Four MCP servers of ours (Python, FastMCP, stdio) plus the official filesystem server. The host hides `session_id`/`customer_id`
-from the model and injects them into every call.
+Five MCP servers of ours (Python, FastMCP, stdio) plus three existing ones (filesystem, Google Sheets, Zepto). The host hides
+`session_id`/`customer_id` from the model and injects them into every call, and asks the **policy** server before every tool call.
 
 | Server | Tools | Resources |
 |---|---|---|
+| `policy` (guardrail, host-only) | `check_call(role, tier, tool, payment_mode, …)` → allow / deny + reason, `allowed_actions(role, tier)` | |
 | `inventory` | `search_products`, `suggest_alternatives`, `low_stock_report`, `update_stock` | `kirana://stock/low`, `kirana://catalog` |
 | `orders` | `add_items`, `remove_item`, `view_order`, `place_order`, `daily_summary` | |
 | `customer-memory` | `find_customer`, `register_customer`, `get_purchase_history`, `record_payment` | `kirana://customers/udhaar` |
 | `supplier` | `reorder_suggestions`, `draft_reorder` | |
 | `filesystem` (`@modelcontextprotocol/server-filesystem`) | `write_file` (host-only, receipts in `bills/`) | |
+
+**Who can do what** (enforced by the `policy` server, checked again in the host):
+
+| Caller | Can | Cannot |
+|---|---|---|
+| Shopkeeper | update stock, record credit payments, daily sales, low-stock report, reorder drafts, look up any product or customer | |
+| Member (subscribed) | own order; cash, UPI or own credit; price match + 5% off | change prices, stock or credit limits; see shop sales; touch anyone else's account |
+| Regular (identified) | own order; cash, UPI or own credit within their limit | same as member, and no member pricing |
+| Anonymous (not identified) | own order, **UPI only** | cash on delivery, credit, any of the above |
 
 **Main demo, the exact sequence** ("Bhaiya, main Sharma ji. 2 Maggi, ek doodh, aur woh wala biscuit jo pichli baar liya tha." →
 "Haan Amul chalega. Khaate mein likh do."):
@@ -87,7 +116,7 @@ Tanglish mirror (Lakshmi akka): ₹83, udhaar ₹150 → ₹233. Hindi (Devanaga
 | What | Used for | Licence |
 |---|---|---|
 | Python 3.12, `uv` | runtime | PSF / MIT-Apache |
-| `mcp` Python SDK (v1, FastMCP) | 4 MCP servers + MCP client host | MIT |
+| `mcp` Python SDK (v1, FastMCP) | 5 MCP servers + MCP client host | MIT |
 | Ollama + **Qwen3 1.7B** (`qwen3:1.7b`; also benchmarked 4B-instruct, 8B) | the agent's LLM, local CPU | MIT / Apache-2.0 |
 | `@modelcontextprotocol/server-filesystem` 2.4.1, MCP Inspector | receipts; testing servers | MIT |
 | Gradio | UI | Apache-2.0 |

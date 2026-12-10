@@ -10,6 +10,7 @@ BOX = {
     "host":      (372, 190, 172, 170, "Agent host", "MCP client · loop · guardrails", "#7c3aed"),
     "compose":   (372, 396, 172, 70, "Reply composer", "tool results → language", "#7c3aed"),
     "llm":       (588, 12, 214, 80, "LLM (Ollama)", "", "#db2777"),
+    "policy":    (372, 12, 172, 76, "MCP · policy", "role → allowed actions · check every call", "#dc2626"),
     "inventory": (588, 108, 214, 64, "MCP · inventory", "search · alternatives · stock", "#16a34a"),
     "orders":    (588, 180, 214, 64, "MCP · orders", "cart · bill · udhaar", "#16a34a"),
     "customer-memory": (588, 252, 214, 64, "MCP · customer-memory", "identify · history · payments", "#16a34a"),
@@ -30,7 +31,7 @@ RES = {
     "host": ("app process 1.3 GB incl. voice models", "LOW"),
     "compose": ("in host", "LOW"),
     "llm": ("2.4 GB (qwen3:1.7b, 8K ctx)", "HIGH 4 threads"),
-    "inventory": ("65 MB", "LOW"), "orders": ("65 MB", "LOW"), "customer-memory": ("65 MB", "LOW"), "supplier": ("65 MB", "LOW"),
+    "policy": ("60 MB", "LOW"), "inventory": ("65 MB", "LOW"), "orders": ("65 MB", "LOW"), "customer-memory": ("65 MB", "LOW"), "supplier": ("65 MB", "LOW"),
     "filesystem": ("65 MB (Node)", "LOW"),
     "sqlite": ("<5 MB · file", "LOW"),
     "bills": ("disk", None),
@@ -93,6 +94,8 @@ def hops(events, user_text="", typed=True):
                 out.append(("filesystem", "bills", f"write {args.get('path', '')}", "data"))
             elif srv == "zepto":
                 out.append(("zepto", "zeptoapi", f"{n} at the store serving the shop", "data"))
+            elif srv == "policy":
+                pass   # rules only, no shop data
             elif srv == "google-sheets":
                 out.append(("google-sheets", "gsheet", f"Sheets API values.batchGet ({args.get('sheet', '')})", "data"))
             else:
@@ -216,6 +219,7 @@ ARCH_STEPS = [
     ("host", "customer-memory", "5 · MCP tools/call (stdio JSON-RPC)", "mcp"),
     ("host", "orders", "5 · add_items / place_order (host injects session_id)", "mcp"),
     ("host", "inventory", "5 · search / alternatives / stock", "mcp"),
+    ("host", "policy", "guardrail · before EVERY tool call: check_call(role, tool) → allow / deny + reason", "mcp"),
     ("host", "supplier", "5 · reorder + wa.me draft (shopkeeper)", "mcp"),
     ("orders", "sqlite", "6 · one transaction: stock, order, udhaar", "data"),
     ("host", "filesystem", "7 · write_file bills/ORD-xxxx.txt (host-only)", "mcp"),
