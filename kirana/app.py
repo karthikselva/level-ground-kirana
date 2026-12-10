@@ -202,7 +202,7 @@ def customer_turn(text, audio, lang, mute, sid, chat, events, turns):
 
 
 # ---------------- shopkeeper ----------------
-def shop_turn(text, sid, chat, events, turns):
+def shop_turn(text, sid, chat, events, turns, lang="Hinglish"):
     chat, events, turns = list(chat or []), list(events or []), list(turns or [])
     K = gr.update()
     if not (text or "").strip():
@@ -211,17 +211,14 @@ def shop_turn(text, sid, chat, events, turns):
     chat.append({"role": "user", "content": text})
     turns.append({"user": text, "events": [], "typed": True})
     t0 = time.time()
-    for kind, data in RUN.stream(sid, "shopkeeper", text, "Hinglish"):
+    for kind, data in RUN.stream(sid, "shopkeeper", text, lang or "Hinglish"):
         if kind == "event":
             events.append(data); turns[-1]["events"].append(data)
             yield (chat, events, turns, trace_md(events, time.time() - t0), None, "", *dev_views(turns))
         elif kind == "done":
             chat.append({"role": "assistant", "content": data["reply"]})
             qr, link = None, ""
-            if data.get("reorder"):
-                link = data["reorder"]["wa_link"]
-                qr = qrcode.make(link).get_image()
-                chat.append({"role": "assistant", "content": f"[📲 Send on WhatsApp]({link})"})
+            # the reorder draft is in the reply text; no WhatsApp link or QR
             yield (chat, events, turns, trace_md(events), qr, link, *dev_views(turns))
 
 
@@ -408,6 +405,18 @@ def apply_settings(provider, backend, model, base_url, api_key, rounds, num_ctx,
 MODES = ["🏠 Pure local (offline)", "☁️ Free cloud (open models, local fallback)"]
 
 
+def live_settings():
+    """Current settings for the Settings widgets (called on every page load, so a refresh never shows stale defaults)."""
+    cloud_on = CONFIG["llm_backend"] != "ollama"
+    prov = next((n for n, p in cloud.PROVIDERS.items() if CONFIG["llm_base_url"].startswith(p["base_url"])), "local (Ollama)") if cloud_on else "local (Ollama)"
+    return (MODES[1] if cloud_on else MODES[0], prov, CONFIG["llm_backend"], CONFIG["llm_model"], CONFIG["llm_base_url"],
+            CONFIG["max_rounds"], CONFIG["num_ctx"], CONFIG["grounding"], CONFIG["early_stop"],
+            speech.SIZE_BY_LANG["hi"], speech.SIZE_BY_LANG["ta"], speech.SIZE_BY_LANG["en"],
+            speech.TTS_ENGINE["hi"], speech.TTS_ENGINE["ta"], speech.TTS_ENGINE["en"],
+            speech.KOKORO_VOICE["hi"], speech.KOKORO_VOICE["en"],
+            speech.PIPER_SELECTED["hi"], speech.PIPER_SELECTED["ta"], speech.PIPER_SELECTED["en"])
+
+
 def set_mode(mode):
     """One switch for the whole stack. Cloud = best available free open-weights model, then other providers, then local."""
     if mode == MODES[0]:
@@ -498,10 +507,11 @@ def build():
                     lang = gr.Radio(LANGS, value="Hinglish", label="Language")
                     caller = gr.Dropdown(caller_choices(), value="", label="📞 Calling as (caller ID)")
                     chat = gr.Chatbot(height=460, label="📞 Calling Lakshmi Akka Store…")
+                    txt = gr.Textbox(placeholder="Type like a customer… e.g. Didi, main Sharma ji. 2 Maggi, ek doodh…  (Enter to send, Shift+Enter for a new line)",
+                                     lines=3, max_lines=6, show_label=False)
                     with gr.Row():
-                        txt = gr.Textbox(placeholder="Type like a customer… e.g. Didi, main Sharma ji. 2 Maggi, ek doodh…", scale=5, show_label=False)
-                        send = gr.Button("Send", variant="primary", scale=1)
-                        reset_chat = gr.Button("🔄 Reset chat", scale=1)
+                        send = gr.Button("Send", variant="primary")
+                        reset_chat = gr.Button("🔄 Reset chat")
                     mic = gr.Audio(sources=["microphone"], type="filepath", label="🎤 Push to talk (stop recording to send)")
                     with gr.Row():
                         mute = gr.Checkbox(label="🔇 Mute voice", value=False)
@@ -551,16 +561,22 @@ def build():
             ssid = gr.State("shopkeeper"); sev = gr.State([]); sturns = gr.State([])
             with gr.Row():
                 with gr.Column(scale=3):
+                    slang = gr.Radio(LANGS, value="Hinglish", label="Language")
                     schat = gr.Chatbot(height=360, label="Back office")
+                    stxt = gr.Textbox(placeholder="Kya kya khatam ho raha hai? Supplier ko message bana do.  (Enter to send)", lines=3, max_lines=6, show_label=False)
                     with gr.Row():
-                        stxt = gr.Textbox(placeholder="Kya kya khatam ho raha hai? Supplier ko message bana do.", scale=5, show_label=False)
-                        ssend = gr.Button("Send", variant="primary", scale=1)
-                    gr.Examples(["Kya kya khatam ho raha hai? Supplier ko message bana do.", "24 Maggi aaye hain.",
-                                 "Sharma ji ne 300 diye.", "Aaj ka hisaab batao.", "Enna enna theernju pochu?"], stxt)
+                        ssend = gr.Button("Send", variant="primary")
+                        sreset = gr.Button("🔄 Reset chat")
+                    gr.Examples([   # the same five jobs in every language: low stock → reorder, delivery, payment, today's sales
+                        ["Kya kya khatam ho raha hai? Supplier ko message bana do."], ["24 Maggi aaye hain."], ["Sharma ji ne 300 diye."], ["Aaj ka hisaab batao."],
+                        ["Enna enna theernju pochu? Supplier-ku message pannunga."], ["24 Maggi vandhuchu."], ["Lakshmi akka 100 kuduthaanga."], ["Inniku kanakku sollunga."],
+                        ["क्या क्या खत्म हो रहा है? सप्लायर को मैसेज बना दो।"], ["24 मैगी आए हैं।"], ["शर्मा जी ने 300 दिए।"], ["आज का हिसाब बताओ।"],
+                        ["என்ன என்ன தீர்ந்து போச்சு? சப்ளையருக்கு மெசேஜ் அனுப்புங்க."], ["24 மேகி வந்துச்சு."], ["லட்சுமி அக்கா 100 கொடுத்தாங்க."], ["இன்னைக்கு கணக்கு சொல்லுங்க."],
+                        ["What's running low? Draft a message to the supplier."], ["24 Maggi arrived."], ["Sharma ji paid 300."], ["Show today's sales summary."],
+                    ], [stxt], label="Demo lines (Hinglish · Tanglish · Hindi · Tamil · English)")
                 with gr.Column(scale=2):
-                    strace = gr.Markdown("_No tool calls yet._", height=280)
-                    sqr = gr.Image(label="Scan to send the reorder on WhatsApp", height=220)
-                    slink = gr.Textbox(label="wa.me link")
+                    strace = gr.Markdown("_No tool calls yet._", height=520)
+                    sqr = gr.State(None); slink = gr.State("")   # WhatsApp send removed from the UI
             with gr.Group(visible=False) as sdevbox:
                 with gr.Tabs():
                     with gr.Tab("Flow"):
@@ -568,8 +584,10 @@ def build():
                     with gr.Tab("Event log (raw MCP)"):
                         slog = gr.HTML()
             souts = [schat, sev, sturns, strace, sqr, slink, sflow, slog]
-            ssend.click(shop_turn, [stxt, ssid, schat, sev, sturns], souts).then(lambda: "", None, stxt)
-            stxt.submit(shop_turn, [stxt, ssid, schat, sev, sturns], souts).then(lambda: "", None, stxt)
+            ssend.click(shop_turn, [stxt, ssid, schat, sev, sturns, slang], souts).then(lambda: "", None, stxt)
+            stxt.submit(shop_turn, [stxt, ssid, schat, sev, sturns, slang], souts).then(lambda: "", None, stxt)
+            sreset.click(lambda: ("shop-" + uuid.uuid4().hex[:6], [], [], [], "_No tool calls yet._", None, ""), None,
+                         [ssid, schat, sev, sturns, strace, sqr, slink])
 
         with gr.Tab("🧰 Advanced"):
             with gr.Tabs():
@@ -616,6 +634,8 @@ def build():
                                     p_hi = gr.Dropdown(pv("hi"), value=speech.PIPER_SELECTED["hi"], label="Piper Hindi voice")
                                     p_ta = gr.Dropdown(pv("ta"), value=speech.PIPER_SELECTED["ta"], label="Piper Tamil voice")
                                     p_en = gr.Dropdown(pv("en"), value=speech.PIPER_SELECTED["en"], label="Piper English voice")
+                                    demo.load(live_settings, None, [mode, provider, backend, model, base_url, rounds, num_ctx, grounding, early,
+                                                                    w_hi, w_ta, w_en, t_hi, t_ta, t_en, k_hi, k_en, p_hi, p_ta, p_en])
                                     gr.Markdown("\n".join(f"- **{lg}** {e}: {d}" for lg, opts in stack.TTS_OPTIONS.items() for e, d in opts.items()))
                             apply = gr.Button("Apply", variant="primary")
                             note = gr.Markdown()
@@ -625,7 +645,7 @@ def build():
                                     ram = gr.Dataframe(headers=["Process / model", "RAM (MB)"], label="Live RAM / CPU", interactive=False)
                                     refresh = gr.Button("Refresh RAM / CPU")
                             list_btn.click(cloud_models, [provider], [model, cloud_note])
-                            mode.change(set_mode, [mode], [mode_note, cfg])
+                            mode.input(set_mode, [mode], [mode_note, cfg])
                             apply.click(apply_settings, [provider, backend, model, base_url, api_key, rounds, num_ctx, grounding, early,
                                                          w_hi, w_ta, w_en, t_hi, t_ta, t_en, k_hi, k_en, p_hi, p_ta, p_en], [note, cfg, ram])
                             refresh.click(proc_ram, [], [ram])

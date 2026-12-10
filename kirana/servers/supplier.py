@@ -1,4 +1,4 @@
-"""MCP server: supplier (reorder suggestions incl. missed demand, WhatsApp draft)."""
+"""MCP server: supplier (reorder suggestions incl. missed demand, supplier message draft)."""
 import json, sys
 from datetime import timedelta
 from pathlib import Path
@@ -53,7 +53,7 @@ def reorder_suggestions() -> dict:
 
 @mcp.tool()
 def draft_reorder(supplier_id: str = "") -> dict:
-    """Shopkeeper: draft a WhatsApp reorder message for one supplier (e.g. 'SUP01'); empty = the supplier with the most low-stock items."""
+    """Shopkeeper: draft a reorder message for one supplier (e.g. 'SUP01'); empty = the supplier with the most low-stock items."""
     try:
         conn = db.connect()
         s = suggestions(conn)

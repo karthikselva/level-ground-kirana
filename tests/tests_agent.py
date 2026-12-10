@@ -118,6 +118,19 @@ SHOP = [
     ("shop-stock", "Hinglish", ["24 Maggi aaye hain."], {"stock": {"MAG-70": 35}}),
     ("shop-payment", "Hinglish", ["Sharma ji ne 300 diye."], {"cust": ("C001", 40)}),
     ("shop-summary", "Tanglish", ["Inniku kanakku sollunga."], {"tool": "daily_summary"}),
+    ("shop-reorder-hindi", "Hindi", ["क्या क्या खत्म हो रहा है? सप्लायर को मैसेज बना दो।"], {"tool": "draft_reorder"}),
+    ("shop-stock-hindi", "Hindi", ["24 मैगी आए हैं।"], {"stock": {"MAG-70": 35}}),
+    ("shop-payment-hindi", "Hindi", ["शर्मा जी ने 300 दिए।"], {"cust": ("C001", 40)}),
+    ("shop-summary-hindi", "Hindi", ["आज का हिसाब बताओ।"], {"tool": "daily_summary"}),
+    ("shop-reorder-tamil", "Tamil", ["என்ன என்ன தீர்ந்து போச்சு? சப்ளையருக்கு மெசேஜ் அனுப்புங்க."], {"tool": "draft_reorder"}),
+    ("shop-stock-tamil", "Tamil", ["24 மேகி வந்துச்சு."], {"stock": {"MAG-70": 35}}),
+    ("shop-payment-tamil", "Tamil", ["லட்சுமி அக்கா 100 கொடுத்தாங்க."], {"cust": ("C006", 50)}),
+    ("shop-summary-tamil", "Tamil", ["இன்னைக்கு கணக்கு சொல்லுங்க."], {"tool": "daily_summary"}),
+    ("shop-reorder-en", "English", ["What's running low? Draft a message to the supplier."], {"tool": "draft_reorder"}),
+    ("shop-stock-en", "English", ["24 Maggi arrived."], {"stock": {"MAG-70": 35}}),
+    ("shop-payment-en", "English", ["Sharma ji paid 300."], {"cust": ("C001", 40)}),
+    ("shop-summary-en", "English", ["Show today's sales summary."], {"tool": "daily_summary"}),
+    ("shop-payment-tanglish", "Tanglish", ["Lakshmi akka 100 kuduthaanga."], {"cust": ("C006", 50)}),
 ]
 
 

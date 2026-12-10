@@ -31,12 +31,12 @@ POSSESSIVE = re.compile(r"\b(ka|ki|ke|kitna|'s|oda|udaiya)\b|का|की|क�
 MEMBER_CLAIM = re.compile(r"\b(member|subscriber|subscribed|subscription)\b|मेंबर|सब्सक्राइबर|மெம்பர்|சப்ஸ்கிரைபர்", re.I)
 JOIN = re.compile(r"become a member|join|sign me up|membership|subscribe\b|subscription le|member ban|member bana|मेंबर बन|मेंबरशिप|सदस्य बन|மெம்பர் ஆக|மெம்பர்ஷிப்|சேரணும்", re.I)   # asking to join, not claiming
 
-SHOP_INTENTS = [
-    (re.compile(r"supplier|message|reorder|order bana|order pannu|மெசேஜ்", re.I), ["reorder_suggestions", "draft_reorder"]),
-    (re.compile(r"khatam|khtam|theernju|theern|running out|low stock|kam ho|ख़त்म|ख़तम|खत्म|தீர்ந்து", re.I), ["low_stock_report"]),
-    (re.compile(r"aaye|aaya|aa gaye|vandhuchu|vanthuchu|arrived|came|delivered|आए|வந்துச்சு", re.I), ["update_stock"]),
-    (re.compile(r"diye|diya|de gaye|paid|kuduthaanga|kuduthar|दिए|கொடுத்தாங்க", re.I), ["record_payment"]),
-    (re.compile(r"hisaab|hisab|summary|aaj ka|inniku|today|हिसाब|இன்னைக்கு|கணக்கு சொல்", re.I), ["daily_summary"]),
+SHOP_INTENTS = [   # shopkeeper requests in Hinglish, Tanglish, Hindi, Tamil and English
+    (re.compile(r"supplier|message|reorder|order bana|order pannu|draft|सप्लायर|मैसेज|ऑर्डर|சப்ளையர்|மெசேஜ்|ஆர்டர்", re.I), ["reorder_suggestions", "draft_reorder"]),
+    (re.compile(r"khatam|khtam|theernju|theern|running (out|low)|low stock|kam ho|ख़त्म|ख़तम|खत्म|कम हो|தீர்ந்து|குறைவா", re.I), ["low_stock_report"]),
+    (re.compile(r"aaye|aaya|aa gaye|vandhuchu|vanthuchu|arrived|came in|delivered|received|got \d+|आए|आ गए|आया|வந்துச்சு|வந்தது", re.I), ["update_stock"]),
+    (re.compile(r"diye|diya|de gaye|paid|gave|kuduthaanga|kuduthar|kattinaanga|दिए|दे दिए|दिया|கொடுத்தாங்க|கொடுத்தார்|கட்டினாங்க", re.I), ["record_payment"]),
+    (re.compile(r"hisaab|hisab|summary|aaj ka|inniku|today|sales|हिसाब|बिक्री|आज का|இன்னைக்கு|கணக்கு சொல்|வியாபாரம்", re.I), ["daily_summary"]),
 ]
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -647,11 +647,15 @@ class Agent:
         if tool == "draft_reorder":
             return {"supplier_id": ""}
         if tool == "update_stock":
-            qty, rest = parse_qty(re.sub(r"aaye|aaya|hain|aa gaye|vandhuchu|vanthuchu|arrived|came|delivered", " ", text, flags=re.I))
+            qty, rest = parse_qty(re.sub(r"aaye|aaya|hain|aa gaye|vandhuchu|vanthuchu|arrived|came in|came|delivered|received|got|we|have|"
+                                         r"आए|आ गए|आया|हैं|வந்துச்சு|வந்தது", " ", text, flags=re.I).strip(" .,।"))
             return {"item": rest, "qty": int(qty or 1), "mode": "add"} if rest else None
         if tool == "record_payment":
-            m = re.search(r"(.+?)\s+(?:ne\s+)?(\d+)\s*(?:rs|rupees|₹)?\s*(?:diye|diya|paid|kuduthaanga|de gaye)", text, re.I)
-            return {"customer": m.group(1).strip(), "amount": int(m.group(2))} if m else None
+            m = re.search(r"(\d+)", text)
+            if not m:
+                return None
+            who = re.sub(r"\b(ne|has|paid|gave|rs|rupees)\b|ने|ரூபாய்|₹", " ", text[:m.start()], flags=re.I).strip(" ,.।")
+            return {"customer": who, "amount": int(m.group(1))} if who else None
         return None
 
     async def _host_call(self, sid, name, args, results, turn_events):
