@@ -317,6 +317,13 @@ class Agent:
         turn_events, results = [], []
         reply = ""
         t_turn = time.time()
+        if role == "customer" and st.get("caller_phone") and not st.get("customer_id"):   # caller ID: host looks the number up, hidden from the model
+            async for e in self._host_call(sid, "find_customer", {"name_or_phone": st["caller_phone"]}, results, turn_events):
+                yield e
+            r = results[-1][2] if results else {}
+            if r.get("ok") and r.get("customer_id"):
+                st["customer_id"], st["customer"], st["subscribed"] = r.get("customer_id"), r.get("name"), bool(r.get("subscribed"))
+                msgs[-1]["content"] = msgs[-1]["content"].replace("customer: unknown", f"customer: {r.get('name')} (identified by caller ID)")
         for rnd in range(CONFIG["max_rounds"]):
             yield ("thinking", {"round": rnd + 1})
             t0 = time.time()

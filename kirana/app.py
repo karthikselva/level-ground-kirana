@@ -97,11 +97,34 @@ def dev_views(turns):
 
 
 # ---------------- customer ----------------
-def new_call(lang):
+ANON = "📵 Unknown caller · not in database · number withheld"
+
+
+def caller_choices():
+    """Caller-ID list: every customer with membership and phone, plus an unknown caller."""
+    from . import db
+    c = db.connect()
+    out = [(ANON, "")]
+    for r in c.execute("SELECT customer_id, name, phone, subscribed FROM customers ORDER BY subscribed DESC, name"):
+        tag = "⭐ Subscribed" if r["subscribed"] else "Not subscribed"
+        ph = str(r["phone"] or "")
+        ph = f"+{ph[:2]} {ph[2:7]} {ph[7:]}" if len(ph) == 12 else ph
+        out.append((f"{r['name']} · {tag} · {ph}", r["customer_id"]))
+    return out
+
+
+def new_call(lang, caller=""):
     sid = "call-" + uuid.uuid4().hex[:8]
     RUN.agent.new_session(sid, "customer", lang)
+    greet = GREET[lang]
+    if caller:
+        from . import db
+        r = db.connect().execute("SELECT name, phone, subscribed FROM customers WHERE customer_id=?", (caller,)).fetchone()
+        if r:
+            RUN.agent.sessions[sid]["caller_phone"] = str(r["phone"])
+            greet = f"📞 Caller ID: {r['name']}{' ⭐ member' if r['subscribed'] else ''}. " + greet
     f, l = dev_views([])
-    return sid, [{"role": "assistant", "content": GREET[lang]}], [], [], "_No tool calls yet._", "_No bill yet._", None, f, l
+    return sid, [{"role": "assistant", "content": greet}], [], [], "_No tool calls yet._", "_No bill yet._", None, f, l
 
 
 def customer_turn(text, audio, lang, mute, sid, chat, events, turns):
@@ -445,7 +468,9 @@ def build():
             sid = gr.State(); ev = gr.State([]); turns = gr.State([])
             with gr.Row():
                 with gr.Column(scale=3):
-                    lang = gr.Radio(LANGS, value="Hinglish", label="Language")
+                    with gr.Row():
+                        lang = gr.Radio(LANGS, value="Hinglish", label="Language", scale=3)
+                        caller = gr.Dropdown(caller_choices(), value="", label="📞 Calling as (caller ID)", scale=2)
                     chat = gr.Chatbot(height=420, label="📞 Calling Lakshmi Akka Store…")
                     with gr.Row():
                         txt = gr.Textbox(placeholder="Type like a customer… e.g. Didi, main Sharma ji. 2 Maggi, ek doodh…", scale=5, show_label=False)
@@ -481,9 +506,10 @@ def build():
             txt.submit(customer_turn, ins, outs)
             mic.stop_recording(customer_turn, ins, outs)
             nc_out = [sid, chat, ev, turns, trace, bill, voice_out, flow, log]
-            newc.click(new_call, [lang], nc_out)
-            lang.change(new_call, [lang], nc_out)
-            rst.click(reset_demo, [], [rst_out]).then(new_call, [lang], nc_out)
+            newc.click(new_call, [lang, caller], nc_out)
+            caller.change(new_call, [lang, caller], nc_out)
+            lang.change(new_call, [lang, caller], nc_out)
+            rst.click(reset_demo, [], [rst_out]).then(new_call, [lang, caller], nc_out)
             demo.load(new_call, [lang], nc_out)
 
         with gr.Tab("🧑‍💼 Shopkeeper"):
