@@ -501,6 +501,7 @@ def build():
                     with gr.Row():
                         txt = gr.Textbox(placeholder="Type like a customer… e.g. Didi, main Sharma ji. 2 Maggi, ek doodh…", scale=5, show_label=False)
                         send = gr.Button("Send", variant="primary", scale=1)
+                        reset_chat = gr.Button("🔄 Reset chat", scale=1)
                     mic = gr.Audio(sources=["microphone"], type="filepath", label="🎤 Push to talk (stop recording to send)")
                     with gr.Row():
                         mute = gr.Checkbox(label="🔇 Mute voice", value=False)
@@ -539,6 +540,8 @@ def build():
             mic.stop_recording(customer_turn, ins, outs)
             nc_out = [sid, chat, ev, turns, trace, bill, voice_out, flow, log]
             newc.click(new_call, [lang, caller], nc_out)
+            reset_chat.click(new_call, [lang, caller], nc_out)   # fresh session: empty cart, history and trace (caller ID kept)
+            chat.clear(new_call, [lang, caller], nc_out)         # the chat's own trash icon also starts a fresh call
             caller.change(new_call, [lang, caller], nc_out).then(shelf_md, None, [shelf_in, shelf_out])
             lang.change(new_call, [lang, caller], nc_out)
             rst.click(reset_demo, [], [rst_out]).then(new_call, [lang, caller], nc_out).then(shelf_md, None, [shelf_in, shelf_out])
