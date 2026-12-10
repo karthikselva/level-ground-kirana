@@ -115,6 +115,10 @@ def add_items(items: list[dict], session_id: str = "") -> dict:
             in_cart = conn.execute("SELECT qty FROM carts WHERE session_id=? AND sku=?", (session_id, p["sku"])).fetchone()
             have = in_cart["qty"] if in_cart else 0
             if p["stock"] <= 0:
+                with conn:   # demand while out of stock: drives restock priority (supplier.reorder_suggestions)
+                    cust = db.session_customer(conn, session_id)
+                    conn.execute("INSERT INTO stockout_demand(date, sku, qty, customer_id) VALUES(?,?,?,?)",
+                                 (db.now().date().isoformat(), p["sku"], qty, cust["customer_id"] if cust else None))
                 alts = alternatives(conn, p["sku"])
                 results.append({"query": query, "status": "out_of_stock", "sku": p["sku"], "name": p["name"],
                                 "alternatives": alts,

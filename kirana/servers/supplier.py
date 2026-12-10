@@ -15,12 +15,17 @@ mcp = FastMCP("supplier")
 def suggestions(conn) -> dict:
     out: dict[str, dict] = {}
     sup = {r["supplier_id"]: dict(r) for r in conn.execute("SELECT * FROM suppliers")}
+    since = (db.now().date() - timedelta(days=14)).isoformat()
+    asked = {r["sku"]: (r["n"], r["q"] or 0) for r in conn.execute(
+        "SELECT sku, COUNT(*) n, SUM(qty) q FROM stockout_demand WHERE date >= ? GROUP BY sku", (since,))}
     for p in conn.execute("SELECT * FROM products WHERE stock <= reorder_level"):
         s = out.setdefault(p["supplier_id"], {"supplier_id": p["supplier_id"], "supplier": sup[p["supplier_id"]]["name"],
                                               "contact": sup[p["supplier_id"]]["contact_person"], "items": [], "missed": []})
-        s["items"].append({"sku": p["sku"], "name": p["name"], "stock": p["stock"],
-                           "suggested_qty": max(1, p["reorder_level"] * 2 - p["stock"])})
-    since = (db.now().date() - timedelta(days=14)).isoformat()
+        n, q = asked.get(p["sku"], (0, 0))
+        s["items"].append({"sku": p["sku"], "name": p["name"], "stock": p["stock"], "asked_while_out": n,
+                           "suggested_qty": max(1, p["reorder_level"] * 2 - p["stock"]) + int(q)})
+    for s in out.values():   # restock priority: most-asked-while-out first, then emptiest shelf
+        s["items"].sort(key=lambda i: (-i["asked_while_out"], i["stock"]))
     misses = conn.execute("SELECT lower(query) q, COUNT(*) n FROM missed_demand WHERE date >= ? GROUP BY lower(query) ORDER BY n DESC", (since,)).fetchall()
     products = db.products(conn)
     for m in misses:
@@ -38,7 +43,7 @@ def reorder_suggestions() -> dict:
         s = suggestions(db.connect())
         msg = []
         for v in s.values():
-            parts = [f"{i['name']} x{i['suggested_qty']} (stock {i['stock']})" for i in v["items"]]
+            parts = [f"{i['name']} x{i['suggested_qty']} (stock {i['stock']}" + (f", asked {i['asked_while_out']}x while out" if i.get("asked_while_out") else "") + ")" for i in v["items"]]
             parts += [f"'{m['query']}' asked {m['times_asked']}x (not stocked)" for m in v["missed"]]
             msg.append(f"{v['supplier']} ({v['supplier_id']}): " + ", ".join(parts))
         return {"ok": True, "suppliers": list(s.values()), "message": " | ".join(msg)}

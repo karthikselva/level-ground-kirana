@@ -21,6 +21,7 @@ CREATE TABLE IF NOT EXISTS order_items(order_id TEXT REFERENCES orders(order_id)
 CREATE TABLE IF NOT EXISTS carts(session_id TEXT, sku TEXT, qty REAL, PRIMARY KEY(session_id, sku));
 CREATE TABLE IF NOT EXISTS sessions(session_id TEXT PRIMARY KEY, customer_id TEXT NULL);
 CREATE TABLE IF NOT EXISTS missed_demand(id INTEGER PRIMARY KEY AUTOINCREMENT, date TEXT, query TEXT, customer_id TEXT NULL);
+CREATE TABLE IF NOT EXISTS stockout_demand(id INTEGER PRIMARY KEY AUTOINCREMENT, date TEXT, sku TEXT, qty REAL, customer_id TEXT NULL);
 CREATE TABLE IF NOT EXISTS reorders(id INTEGER PRIMARY KEY AUTOINCREMENT, supplier_id TEXT, created_at TEXT,
   items_json TEXT, status TEXT);
 CREATE TABLE IF NOT EXISTS payments(id INTEGER PRIMARY KEY AUTOINCREMENT, customer_id TEXT, amount INT, created_at TEXT);
@@ -124,7 +125,7 @@ def reset(path: Path | None = None) -> Path:
     conn = connect(path)   # re-seed in place: on Windows the file can't be deleted while servers hold it open
     prods, custs, orders, source = load_seed()
     with conn:
-        for t in ("order_items", "orders", "carts", "sessions", "missed_demand", "reorders", "payments", "products", "customers", "suppliers"):
+        for t in ("order_items", "orders", "carts", "sessions", "missed_demand", "stockout_demand", "reorders", "payments", "products", "customers", "suppliers"):
             conn.execute(f"DROP TABLE IF EXISTS {t}")
         conn.executescript(SCHEMA)
         with open(DATA / "suppliers.csv", encoding="utf-8") as f:

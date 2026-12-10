@@ -103,17 +103,24 @@ def shelf_md():
     from . import db
     from .servers.orders import QC_FILE
     qc = {r["sku"]: float(r["qc_price"]) for r in csv.DictReader(open(QC_FILE, encoding="utf-8"))} if QC_FILE.exists() else {}
-    rows = list(db.connect().execute("SELECT sku, name, unit_price, stock FROM products ORDER BY name"))
-    lines = ["| Item | Ours | Zepto | Stock |", "|---|---:|---:|---|"]
-    for r in rows:
-        if r["sku"] in qc:
-            st = "❌ out" if r["stock"] <= 0 else (f"⚠️ {r['stock']}" if r["stock"] <= 3 else f"✅ {r['stock']}")
-            lines.append(f"| {r['name']} | ₹{r['unit_price']:g} | ₹{qc[r['sku']]:g} | {st} |")
-    out = [r["name"] for r in rows if r["stock"] <= 0]
+    from .servers.inventory import alternatives
+    conn = db.connect()
+    sold = {r["sku"]: r["n"] for r in conn.execute("SELECT sku, COUNT(*) n FROM order_items GROUP BY sku")}
+    asked = {r["sku"]: r["n"] for r in conn.execute("SELECT sku, COUNT(*) n FROM stockout_demand GROUP BY sku")}
+    rows = list(conn.execute("SELECT sku, name, unit_price, stock FROM products ORDER BY name"))
+    instock = sorted((r for r in rows if r["stock"] > 0 and r["sku"] in qc), key=lambda r: (-sold.get(r["sku"], 0), r["name"]))[:20]
     nl = chr(10)
-    md = "**Zepto price check (same brand, same pack)**" + nl * 2 + nl.join(lines)
-    md += nl * 2 + "_Zepto adds a ₹30 fee on orders under ₹99; we charge no fees._"
-    md += nl * 2 + "**❌ Out of stock:** " + (", ".join(out) or "none")
+    a = ["| Item | Ours | Zepto | Stock |", "|---|---:|---:|---|"]
+    for r in sorted(instock, key=lambda r: r["name"]):
+        st = f"⚠️ {r['stock']}" if r["stock"] <= 3 else f"✅ {r['stock']}"
+        a.append(f"| {r['name']} | ₹{r['unit_price']:g} | ₹{qc[r['sku']]:g} | {st} |")
+    b = ["| Unavailable | Zepto | Try instead | Asked |", "|---|---|---|---:|"]
+    for r in sorted((r for r in rows if r["stock"] <= 0), key=lambda r: (-asked.get(r["sku"], 0), r["name"])):
+        alt = alternatives(conn, r["sku"])
+        b.append(f"| {r['name']} | unavailable | {alt[0]['name'] if alt else '-'} | {asked.get(r['sku'], 0)}× |")
+    md = f"**✅ In stock: our price vs Zepto ({len(instock)})**" + nl * 2 + nl.join(a)
+    md += nl * 2 + "_Same brand, same pack. Zepto adds ₹30 below ₹99; we charge no fees._"
+    md += nl * 2 + f"**❌ Out of stock ({len(b) - 2}) · restock priority = times asked**" + nl * 2 + nl.join(b)
     return md
 
 
