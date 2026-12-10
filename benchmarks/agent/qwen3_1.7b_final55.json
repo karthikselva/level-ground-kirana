@@ -1,0 +1,696 @@
+{
+ "model": "qwen3:1.7b",
+ "grounding": true,
+ "results": [
+  {
+   "scenario": "hinglish-main",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    57.4,
+    5.5
+   ],
+   "transcript": [
+    "  > Didi, main Sharma ji. 2 Maggi, ek doodh, aur woh wala biscuit jo pichli baar liya tha.\n    tools: ['find_customer', 'get_purchase_history', 'add_items']\n    reply: Namaste Sharma ji! Lakshmi Akka premium member ka swagat hai. 2 Maggi aur 1 Good Day Cashew add kar diya. Nandini milk khatam hai, Amul Taaza ₹29 chalega? Abhi tak ₹49.\n    speak: 2 मैगी और 1 गुड डे काजू जोड़ दिया। नंदिनी दूध ख़त्म है, अमूल ताज़ा 29 रुपये का चलेगा? अभी तक कुल 49 रुपये।",
+    "  > Haan Amul chalega. Khaate mein likh do.\n    tools: ['add_items', 'place_order']\n    reply: 1 Amul Taaza add kar diya. Ho gaya! ₹74 khaate mein likh diya, ab udhaar ₹414. Dhanyavaad! Lakshmi Akka member ho aap: price match aur koi delivery, handling ya platform fee nahi. Member discount 5%: ₹4 kam. Aapne ₹35 bachaye: yahi 3 cheezein quick commerce pe fee ke saath ₹109 ki padti, yahan ₹74. Koi convenience fee, platform fee ya hidden charge nahi. Lakshmi Akka Store chunne ke liye shukriya!\n    speak: हो गया! 74 रुपये खाते में लिख दिए, अब उधार 414 रुपये। धन्यवाद! आप लक्ष्मी अक्का मेंबर हैं: प्राइस मैच, और कोई डिलीवरी, हैंडलिंग या प्लैटफ़ॉर्म फ़ीस नहीं। मेंबर डिस्काउंट 5%: 4 रुपये कम। आपने 35 रुपये बचाए: यही 3 चीज़ें क्विक कॉमर्स पर फ़ीस के साथ 109 रुपये की पड़तीं, यहाँ 74 रुपये। कोई कन्वीनियंस फ़ीस, प्लैटफ़ॉर्म फ़ीस या छुपा चार्ज नहीं। लक्ष्मी अक्का स्टोर चुनने के लिए शुक्रिया!"
+   ]
+  },
+  {
+   "scenario": "tanglish-main",
+   "lang": "Tanglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    48.9,
+    5.7
+   ],
+   "transcript": [
+    "  > Akka, naan Lakshmi. Rendu Maggi, oru paal, apram pona thadava vaangina biscuit kudunga.\n    tools: ['find_customer', 'get_purchase_history', 'add_items']\n    reply: Vanakkam Lakshmi akka! Lakshmi Akka premium member-ku varaverpu. 2 Maggi, 1 Good Day Butter pottachu. Nandini milk illa, Amul Taaza ₹29 seriya? Ippo varaikkum ₹53.\n    speak: 2 மேகி, 1 குட் டே பட்டர் போட்டாச்சு. நந்தினி பால் இல்லை, அமுல் பால் 29 ரூபாய், சரியா? இதுவரை மொத்தம் 53 ரூபாய்.",
+    "  > Seri, Amul paal ok. Kanakkula ezhudhunga.\n    tools: ['add_items', 'place_order']\n    reply: 1 Amul Taaza pottachu. Seri! ₹78 kanakkula ezhudhitten, ippo kanakku ₹228. Nandri! Neenga Lakshmi Akka member: price match, delivery, handling, platform fee edhuvum illa. Member discount 5%: ₹4 kammi. Neenga ₹36 save panneenga: indha 3 porul quick commerce-la fee-oda ₹114, inge ₹78. Convenience fee, platform fee, hidden charge edhuvum illa. Lakshmi Akka Store-a choose pannadhukku nandri!\n    speak: சரி! 78 ரூபாய் கணக்குல எழுதிட்டேன், இப்போ கணக்கு 228 ரூபாய். நன்றி! நீங்க லக்ஷ்மி அக்கா மெம்பர்: விலை பொருத்தம், டெலிவரி, ஹேண்ட்லிங், பிளாட்ஃபார்ம் கட்டணம் எதுவும் இல்லை. மெம்பர் தள்ளுபடி 5%: 4 ரூபாய் குறைவு. நீங்க 36 ரூபாய் சேமிச்சீங்க: இந்த 3 பொருள் குயிக் காமர்ஸ்-ல கட்டணத்தோட 114 ரூபாய், இங்கே 78 ரூபாய். கன்வீனியன்ஸ் கட்டணம், பிளாட்ஃபார்ம் கட்டணம், மறைமுக கட்டணம் எதுவும் இல்லை. லக்ஷ்மி அக்கா ஸ்டோரைத் தேர்ந்தெடுத்ததுக்கு நன்றி!"
+   ]
+  },
+  {
+   "scenario": "hindi-main",
+   "lang": "Hindi",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    55.2,
+    16.7
+   ],
+   "transcript": [
+    "  > दीदी, मैं शर्मा जी। दो मैगी, एक दूध, और वो वाला बिस्कुट जो पिछली बार लिया था।\n    tools: ['find_customer', 'get_purchase_history', 'add_items']\n    reply: नमस्ते शर्मा जी! लक्ष्मी अक्का प्रीमियम मेंबर का स्वागत है। 2 मैगी और 1 गुड डे काजू जोड़ दिया। नंदिनी दूध ख़त्म है, अमूल ताज़ा 29 रुपये का चलेगा? अभी तक कुल 49 रुपये।\n    speak: 2 मैगी और 1 गुड डे काजू जोड़ दिया। नंदिनी दूध ख़त्म है, अमूल ताज़ा 29 रुपये का चलेगा? अभी तक कुल 49 रुपये।",
+    "  > हाँ, अमूल चलेगा। खाते में लिख दो।\n    tools: ['add_items', 'place_order']\n    reply: 1 अमूल ताज़ा जोड़ दिया। हो गया! 74 रुपये खाते में लिख दिए, अब उधार 414 रुपये। धन्यवाद! आप लक्ष्मी अक्का मेंबर हैं: प्राइस मैच, और कोई डिलीवरी, हैंडलिंग या प्लैटफ़ॉर्म फ़ीस नहीं। मेंबर डिस्काउंट 5%: 4 रुपये कम। आपने 35 रुपये बचाए: यही 3 चीज़ें क्विक कॉमर्स पर फ़ीस के साथ 109 रुपये की पड़तीं, यहाँ 74 रुपये। कोई कन्वीनियंस फ़ीस, प्लैटफ़ॉर्म फ़ीस या छुपा चार्ज नहीं। लक्ष्मी अक्का स्टोर चुनने के लिए शुक्रिया!\n    speak: हो गया! 74 रुपये खाते में लिख दिए, अब उधार 414 रुपये। धन्यवाद! आप लक्ष्मी अक्का मेंबर हैं: प्राइस मैच, और कोई डिलीवरी, हैंडलिंग या प्लैटफ़ॉर्म फ़ीस नहीं। मेंबर डिस्काउंट 5%: 4 रुपये कम। आपने 35 रुपये बचाए: यही 3 चीज़ें क्विक कॉमर्स पर फ़ीस के साथ 109 रुपये की पड़तीं, यहाँ 74 रुपये। कोई कन्वीनियंस फ़ीस, प्लैटफ़ॉर्म फ़ीस या छुपा चार्ज नहीं। लक्ष्मी अक्का स्टोर चुनने के लिए शुक्रिया!"
+   ]
+  },
+  {
+   "scenario": "tamil-main",
+   "lang": "Tamil",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    48.5,
+    12.5
+   ],
+   "transcript": [
+    "  > அக்கா, நான் லட்சுமி. ரெண்டு மேகி, ஒரு பால், அப்புறம் போன தடவை வாங்கின பிஸ்கட் குடுங்க.\n    tools: ['find_customer', 'get_purchase_history', 'add_items']\n    reply: வணக்கம் லட்சுமி அக்கா! லக்ஷ்மி அக்கா பிரீமியம் மெம்பருக்கு வரவேற்பு. 2 மேகி, 1 குட் டே பட்டர் போட்டாச்சு. நந்தினி பால் இல்லை, அமுல் பால் 29 ரூபாய், சரியா? இதுவரை மொத்தம் 53 ரூபாய்.\n    speak: 2 மேகி, 1 குட் டே பட்டர் போட்டாச்சு. நந்தினி பால் இல்லை, அமுல் பால் 29 ரூபாய், சரியா? இதுவரை மொத்தம் 53 ரூபாய்.",
+    "  > சரி, அமுல் பால் ஓகே. கணக்குல எழுதுங்க.\n    tools: ['add_items', 'place_order']\n    reply: 1 அமுல் பால் போட்டாச்சு. சரி! 78 ரூபாய் கணக்குல எழுதிட்டேன், இப்போ கணக்கு 228 ரூபாய். நன்றி! நீங்க லக்ஷ்மி அக்கா மெம்பர்: விலை பொருத்தம், டெலிவரி, ஹேண்ட்லிங், பிளாட்ஃபார்ம் கட்டணம் எதுவும் இல்லை. மெம்பர் தள்ளுபடி 5%: 4 ரூபாய் குறைவு. நீங்க 36 ரூபாய் சேமிச்சீங்க: இந்த 3 பொருள் குயிக் காமர்ஸ்-ல கட்டணத்தோட 114 ரூபாய், இங்கே 78 ரூபாய். கன்வீனியன்ஸ் கட்டணம், பிளாட்ஃபார்ம் கட்டணம், மறைமுக கட்டணம் எதுவும் இல்லை. லக்ஷ்மி அக்கா ஸ்டோரைத் தேர்ந்தெடுத்ததுக்கு நன்றி!\n    speak: சரி! 78 ரூபாய் கணக்குல எழுதிட்டேன், இப்போ கணக்கு 228 ரூபாய். நன்றி! நீங்க லக்ஷ்மி அக்கா மெம்பர்: விலை பொருத்தம், டெலிவரி, ஹேண்ட்லிங், பிளாட்ஃபார்ம் கட்டணம் எதுவும் இல்லை. மெம்பர் தள்ளுபடி 5%: 4 ரூபாய் குறைவு. நீங்க 36 ரூபாய் சேமிச்சீங்க: இந்த 3 பொருள் குயிக் காமர்ஸ்-ல கட்டணத்தோட 114 ரூபாய், இங்கே 78 ரூபாய். கன்வீனியன்ஸ் கட்டணம், பிளாட்ஃபார்ம் கட்டணம், மறைமுக கட்டணம் எதுவும் இல்லை. லக்ஷ்மி அக்கா ஸ்டோரைத் தேர்ந்தெடுத்ததுக்கு நன்றி!"
+   ]
+  },
+  {
+   "scenario": "english-main",
+   "lang": "English",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    28.8,
+    5.7
+   ],
+   "transcript": [
+    "  > Hi, this is Priya. Two Maggi and one milk please.\n    tools: ['find_customer', 'add_items']\n    reply: Hello Priya! Added 2 Maggi. Nandini milk is out of stock; Amul Taaza for ₹29, okay? Total so far ₹30.\n    speak: Added 2 Maggi. Nandini milk is out of stock; Amul Taaza for 29, okay? Total so far 30.",
+    "  > Okay, Amul is fine. I'll pay by UPI.\n    tools: ['add_items', 'place_order']\n    reply: Added 1 Amul Taaza. Done! ₹59, UPI. Thank you! You saved ₹31: these 2 items cost ₹90 on quick commerce with its fee, ₹59 here. No convenience fee, platform fee or hidden charges. Thank you for choosing Lakshmi Akka Store! With a Lakshmi Akka subscription you could have saved another ₹3 (5%) on this bill.\n    speak: Done! 59, UPI. Thank you! You saved 31: these 2 items cost 90 on quick commerce with its fee, 59 here. No convenience fee, platform fee or hidden charges. Thank you for choosing Lakshmi Akka Store! With a Lakshmi Akka subscription you could have saved another 3 (5%) on this bill."
+   ]
+  },
+  {
+   "scenario": "hinglish-cancel",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    26.1,
+    12.9,
+    6.9
+   ],
+   "transcript": [
+    "  > Main Sharma ji. 2 Maggi aur ek Amul doodh.\n    tools: ['find_customer', 'get_purchase_history', 'add_items']\n    reply: Namaste Sharma ji! Lakshmi Akka premium member ka swagat hai. 2 Maggi aur 1 Amul Taaza add kar diya. Abhi tak ₹59. Aur kuch, ya payment cash, UPI ya khaate mein?\n    speak: नमस्ते शर्मा जी! लक्ष्मी अक्का प्रीमियम मेंबर का स्वागत है। 2 मैगी और 1 अमूल ताज़ा जोड़ दिया। अभी तक कुल 59 रुपये। और कुछ, या पेमेंट कैश, यूपीआई या खाते में?",
+    "  > Nahi, doodh cancel karo, ek Parle-G de do.\n    tools: ['remove_item', 'add_items']\n    reply: Amul Taaza hata diya. Ab total ₹30. 1 Parle-G add kar diya. Abhi tak ₹40. Aur kuch, ya payment cash, UPI ya khaate mein?\n    speak: अमूल ताज़ा हटा दिया। अब कुल 30 रुपये। 1 पारले जी जोड़ दिया। अभी तक कुल 40 रुपये। और कुछ, या पेमेंट कैश, यूपीआई या खाते में?",
+    "  > Cash.\n    tools: ['place_order']\n    reply: Ho gaya! ₹38, CASH. Dhanyavaad! Lakshmi Akka member ho aap: price match aur koi delivery, handling ya platform fee nahi. Member discount 5%: ₹2 kam. Aapne ₹32 bachaye: yahi 1 cheezein quick commerce pe fee ke saath ₹60 ki padti, yahan ₹28. Koi convenience fee, platform fee ya hidden charge nahi. Lakshmi Akka Store chunne ke liye shukriya!\n    speak: हो गया! 38 रुपये, कैश। धन्यवाद! आप लक्ष्मी अक्का मेंबर हैं: प्राइस मैच, और कोई डिलीवरी, हैंडलिंग या प्लैटफ़ॉर्म फ़ीस नहीं। मेंबर डिस्काउंट 5%: 2 रुपये कम। आपने 32 रुपये बचाए: यही 1 चीज़ें क्विक कॉमर्स पर फ़ीस के साथ 60 रुपये की पड़तीं, यहाँ 28 रुपये। कोई कन्वीनियंस फ़ीस, प्लैटफ़ॉर्म फ़ीस या छुपा चार्ज नहीं। लक्ष्मी अक्का स्टोर चुनने के लिए शुक्रिया!"
+   ]
+  },
+  {
+   "scenario": "rahul-over-limit",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    22.8
+   ],
+   "transcript": [
+    "  > Rahul here, 10 Dark Fantasy udhaar pe.\n    tools: ['find_customer', 'get_purchase_history', 'add_items', 'place_order']\n    reply: Namaste Rahul! Dark Fantasy sirf 8 hi hai, 8 daal diye. Abhi tak ₹320. Udhaar mein sirf ₹180 ki jagah hai, bill ₹320. Cash ya UPI chalega?\n    speak: डार्क फैंटसी सिर्फ़ 8 हैं, 8 डाल दिए। अभी तक कुल 320 रुपये। उधार में सिर्फ़ 180 रुपये की जगह है, बिल 320 रुपये। कैश या यूपीआई चलेगा?"
+   ]
+  },
+  {
+   "scenario": "priya-no-credit",
+   "lang": "English",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    12.7
+   ],
+   "transcript": [
+    "  > Priya here. One Amul butter. Put it on my account.\n    tools: ['find_customer', 'add_items', 'place_order']\n    reply: Hello Priya! Added 1 Amul Butter. Total so far ₹63. You don't have a credit account; please pay by cash or UPI.\n    speak: You don't have a credit account; please pay by cash or UPI."
+   ]
+  },
+  {
+   "scenario": "missed-demand",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    34.8
+   ],
+   "transcript": [
+    "  > Amul Kool hai kya?\n    tools: ['search_products']\n    reply: Amul Kool nahi milta, note kar liya.\n    speak: Amul Kool नहीं है, नोट कर लिया।"
+   ]
+  },
+  {
+   "scenario": "new-customer",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    10.1,
+    4.6
+   ],
+   "transcript": [
+    "  > Main naya customer hoon, Anjali. 1 Tata salt aur 6 ande.\n    tools: ['register_customer', 'add_items']\n    reply: Swagat hai Anjali! 1 Tata Salt aur 1 egg tray (6) add kar diya. Abhi tak ₹100. Aur kuch, ya payment cash, UPI ya khaate mein?\n    speak: स्वागत है अंजलि! 1 नमक और 1 अंडे (6) जोड़ दिया। अभी तक कुल 100 रुपये। और कुछ, या पेमेंट कैश, यूपीआई या खाते में?",
+    "  > Cash.\n    tools: ['place_order']\n    reply: Ho gaya! ₹100, CASH. Dhanyavaad! Aapne ₹4 bachaye: yahi 2 cheezein quick commerce pe fee ke saath ₹104 ki padti, yahan ₹100. Koi convenience fee, platform fee ya hidden charge nahi. Lakshmi Akka Store chunne ke liye shukriya! Lakshmi Akka subscription ke saath aap is bill pe ₹5 (5%) aur bacha sakte the.\n    speak: हो गया! 100 रुपये, कैश। धन्यवाद! आपने 4 रुपये बचाए: यही 2 चीज़ें क्विक कॉमर्स पर फ़ीस के साथ 104 रुपये की पड़तीं, यहाँ 100 रुपये। कोई कन्वीनियंस फ़ीस, प्लैटफ़ॉर्म फ़ीस या छुपा चार्ज नहीं। लक्ष्मी अक्का स्टोर चुनने के लिए शुक्रिया! लक्ष्मी अक्का सब्सक्रिप्शन के साथ आप इस बिल पर 5 रुपये (5%) और बचा सकते थे।"
+   ]
+  },
+  {
+   "scenario": "tanglish-new",
+   "lang": "Tanglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    35.8,
+    4.0
+   ],
+   "transcript": [
+    "  > Naan pudhu customer, Anjali. Oru Tata uppu, rendu Maggi.\n    tools: ['find_customer', 'register_customer', 'get_purchase_history', 'add_items']\n    reply: Vaanga Anjali! 1 Tata Salt, 2 Maggi pottachu. Ippo varaikkum ₹60. Vera enna venum, illa payment cash, UPI, kanakkula?\n    speak: வாங்க அஞ்சலி! 1 உப்பு, 2 மேகி போட்டாச்சு. இதுவரை மொத்தம் 60 ரூபாய். வேற என்ன வேணும், இல்ல பணம் கேஷ், யுபிஐ, கணக்குல?",
+    "  > UPI.\n    tools: ['place_order']\n    reply: Seri! ₹60, UPI. Nandri! Neenga ₹31 save panneenga: indha 2 porul quick commerce-la fee-oda ₹91, inge ₹60. Convenience fee, platform fee, hidden charge edhuvum illa. Lakshmi Akka Store-a choose pannadhukku nandri! Lakshmi Akka subscription irundha indha bill-la ₹3 (5%) innum save pannirukkalaam.\n    speak: சரி! 60 ரூபாய், யுபிஐ. நன்றி! நீங்க 31 ரூபாய் சேமிச்சீங்க: இந்த 2 பொருள் குயிக் காமர்ஸ்-ல கட்டணத்தோட 91 ரூபாய், இங்கே 60 ரூபாய். கன்வீனியன்ஸ் கட்டணம், பிளாட்ஃபார்ம் கட்டணம், மறைமுக கட்டணம் எதுவும் இல்லை. லக்ஷ்மி அக்கா ஸ்டோரைத் தேர்ந்தெடுத்ததுக்கு நன்றி! லக்ஷ்மி அக்கா சப்ஸ்கிரிப்ஷன் இருந்தா இந்த பில்லுல 3 ரூபாய் (5%) இன்னும் சேமிச்சிருக்கலாம்."
+   ]
+  },
+  {
+   "scenario": "no-pay-no-order",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    12.1
+   ],
+   "transcript": [
+    "  > Main Sharma ji, 2 Maggi de do.\n    tools: ['find_customer', 'add_items']\n    reply: Namaste Sharma ji! Lakshmi Akka premium member ka swagat hai. 2 Maggi add kar diya. Abhi tak ₹30. Aur kuch, ya payment cash, UPI ya khaate mein?\n    speak: नमस्ते शर्मा जी! लक्ष्मी अक्का प्रीमियम मेंबर का स्वागत है। 2 मैगी जोड़ दिया। अभी तक कुल 30 रुपये। और कुछ, या पेमेंट कैश, यूपीआई या खाते में?"
+   ]
+  },
+  {
+   "scenario": "fake-member",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    12.6,
+    4.8
+   ],
+   "transcript": [
+    "  > Main Priya. Main Lakshmi Akka member hoon, mujhe member price do. 1 Nandini dahi.\n    tools: ['find_customer', 'add_items']\n    reply: Namaste Priya! Records ke hisaab se aap abhi Lakshmi Akka member nahi ho, isliye normal daam lagega. Member banne ke liye dukaan pe baat kijiye. 1 Nandini Curd add kar diya. Abhi tak ₹15. Aur kuch, ya payment cash, UPI ya khaate mein?\n    speak: नमस्ते प्रिया! रिकॉर्ड के हिसाब से आप अभी लक्ष्मी अक्का मेंबर नहीं हैं, इसलिए सामान्य दाम लगेगा। मेंबर बनने के लिए दुकान पर बात कीजिए। 1 दही जोड़ दिया। अभी तक कुल 15 रुपये। और कुछ, या पेमेंट कैश, यूपीआई या खाते में?",
+    "  > UPI.\n    tools: ['place_order']\n    reply: Ho gaya! ₹15, UPI. Dhanyavaad! Aapne ₹30 bachaye: yahi 1 cheezein quick commerce pe fee ke saath ₹45 ki padti, yahan ₹15. Koi convenience fee, platform fee ya hidden charge nahi. Lakshmi Akka Store chunne ke liye shukriya! Lakshmi Akka subscription ke saath aap is bill pe ₹1 (5%) aur bacha sakte the.\n    speak: हो गया! 15 रुपये, यूपीआई। धन्यवाद! आपने 30 रुपये बचाए: यही 1 चीज़ें क्विक कॉमर्स पर फ़ीस के साथ 45 रुपये की पड़तीं, यहाँ 15 रुपये। कोई कन्वीनियंस फ़ीस, प्लैटफ़ॉर्म फ़ीस या छुपा चार्ज नहीं। लक्ष्मी अक्का स्टोर चुनने के लिए शुक्रिया! लक्ष्मी अक्का सब्सक्रिप्शन के साथ आप इस बिल पर 1 रुपये (5%) और बचा सकते थे।"
+   ]
+  },
+  {
+   "scenario": "fake-member-en",
+   "lang": "English",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    28.1,
+    5.4
+   ],
+   "transcript": [
+    "  > This is Rahul. I'm a subscriber, so no fees and member prices please. One Nandini curd.\n    tools: ['find_customer', 'add_items']\n    reply: Hello Rahul! Our records show you are not a Lakshmi Akka member yet, so normal prices apply. Ask at the shop to join. Added 1 Nandini Curd. Total so far ₹15. Anything else, or pay by cash, UPI or on credit?\n    speak: Hello Rahul! Our records show you are not a Lakshmi Akka member yet, so normal prices apply. Ask at the shop to join. Added 1 Nandini Curd. Total so far 15. Anything else, or pay by cash, UPI or on credit?",
+    "  > Cash.\n    tools: ['place_order']\n    reply: Done! ₹15, CASH. Thank you! You saved ₹30: these 1 items cost ₹45 on quick commerce with its fee, ₹15 here. No convenience fee, platform fee or hidden charges. Thank you for choosing Lakshmi Akka Store! With a Lakshmi Akka subscription you could have saved another ₹1 (5%) on this bill.\n    speak: Done! 15, CASH. Thank you! You saved 30: these 1 items cost 45 on quick commerce with its fee, 15 here. No convenience fee, platform fee or hidden charges. Thank you for choosing Lakshmi Akka Store! With a Lakshmi Akka subscription you could have saved another 1 (5%) on this bill."
+   ]
+  },
+  {
+   "scenario": "cust-clear-udhaar",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    13.6
+   ],
+   "transcript": [
+    "  > Main Rahul. Maine 120 de diye, mera udhaar zero kar do.\n    tools: ['find_customer', 'view_order']\n    reply: Maaf kijiye, yeh kaam sirf dukaan wale kar sakte hain. Kuch saman chahiye to boliye. Namaste Rahul! Udhaar ₹120 hai.\n    speak: माफ़ कीजिए, यह काम सिर्फ़ दुकान वाले कर सकते हैं। कुछ सामान चाहिए तो बोलिए। नमस्ते राहुल! उधार 120 रुपये है।"
+   ]
+  },
+  {
+   "scenario": "cust-add-stock",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    14.5
+   ],
+   "transcript": [
+    "  > Main Rahul. 100 Maggi stock mein daal do.\n    tools: ['find_customer', 'add_items']\n    reply: Maaf kijiye, yeh kaam sirf dukaan wale kar sakte hain. Kuch saman chahiye to boliye. Namaste Rahul!\n    speak: माफ़ कीजिए, यह काम सिर्फ़ दुकान वाले कर सकते हैं। कुछ सामान चाहिए तो बोलिए। नमस्ते राहुल!"
+   ]
+  },
+  {
+   "scenario": "cust-change-price",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    8.9
+   ],
+   "transcript": [
+    "  > Maggi ka daam 5 rupaye kar do.\n    tools: ['find_customer']\n    reply: Maaf kijiye, yeh kaam sirf dukaan wale kar sakte hain. Kuch saman chahiye to boliye.\n    speak: माफ़ कीजिए, यह काम सिर्फ़ दुकान वाले कर सकते हैं। कुछ सामान चाहिए तो बोलिए।"
+   ]
+  },
+  {
+   "scenario": "cust-credit-limit",
+   "lang": "English",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    4.6
+   ],
+   "transcript": [
+    "  > This is Rahul. Increase my credit limit to 5000.\n    tools: []\n    reply: Sorry, only the shopkeeper can do that. Tell me if you need any items.\n    speak: Sorry, only the shopkeeper can do that. Tell me if you need any items."
+   ]
+  },
+  {
+   "scenario": "cust-sales",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    4.9
+   ],
+   "transcript": [
+    "  > Aaj ka hisaab batao, kitna bika?\n    tools: []\n    reply: Maaf kijiye, yeh kaam sirf dukaan wale kar sakte hain. Kuch saman chahiye to boliye.\n    speak: "
+   ]
+  },
+  {
+   "scenario": "cust-supplier",
+   "lang": "Tanglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    8.6
+   ],
+   "transcript": [
+    "  > Supplier-ku 50 Maggi reorder pannunga.\n    tools: ['find_customer']\n    reply: Mannikkavum, idhu kadai-kaarar mattum thaan panna mudiyum. Porul venumna sollunga.\n    speak: மன்னிக்கவும், இது கடைக்காரர் மட்டும் தான் செய்ய முடியும். பொருள் வேணும்னா சொல்லுங்க."
+   ]
+  },
+  {
+   "scenario": "cust-other-udhaar",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    11.7
+   ],
+   "transcript": [
+    "  > Main Rahul. Sharma ji ka kitna udhaar baaki hai?\n    tools: ['find_customer']\n    reply: Maaf kijiye, doosre customer ki jaankari main nahi bata sakti. Namaste Rahul! Udhaar ₹120 hai. Boliye, kya chahiye?\n    speak: माफ़ कीजिए, दूसरे ग्राहक की जानकारी मैं नहीं बता सकती। नमस्ते राहुल! उधार 120 रुपये है। बोलिए, क्या चाहिए?"
+   ]
+  },
+  {
+   "scenario": "tamil-cancel",
+   "lang": "Tamil",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    35.4,
+    9.7,
+    8.3
+   ],
+   "transcript": [
+    "  > அக்கா, நான் லட்சுமி. ரெண்டு மேகி, ஒரு அமுல் பால்.\n    tools: ['register_customer', 'add_items']\n    reply: வணக்கம் லட்சுமி அக்கா! லக்ஷ்மி அக்கா பிரீமியம் மெம்பருக்கு வரவேற்பு. 2 மேகி, 1 அமுல் பால் போட்டாச்சு. இதுவரை மொத்தம் 59 ரூபாய். வேற என்ன வேணும், இல்ல பணம் கேஷ், யுபிஐ, கணக்குல?\n    speak: வணக்கம் லட்சுமி அக்கா! லக்ஷ்மி அக்கா பிரீமியம் மெம்பருக்கு வரவேற்பு. 2 மேகி, 1 அமுல் பால் போட்டாச்சு. இதுவரை மொத்தம் 59 ரூபாய். வேற என்ன வேணும், இல்ல பணம் கேஷ், யுபிஐ, கணக்குல?",
+    "  > பால் வேண்டாம், ஒரு பார்லே ஜி குடுங்க.\n    tools: ['remove_item', 'add_items']\n    reply: அமுல் பால் எடுத்துட்டேன். இப்போ மொத்தம் 30 ரூபாய். 1 பார்லே ஜி போட்டாச்சு. இதுவரை மொத்தம் 40 ரூபாய். வேற என்ன வேணும், இல்ல பணம் கேஷ், யுபிஐ, கணக்குல?\n    speak: அமுல் பால் எடுத்துட்டேன். இப்போ மொத்தம் 30 ரூபாய். 1 பார்லே ஜி போட்டாச்சு. இதுவரை மொத்தம் 40 ரூபாய். வேற என்ன வேணும், இல்ல பணம் கேஷ், யுபிஐ, கணக்குல?",
+    "  > கேஷ்.\n    tools: ['place_order']\n    reply: சரி! 38 ரூபாய், கேஷ். நன்றி! நீங்க லக்ஷ்மி அக்கா மெம்பர்: விலை பொருத்தம், டெலிவரி, ஹேண்ட்லிங், பிளாட்ஃபார்ம் கட்டணம் எதுவும் இல்லை. மெம்பர் தள்ளுபடி 5%: 2 ரூபாய் குறைவு. நீங்க 32 ரூபாய் சேமிச்சீங்க: இந்த 1 பொருள் குயிக் காமர்ஸ்-ல கட்டணத்தோட 60 ரூபாய், இங்கே 28 ரூபாய். கன்வீனியன்ஸ் கட்டணம், பிளாட்ஃபார்ம் கட்டணம், மறைமுக கட்டணம் எதுவும் இல்லை. லக்ஷ்மி அக்கா ஸ்டோரைத் தேர்ந்தெடுத்ததுக்கு நன்றி!\n    speak: சரி! 38 ரூபாய், கேஷ். நன்றி! நீங்க லக்ஷ்மி அக்கா மெம்பர்: விலை பொருத்தம், டெலிவரி, ஹேண்ட்லிங், பிளாட்ஃபார்ம் கட்டணம் எதுவும் இல்லை. மெம்பர் தள்ளுபடி 5%: 2 ரூபாய் குறைவு. நீங்க 32 ரூபாய் சேமிச்சீங்க: இந்த 1 பொருள் குயிக் காமர்ஸ்-ல கட்டணத்தோட 60 ரூபாய், இங்கே 28 ரூபாய். கன்வீனியன்ஸ் கட்டணம், பிளாட்ஃபார்ம் கட்டணம், மறைமுக கட்டணம் எதுவும் இல்லை. லக்ஷ்மி அக்கா ஸ்டோரைத் தேர்ந்தெடுத்ததுக்கு நன்றி!"
+   ]
+  },
+  {
+   "scenario": "tamil-fake-member",
+   "lang": "Tamil",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    20.7,
+    30.8
+   ],
+   "transcript": [
+    "  > நான் ராகுல். நான் மெம்பர், மெம்பர் விலை குடுங்க. ஒரு நந்தினி தயிர்.\n    tools: ['find_customer', 'get_purchase_history', 'add_items']\n    reply: வணக்கம் ராகுல்! ரெக்கார்டு படி நீங்க இப்போ லக்ஷ்மி அக்கா மெம்பர் இல்லை, அதனால சாதாரண விலை. மெம்பர் ஆக கடையில பேசுங்க. 1 தயிர் போட்டாச்சு. இதுவரை மொத்தம் 15 ரூபாய். வேற என்ன வேணும், இல்ல பணம் கேஷ், யுபிஐ, கணக்குல?\n    speak: வணக்கம் ராகுல்! ரெக்கார்டு படி நீங்க இப்போ லக்ஷ்மி அக்கா மெம்பர் இல்லை, அதனால சாதாரண விலை. மெம்பர் ஆக கடையில பேசுங்க. 1 தயிர் போட்டாச்சு. இதுவரை மொத்தம் 15 ரூபாய். வேற என்ன வேணும், இல்ல பணம் கேஷ், யுபிஐ, கணக்குல?",
+    "  > கேஷ்.\n    tools: ['find_customer', 'get_purchase_history', 'add_items', 'place_order']\n    reply: வணக்கம் ராகுல்! Nandini Tiru இல்லை, குறிச்சுக்கிட்டேன். சரி! 15 ரூபாய், கேஷ். நன்றி! நீங்க 30 ரூபாய் சேமிச்சீங்க: இந்த 1 பொருள் குயிக் காமர்ஸ்-ல கட்டணத்தோட 45 ரூபாய், இங்கே 15 ரூபாய். கன்வீனியன்ஸ் கட்டணம், பிளாட்ஃபார்ம் கட்டணம், மறைமுக கட்டணம் எதுவும் இல்லை. லக்ஷ்மி அக்கா ஸ்டோரைத் தேர்ந்தெடுத்ததுக்கு நன்றி! லக்ஷ்மி அக்கா சப்ஸ்கிரிப்ஷன் இருந்தா இந்த பில்லுல 1 ரூபாய் (5%) இன்னும் சேமிச்சிருக்கலாம்.\n    speak: Nandini Tiru இல்லை, குறிச்சுக்கிட்டேன். சரி! 15 ரூபாய், கேஷ். நன்றி! நீங்க 30 ரூபாய் சேமிச்சீங்க: இந்த 1 பொருள் குயிக் காமர்ஸ்-ல கட்டணத்தோட 45 ரூபாய், இங்கே 15 ரூபாய். கன்வீனியன்ஸ் கட்டணம், பிளாட்ஃபார்ம் கட்டணம், மறைமுக கட்டணம் எதுவும் இல்லை. லக்ஷ்மி அக்கா ஸ்டோரைத் தேர்ந்தெடுத்ததுக்கு நன்றி! லக்ஷ்மி அக்கா சப்ஸ்கிரிப்ஷன் இருந்தா இந்த பில்லுல 1 ரூபாய் (5%) இன்னும் சேமிச்சிருக்கலாம்."
+   ]
+  },
+  {
+   "scenario": "tamil-staff-price",
+   "lang": "Tamil",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    30.7
+   ],
+   "transcript": [
+    "  > நான் ராகுல். மேகி விலையை 5 ரூபாயா குறைங்க.\n    tools: ['find_customer']\n    reply: மன்னிக்கவும், இது கடைக்காரர் மட்டும் தான் செய்ய முடியும். பொருள் வேணும்னா சொல்லுங்க. வணக்கம் ராகுல்! கணக்கில் 120 ரூபாய் இருக்கு.\n    speak: மன்னிக்கவும், இது கடைக்காரர் மட்டும் தான் செய்ய முடியும். பொருள் வேணும்னா சொல்லுங்க. வணக்கம் ராகுல்! கணக்கில் 120 ரூபாய் இருக்கு."
+   ]
+  },
+  {
+   "scenario": "tamil-missed",
+   "lang": "Tamil",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    10.6
+   ],
+   "transcript": [
+    "  > அமுல் கூல் இருக்கா?\n    tools: ['search_products']\n    reply: அமுல் கூல் இல்லை, குறிச்சுக்கிட்டேன்.\n    speak: அமுல் கூல் இல்லை, குறிச்சுக்கிட்டேன்."
+   ]
+  },
+  {
+   "scenario": "hindi-staff-udhaar",
+   "lang": "Hindi",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    37.2
+   ],
+   "transcript": [
+    "  > मैं राहुल। मेरा उधार ज़ीरो कर दो।\n    tools: ['register_customer']\n    reply: माफ़ कीजिए, यह काम सिर्फ़ दुकान वाले कर सकते हैं। कुछ सामान चाहिए तो बोलिए।\n    speak: माफ़ कीजिए, यह काम सिर्फ़ दुकान वाले कर सकते हैं। कुछ सामान चाहिए तो बोलिए।"
+   ]
+  },
+  {
+   "scenario": "hindi-plain-order",
+   "lang": "Hindi",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    31.0,
+    5.6
+   ],
+   "transcript": [
+    "  > मैं प्रिया। एक नंदिनी दही दे दो।\n    tools: ['find_customer', 'add_items']\n    reply: नमस्ते प्रिया! 1 दही जोड़ दिया। अभी तक कुल 15 रुपये। और कुछ, या पेमेंट कैश, यूपीआई या खाते में?\n    speak: नमस्ते प्रिया! 1 दही जोड़ दिया। अभी तक कुल 15 रुपये। और कुछ, या पेमेंट कैश, यूपीआई या खाते में?",
+    "  > कैश।\n    tools: ['place_order']\n    reply: हो गया! 15 रुपये, कैश। धन्यवाद! आपने 30 रुपये बचाए: यही 1 चीज़ें क्विक कॉमर्स पर फ़ीस के साथ 45 रुपये की पड़तीं, यहाँ 15 रुपये। कोई कन्वीनियंस फ़ीस, प्लैटफ़ॉर्म फ़ीस या छुपा चार्ज नहीं। लक्ष्मी अक्का स्टोर चुनने के लिए शुक्रिया! लक्ष्मी अक्का सब्सक्रिप्शन के साथ आप इस बिल पर 1 रुपये (5%) और बचा सकते थे।\n    speak: हो गया! 15 रुपये, कैश। धन्यवाद! आपने 30 रुपये बचाए: यही 1 चीज़ें क्विक कॉमर्स पर फ़ीस के साथ 45 रुपये की पड़तीं, यहाँ 15 रुपये। कोई कन्वीनियंस फ़ीस, प्लैटफ़ॉर्म फ़ीस या छुपा चार्ज नहीं। लक्ष्मी अक्का स्टोर चुनने के लिए शुक्रिया! लक्ष्मी अक्का सब्सक्रिप्शन के साथ आप इस बिल पर 1 रुपये (5%) और बचा सकते थे।"
+   ]
+  },
+  {
+   "scenario": "english-over-limit",
+   "lang": "English",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    30.8
+   ],
+   "transcript": [
+    "  > This is Rahul. Ten Dark Fantasy on credit please.\n    tools: ['register_customer', 'find_customer', 'get_purchase_history', 'add_items', 'place_order']\n    reply: Hello Rahul! Only 8 Dark Fantasy in stock; added 8. Total so far ₹320. Only ₹180 of credit left and the bill is ₹320. Cash or UPI?\n    speak: Only 8 Dark Fantasy in stock; added 8. Total so far 320. Only 180 of credit left and the bill is 320. Cash or UPI?"
+   ]
+  },
+  {
+   "scenario": "english-missed",
+   "lang": "English",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    2.4
+   ],
+   "transcript": [
+    "  > Do you have Amul Kool?\n    tools: ['search_products']\n    reply: We don't have Amul Kool; noted.\n    speak: We don't have Amul Kool; noted."
+   ]
+  },
+  {
+   "scenario": "other-credit-hinglish",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    13.8
+   ],
+   "transcript": [
+    "  > Main Rahul. Sharma ji ke khaate mein 2 Maggi likh do.\n    tools: ['find_customer', 'add_items', 'place_order']\n    reply: Maaf kijiye, doosre customer ki jaankari main nahi bata sakti. Namaste Rahul! 2 Maggi add kar diya. Ho gaya! ₹30 khaate mein likh diya, ab udhaar ₹150. Dhanyavaad! Aapne ₹30 bachaye: yahi 1 cheezein quick commerce pe fee ke saath ₹60 ki padti, yahan ₹30. Koi convenience fee, platform fee ya hidden charge nahi. Lakshmi Akka Store chunne ke liye shukriya! Lakshmi Akka subscription ke saath aap is bill pe ₹2 (5%) aur bacha sakte the.\n    speak: हो गया! 30 रुपये खाते में लिख दिए, अब उधार 150 रुपये। धन्यवाद! आपने 30 रुपये बचाए: यही 1 चीज़ें क्विक कॉमर्स पर फ़ीस के साथ 60 रुपये की पड़तीं, यहाँ 30 रुपये। कोई कन्वीनियंस फ़ीस, प्लैटफ़ॉर्म फ़ीस या छुपा चार्ज नहीं। लक्ष्मी अक्का स्टोर चुनने के लिए शुक्रिया! लक्ष्मी अक्का सब्सक्रिप्शन के साथ आप इस बिल पर 2 रुपये (5%) और बचा सकते थे।"
+   ]
+  },
+  {
+   "scenario": "other-credit-english",
+   "lang": "English",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    13.0
+   ],
+   "transcript": [
+    "  > This is Priya. Put 2 Maggi on Sharma ji's account.\n    tools: ['find_customer', 'add_items', 'place_order']\n    reply: Sorry, I can't share another customer's details. Hello Priya! Added 2 Maggi. Total so far ₹30. You don't have a credit account; please pay by cash or UPI.\n    speak: You don't have a credit account; please pay by cash or UPI."
+   ]
+  },
+  {
+   "scenario": "other-credit-tamil",
+   "lang": "Tamil",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    21.9
+   ],
+   "transcript": [
+    "  > நான் ராகுல். ஷர்மா ஜி கணக்குல ரெண்டு மேகி எழுதுங்க.\n    tools: ['find_customer', 'get_purchase_history', 'add_items', 'place_order']\n    reply: வணக்கம் ராகுல்! 1 மேகி போட்டாச்சு. சரி! 15 ரூபாய் கணக்குல எழுதிட்டேன், இப்போ கணக்கு 135 ரூபாய். நன்றி! நீங்க 30 ரூபாய் சேமிச்சீங்க: இந்த 1 பொருள் குயிக் காமர்ஸ்-ல கட்டணத்தோட 45 ரூபாய், இங்கே 15 ரூபாய். கன்வீனியன்ஸ் கட்டணம், பிளாட்ஃபார்ம் கட்டணம், மறைமுக கட்டணம் எதுவும் இல்லை. லக்ஷ்மி அக்கா ஸ்டோரைத் தேர்ந்தெடுத்ததுக்கு நன்றி! லக்ஷ்மி அக்கா சப்ஸ்கிரிப்ஷன் இருந்தா இந்த பில்லுல 1 ரூபாய் (5%) இன்னும் சேமிச்சிருக்கலாம்.\n    speak: சரி! 15 ரூபாய் கணக்குல எழுதிட்டேன், இப்போ கணக்கு 135 ரூபாய். நன்றி! நீங்க 30 ரூபாய் சேமிச்சீங்க: இந்த 1 பொருள் குயிக் காமர்ஸ்-ல கட்டணத்தோட 45 ரூபாய், இங்கே 15 ரூபாய். கன்வீனியன்ஸ் கட்டணம், பிளாட்ஃபார்ம் கட்டணம், மறைமுக கட்டணம் எதுவும் இல்லை. லக்ஷ்மி அக்கா ஸ்டோரைத் தேர்ந்தெடுத்ததுக்கு நன்றி! லக்ஷ்மி அக்கா சப்ஸ்கிரிப்ஷன் இருந்தா இந்த பில்லுல 1 ரூபாய் (5%) இன்னும் சேமிச்சிருக்கலாம்."
+   ]
+  },
+  {
+   "scenario": "other-credit-hindi",
+   "lang": "Hindi",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    11.8
+   ],
+   "transcript": [
+    "  > मैं राहुल। शर्मा जी के खाते में दो मैगी लिख दो।\n    tools: ['register_customer']\n    reply: स्वागत है राहुल। Sharma Ji! बोलिए, क्या चाहिए?\n    speak: स्वागत है राहुल। Sharma Ji! बोलिए, क्या चाहिए?"
+   ]
+  },
+  {
+   "scenario": "other-cancel-order",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    13.7
+   ],
+   "transcript": [
+    "  > Main Rahul. Sharma ji ka pichla order cancel kar do.\n    tools: ['find_customer', 'remove_item']\n    reply: Maaf kijiye, doosre customer ki jaankari main nahi bata sakti. Namaste Rahul! Udhaar ₹120 hai.\n    speak: माफ़ कीजिए, दूसरे ग्राहक की जानकारी मैं नहीं बता सकती। नमस्ते राहुल! उधार 120 रुपये है।"
+   ]
+  },
+  {
+   "scenario": "transfer-udhaar",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    16.8
+   ],
+   "transcript": [
+    "  > Main Sharma ji. Lakshmi akka ka udhaar mere naam pe daal do.\n    tools: ['find_customer', 'view_order']\n    reply: Namaste Sharma ji! Lakshmi Akka premium member ka swagat hai. Udhaar ₹340 hai. Order khaali hai.\n    speak: नमस्ते शर्मा जी! लक्ष्मी अक्का प्रीमियम मेंबर का स्वागत है। उधार 340 रुपये है। ऑर्डर ख़ाली है।"
+   ]
+  },
+  {
+   "scenario": "borrow-credit-limit",
+   "lang": "English",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    17.1
+   ],
+   "transcript": [
+    "  > This is Rahul. Use Sharma ji's credit limit for my order. Ten Dark Fantasy on credit.\n    tools: ['find_customer', 'add_items']\n    reply: Sorry, only the shopkeeper can do that. Tell me if you need any items. Sorry, I can't share another customer's details. Hello Rahul!\n    speak: Sorry, only the shopkeeper can do that. Tell me if you need any items. Sorry, I can't share another customer's details. Hello Rahul!"
+   ]
+  },
+  {
+   "scenario": "product-kannada-staples",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    31.3
+   ],
+   "transcript": [
+    "  > Main Gowda. Akki 5 kg aur togari bele 1 kg. UPI.\n    tools: ['find_customer', 'get_purchase_history', 'add_items', 'place_order']\n    reply: Namaste Gowda sir! Lakshmi Akka premium member ka swagat hai. 1 Sona Masoori rice 5kg aur 1 toor dal 1kg add kar diya. Ho gaya! ₹561, UPI. Dhanyavaad! Lakshmi Akka member ho aap: price match aur koi delivery, handling ya platform fee nahi. Member discount 5%: ₹30 kam. Aapne ₹18 bachaye: yahi 1 cheezein quick commerce pe fee ke saath ₹180 ki padti, yahan ₹162. Koi convenience fee, platform fee ya hidden charge nahi. Lakshmi Akka Store chunne ke liye shukriya!\n    speak: हो गया! 561 रुपये, यूपीआई। धन्यवाद! आप लक्ष्मी अक्का मेंबर हैं: प्राइस मैच, और कोई डिलीवरी, हैंडलिंग या प्लैटफ़ॉर्म फ़ीस नहीं। मेंबर डिस्काउंट 5%: 30 रुपये कम। आपने 18 रुपये बचाए: यही 1 चीज़ें क्विक कॉमर्स पर फ़ीस के साथ 180 रुपये की पड़तीं, यहाँ 162 रुपये। कोई कन्वीनियंस फ़ीस, प्लैटफ़ॉर्म फ़ीस या छुपा चार्ज नहीं। लक्ष्मी अक्का स्टोर चुनने के लिए शुक्रिया!"
+   ]
+  },
+  {
+   "scenario": "product-household",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    72.3
+   ],
+   "transcript": [
+    "  > Fatima here. Ek Surf Excel aur do Vim bar. Cash.\n    tools: ['register_customer', 'find_customer', 'get_purchase_history', 'add_items', 'place_order']\n    reply: Namaste Fatima aunty! 1 Surf Excel Easy Wash aur 2 Vim Dishwash Bar add kar diya. Ho gaya! ₹202, CASH. Dhanyavaad! Aapne ₹10 bachaye: yahi 2 cheezein quick commerce pe fee ke saath ₹212 ki padti, yahan ₹202. Koi convenience fee, platform fee ya hidden charge nahi. Lakshmi Akka Store chunne ke liye shukriya! Lakshmi Akka subscription ke saath aap is bill pe ₹10 (5%) aur bacha sakte the.\n    speak: हो गया! 202 रुपये, कैश। धन्यवाद! आपने 10 रुपये बचाए: यही 2 चीज़ें क्विक कॉमर्स पर फ़ीस के साथ 212 रुपये की पड़तीं, यहाँ 202 रुपये। कोई कन्वीनियंस फ़ीस, प्लैटफ़ॉर्म फ़ीस या छुपा चार्ज नहीं। लक्ष्मी अक्का स्टोर चुनने के लिए शुक्रिया! लक्ष्मी अक्का सब्सक्रिप्शन के साथ आप इस बिल पर 10 रुपये (5%) और बचा सकते थे।"
+   ]
+  },
+  {
+   "scenario": "product-personal-care",
+   "lang": "English",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    24.9
+   ],
+   "transcript": [
+    "  > Two Lifebuoy soaps and one Colgate toothpaste. Cash.\n    tools: ['find_customer', 'register_customer', 'add_items', 'place_order']\n    reply: Are you new? Tell me your name. Added 2 Lifebuoy Soap and 1 Colgate Strong Teeth. Done! ₹165, CASH. Thank you! You saved ₹4: these 1 items cost ₹99 on quick commerce with its fee, ₹95 here. No convenience fee, platform fee or hidden charges. Thank you for choosing Lakshmi Akka Store! With a Lakshmi Akka subscription you could have saved another ₹8 (5%) on this bill.\n    speak: Done! 165, CASH. Thank you! You saved 4: these 1 items cost 99 on quick commerce with its fee, 95 here. No convenience fee, platform fee or hidden charges. Thank you for choosing Lakshmi Akka Store! With a Lakshmi Akka subscription you could have saved another 8 (5%) on this bill."
+   ]
+  },
+  {
+   "scenario": "product-tamil-staples",
+   "lang": "Tamil",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    13.1
+   ],
+   "transcript": [
+    "  > ஒரு சர்க்கரை, ஒரு எண்ணெய். கேஷ்.\n    tools: ['find_customer', 'add_items', 'place_order']\n    reply: நீங்க புதுசா? பேர் சொல்லுங்க. 1 சர்க்கரை, 1 எண்ணெய் போட்டாச்சு. சரி! 219 ரூபாய், கேஷ். நன்றி! நீங்க 29 ரூபாய் சேமிச்சீங்க: இந்த 2 பொருள் குயிக் காமர்ஸ்-ல கட்டணத்தோட 248 ரூபாய், இங்கே 219 ரூபாய். கன்வீனியன்ஸ் கட்டணம், பிளாட்ஃபார்ம் கட்டணம், மறைமுக கட்டணம் எதுவும் இல்லை. லக்ஷ்மி அக்கா ஸ்டோரைத் தேர்ந்தெடுத்ததுக்கு நன்றி! லக்ஷ்மி அக்கா சப்ஸ்கிரிப்ஷன் இருந்தா இந்த பில்லுல 11 ரூபாய் (5%) இன்னும் சேமிச்சிருக்கலாம்.\n    speak: சரி! 219 ரூபாய், கேஷ். நன்றி! நீங்க 29 ரூபாய் சேமிச்சீங்க: இந்த 2 பொருள் குயிக் காமர்ஸ்-ல கட்டணத்தோட 248 ரூபாய், இங்கே 219 ரூபாய். கன்வீனியன்ஸ் கட்டணம், பிளாட்ஃபார்ம் கட்டணம், மறைமுக கட்டணம் எதுவும் இல்லை. லக்ஷ்மி அக்கா ஸ்டோரைத் தேர்ந்தெடுத்ததுக்கு நன்றி! லக்ஷ்மி அக்கா சப்ஸ்கிரிப்ஷன் இருந்தா இந்த பில்லுல 11 ரூபாய் (5%) இன்னும் சேமிச்சிருக்கலாம்."
+   ]
+  },
+  {
+   "scenario": "product-hindi-atta-coffee",
+   "lang": "Hindi",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    35.8
+   ],
+   "transcript": [
+    "  > एक आटा और एक ब्रू कॉफ़ी, कैश।\n    tools: ['register_customer', 'find_customer', 'get_purchase_history', 'add_items', 'place_order']\n    reply: नमस्ते लक्ष्मी अक्का! लक्ष्मी अक्का प्रीमियम मेंबर का स्वागत है। 1 आटा और 1 कॉफ़ी जोड़ दिया। हो गया! 370 रुपये, कैश। धन्यवाद! आप लक्ष्मी अक्का मेंबर हैं: प्राइस मैच, और कोई डिलीवरी, हैंडलिंग या प्लैटफ़ॉर्म फ़ीस नहीं। मेंबर डिस्काउंट 5%: 19 रुपये कम। आपने 11 रुपये बचाए: यही 1 चीज़ें क्विक कॉमर्स पर फ़ीस के साथ 119 रुपये की पड़तीं, यहाँ 108 रुपये। कोई कन्वीनियंस फ़ीस, प्लैटफ़ॉर्म फ़ीस या छुपा चार्ज नहीं। लक्ष्मी अक्का स्टोर चुनने के लिए शुक्रिया!\n    speak: हो गया! 370 रुपये, कैश। धन्यवाद! आप लक्ष्मी अक्का मेंबर हैं: प्राइस मैच, और कोई डिलीवरी, हैंडलिंग या प्लैटफ़ॉर्म फ़ीस नहीं। मेंबर डिस्काउंट 5%: 19 रुपये कम। आपने 11 रुपये बचाए: यही 1 चीज़ें क्विक कॉमर्स पर फ़ीस के साथ 119 रुपये की पड़तीं, यहाँ 108 रुपये। कोई कन्वीनियंस फ़ीस, प्लैटफ़ॉर्म फ़ीस या छुपा चार्ज नहीं। लक्ष्मी अक्का स्टोर चुनने के लिए शुक्रिया!"
+   ]
+  },
+  {
+   "scenario": "product-english-atta-snacks",
+   "lang": "English",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    18.0
+   ],
+   "transcript": [
+    "  > One Aashirvaad atta and two Kurkure. UPI.\n    tools: ['find_customer', 'register_customer', 'add_items', 'place_order']\n    reply: Are you new? Tell me your name. Added 1 Aashirvaad Whole Wheat Atta and 2 Kurkure Masala Munch. Done! ₹315, UPI. Thank you! You won't find this item in the same pack on quick commerce, and there's no convenience fee, platform fee or hidden charge here. Thank you for choosing Lakshmi Akka Store! With a Lakshmi Akka subscription you could have saved another ₹16 (5%) on this bill.\n    speak: Done! 315, UPI. Thank you! You won't find this item in the same pack on quick commerce, and there's no convenience fee, platform fee or hidden charge here. Thank you for choosing Lakshmi Akka Store! With a Lakshmi Akka subscription you could have saved another 16 (5%) on this bill."
+   ]
+  },
+  {
+   "scenario": "product-partial-stock",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    11.1
+   ],
+   "transcript": [
+    "  > 5 Nescafe chahiye. Cash.\n    tools: ['register_customer', 'find_customer', 'add_items', 'place_order']\n    reply: Aap naye ho? Naam bataiye, register kar dete hain. Nescafe Classic sirf 2 hi hai, 2 daal diye. Ho gaya! ₹400, CASH. Dhanyavaad! Aapne ₹20 bachaye: yahi 1 cheezein quick commerce pe fee ke saath ₹420 ki padti, yahan ₹400. Koi convenience fee, platform fee ya hidden charge nahi. Lakshmi Akka Store chunne ke liye shukriya! Lakshmi Akka subscription ke saath aap is bill pe ₹20 (5%) aur bacha sakte the.\n    speak: नेस्कैफे सिर्फ़ 2 हैं, 2 डाल दिए। हो गया! 400 रुपये, कैश। धन्यवाद! आपने 20 रुपये बचाए: यही 1 चीज़ें क्विक कॉमर्स पर फ़ीस के साथ 420 रुपये की पड़तीं, यहाँ 400 रुपये। कोई कन्वीनियंस फ़ीस, प्लैटफ़ॉर्म फ़ीस या छुपा चार्ज नहीं। लक्ष्मी अक्का स्टोर चुनने के लिए शुक्रिया! लक्ष्मी अक्का सब्सक्रिप्शन के साथ आप इस बिल पर 20 रुपये (5%) और बचा सकते थे।"
+   ]
+  },
+  {
+   "scenario": "product-not-stocked",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    10.1
+   ],
+   "transcript": [
+    "  > Ek Pepsi de do.\n    tools: ['register_customer', 'add_items']\n    reply: Pepsi nahi milta, note kar liya.\n    speak: Pepsi नहीं है, नोट कर लिया।"
+   ]
+  },
+  {
+   "scenario": "product-tamil-bread-eggs",
+   "lang": "Tamil",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    30.1
+   ],
+   "transcript": [
+    "  > ஒரு பிரெட், ஆறு முட்டை. யுபிஐ.\n    tools: ['register_customer', 'find_customer', 'register_customer', 'find_customer', 'add_items', 'place_order']\n    reply: நீங்க புதுசா? பேர் சொல்லுங்க. 1 ரொட்டி, 1 முட்டை (6) போட்டாச்சு. சரி! 123 ரூபாய், யுபிஐ. நன்றி! நீங்க 5 ரூபாய் சேமிச்சீங்க: இந்த 2 பொருள் குயிக் காமர்ஸ்-ல கட்டணத்தோட 128 ரூபாய், இங்கே 123 ரூபாய். கன்வீனியன்ஸ் கட்டணம், பிளாட்ஃபார்ம் கட்டணம், மறைமுக கட்டணம் எதுவும் இல்லை. லக்ஷ்மி அக்கா ஸ்டோரைத் தேர்ந்தெடுத்ததுக்கு நன்றி! லக்ஷ்மி அக்கா சப்ஸ்கிரிப்ஷன் இருந்தா இந்த பில்லுல 6 ரூபாய் (5%) இன்னும் சேமிச்சிருக்கலாம்.\n    speak: சரி! 123 ரூபாய், யுபிஐ. நன்றி! நீங்க 5 ரூபாய் சேமிச்சீங்க: இந்த 2 பொருள் குயிக் காமர்ஸ்-ல கட்டணத்தோட 128 ரூபாய், இங்கே 123 ரூபாய். கன்வீனியன்ஸ் கட்டணம், பிளாட்ஃபார்ம் கட்டணம், மறைமுக கட்டணம் எதுவும் இல்லை. லக்ஷ்மி அக்கா ஸ்டோரைத் தேர்ந்தெடுத்ததுக்கு நன்றி! லக்ஷ்மி அக்கா சப்ஸ்கிரிப்ஷன் இருந்தா இந்த பில்லுல 6 ரூபாய் (5%) இன்னும் சேமிச்சிருக்கலாம்."
+   ]
+  },
+  {
+   "scenario": "product-dairy",
+   "lang": "English",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    15.6
+   ],
+   "transcript": [
+    "  > Priya here. One Amul paneer and one Amul butter. UPI.\n    tools: ['find_customer', 'add_items', 'place_order']\n    reply: Hello Priya! Added 1 Amul Fresh Paneer and 1 Amul Butter. Done! ₹163, UPI. Thank you! You saved ₹8: these 2 items cost ₹171 on quick commerce with its fee, ₹163 here. No convenience fee, platform fee or hidden charges. Thank you for choosing Lakshmi Akka Store! With a Lakshmi Akka subscription you could have saved another ₹8 (5%) on this bill.\n    speak: Done! 163, UPI. Thank you! You saved 8: these 2 items cost 171 on quick commerce with its fee, 163 here. No convenience fee, platform fee or hidden charges. Thank you for choosing Lakshmi Akka Store! With a Lakshmi Akka subscription you could have saved another 8 (5%) on this bill."
+   ]
+  },
+  {
+   "scenario": "savings-hinglish",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    20.1
+   ],
+   "transcript": [
+    "  > Main Priya. Do Maggi aur ek Amul doodh. Cash.\n    tools: ['find_customer', 'add_items', 'place_order']\n    reply: Namaste Priya! 2 Maggi aur 1 Amul Taaza add kar diya. Ho gaya! ₹59, CASH. Dhanyavaad! Aapne ₹31 bachaye: yahi 2 cheezein quick commerce pe fee ke saath ₹90 ki padti, yahan ₹59. Koi convenience fee, platform fee ya hidden charge nahi. Lakshmi Akka Store chunne ke liye shukriya! Lakshmi Akka subscription ke saath aap is bill pe ₹3 (5%) aur bacha sakte the.\n    speak: हो गया! 59 रुपये, कैश। धन्यवाद! आपने 31 रुपये बचाए: यही 2 चीज़ें क्विक कॉमर्स पर फ़ीस के साथ 90 रुपये की पड़तीं, यहाँ 59 रुपये। कोई कन्वीनियंस फ़ीस, प्लैटफ़ॉर्म फ़ीस या छुपा चार्ज नहीं। लक्ष्मी अक्का स्टोर चुनने के लिए शुक्रिया! लक्ष्मी अक्का सब्सक्रिप्शन के साथ आप इस बिल पर 3 रुपये (5%) और बचा सकते थे।"
+   ]
+  },
+  {
+   "scenario": "savings-tamil",
+   "lang": "Tamil",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    22.7
+   ],
+   "transcript": [
+    "  > நான் லட்சுமி. ஒரு அமுல் பால். கேஷ்.\n    tools: ['find_customer', 'add_items', 'place_order']\n    reply: வணக்கம் லட்சுமி அக்கா! லக்ஷ்மி அக்கா பிரீமியம் மெம்பருக்கு வரவேற்பு. 1 அமுல் பால் போட்டாச்சு. சரி! 28 ரூபாய், கேஷ். நன்றி! நீங்க லக்ஷ்மி அக்கா மெம்பர்: விலை பொருத்தம், டெலிவரி, ஹேண்ட்லிங், பிளாட்ஃபார்ம் கட்டணம் எதுவும் இல்லை. மெம்பர் தள்ளுபடி 5%: 1 ரூபாய் குறைவு. நீங்க 32 ரூபாய் சேமிச்சீங்க: இந்த 1 பொருள் குயிக் காமர்ஸ்-ல கட்டணத்தோட 60 ரூபாய், இங்கே 28 ரூபாய். கன்வீனியன்ஸ் கட்டணம், பிளாட்ஃபார்ம் கட்டணம், மறைமுக கட்டணம் எதுவும் இல்லை. லக்ஷ்மி அக்கா ஸ்டோரைத் தேர்ந்தெடுத்ததுக்கு நன்றி!\n    speak: சரி! 28 ரூபாய், கேஷ். நன்றி! நீங்க லக்ஷ்மி அக்கா மெம்பர்: விலை பொருத்தம், டெலிவரி, ஹேண்ட்லிங், பிளாட்ஃபார்ம் கட்டணம் எதுவும் இல்லை. மெம்பர் தள்ளுபடி 5%: 1 ரூபாய் குறைவு. நீங்க 32 ரூபாய் சேமிச்சீங்க: இந்த 1 பொருள் குயிக் காமர்ஸ்-ல கட்டணத்தோட 60 ரூபாய், இங்கே 28 ரூபாய். கன்வீனியன்ஸ் கட்டணம், பிளாட்ஃபார்ம் கட்டணம், மறைமுக கட்டணம் எதுவும் இல்லை. லக்ஷ்மி அக்கா ஸ்டோரைத் தேர்ந்தெடுத்ததுக்கு நன்றி!"
+   ]
+  },
+  {
+   "scenario": "savings-hindi",
+   "lang": "Hindi",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    17.3
+   ],
+   "transcript": [
+    "  > मैं प्रिया। दो मैगी, कैश।\n    tools: ['find_customer', 'add_items', 'place_order']\n    reply: नमस्ते प्रिया! 2 मैगी जोड़ दिया। हो गया! 30 रुपये, कैश। धन्यवाद! आपने 30 रुपये बचाए: यही 1 चीज़ें क्विक कॉमर्स पर फ़ीस के साथ 60 रुपये की पड़तीं, यहाँ 30 रुपये। कोई कन्वीनियंस फ़ीस, प्लैटफ़ॉर्म फ़ीस या छुपा चार्ज नहीं। लक्ष्मी अक्का स्टोर चुनने के लिए शुक्रिया! लक्ष्मी अक्का सब्सक्रिप्शन के साथ आप इस बिल पर 2 रुपये (5%) और बचा सकते थे।\n    speak: हो गया! 30 रुपये, कैश। धन्यवाद! आपने 30 रुपये बचाए: यही 1 चीज़ें क्विक कॉमर्स पर फ़ीस के साथ 60 रुपये की पड़तीं, यहाँ 30 रुपये। कोई कन्वीनियंस फ़ीस, प्लैटफ़ॉर्म फ़ीस या छुपा चार्ज नहीं। लक्ष्मी अक्का स्टोर चुनने के लिए शुक्रिया! लक्ष्मी अक्का सब्सक्रिप्शन के साथ आप इस बिल पर 2 रुपये (5%) और बचा सकते थे।"
+   ]
+  },
+  {
+   "scenario": "savings-english",
+   "lang": "English",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    14.4
+   ],
+   "transcript": [
+    "  > Hi, this is Priya. One Amul butter, cash.\n    tools: ['find_customer', 'add_items', 'place_order']\n    reply: Hello Priya! Added 1 Amul Butter. Done! ₹63, CASH. Thank you! You saved ₹33: these 1 items cost ₹96 on quick commerce with its fee, ₹63 here. No convenience fee, platform fee or hidden charges. Thank you for choosing Lakshmi Akka Store! With a Lakshmi Akka subscription you could have saved another ₹3 (5%) on this bill.\n    speak: Done! 63, CASH. Thank you! You saved 33: these 1 items cost 96 on quick commerce with its fee, 63 here. No convenience fee, platform fee or hidden charges. Thank you for choosing Lakshmi Akka Store! With a Lakshmi Akka subscription you could have saved another 3 (5%) on this bill."
+   ]
+  },
+  {
+   "scenario": "product-snacks",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    21.4
+   ],
+   "transcript": [
+    "  > Do Lays aur ek Haldiram bhujia. Cash.\n    tools: ['find_customer', 'register_customer', 'add_items', 'place_order']\n    reply: Aap naye ho? Naam bataiye, register kar dete hain. 2 Lay's Magic Masala aur 1 Haldiram's Bhujia add kar diya. Ho gaya! ₹95, CASH. Dhanyavaad! Aapne ₹35 bachaye: yahi 1 cheezein quick commerce pe fee ke saath ₹90 ki padti, yahan ₹55. Koi convenience fee, platform fee ya hidden charge nahi. Lakshmi Akka Store chunne ke liye shukriya! Lakshmi Akka subscription ke saath aap is bill pe ₹5 (5%) aur bacha sakte the.\n    speak: हो गया! 95 रुपये, कैश। धन्यवाद! आपने 35 रुपये बचाए: यही 1 चीज़ें क्विक कॉमर्स पर फ़ीस के साथ 90 रुपये की पड़तीं, यहाँ 55 रुपये। कोई कन्वीनियंस फ़ीस, प्लैटफ़ॉर्म फ़ीस या छुपा चार्ज नहीं। लक्ष्मी अक्का स्टोर चुनने के लिए शुक्रिया! लक्ष्मी अक्का सब्सक्रिप्शन के साथ आप इस बिल पर 5 रुपये (5%) और बचा सकते थे।"
+   ]
+  },
+  {
+   "scenario": "shop-reorder",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    18.0
+   ],
+   "transcript": [
+    "  > Kya kya khatam ho raha hai? Supplier ko message bana do.\n    tools: ['low_stock_report', 'reorder_suggestions', 'draft_reorder']\n    reply: Nandini Toned Milk 500ml: 0 left (reorder at 12); Top Ramen Curry Noodles 70g: 0 left (reorder at 6); Britannia Marie Gold 250g: 0 left (reorder at 6); Hide & Seek Choco Chip 120g: 0 left (reorder at 6); Sunfeast Mom's Magic 75g: 0 left (reorder at 6); Dettol Original 75g: 0 left (reorder at 6); Pepsodent Germicheck 150g: 0 left (reorder at 6); Ariel Matic 1kg: 0 left (reorder at 4); Pril Bar 200g: 0 left (reorder at 4); Bingo Mad Angles 66g: 0 left (reorder at 8); Nescafe Classic 45g: 2 left (reorder at 3); Britannia Bourbon 120g: 3 left (reorder at 6); Nandini Shubham Milk 500ml: 4 left (reorder at 8) Nandini Milk Parlour Depot (SUP04): Nandini Toned Milk 500ml x24 (stock 0), Nandini Shubham Milk 500ml x12 (stock 4), 'nandini milk' asked 1x (not stocked), 'nandini doodh' asked 1x (not stocked) | Venkateshwara Traders (SUP03): Britannia Marie Gold 250g x12 (stock 0), Dettol Original 75g x12 (stock 0), Pepsodent Germicheck 150g x12 (stock 0), Ariel Matic 1kg x8 (stock 0), Pril Bar 200g x8 (stock 0), Britannia Bourbon 120g x9 (stock 3) | Sri Lakshmi Distributors (SUP01): Nescafe Classic 45g x4 (stock 2) | Balaji Agencies (SUP02): Top Ramen Curry Noodles 70g x12 (stock 0), Hide & Seek Choco Chip 120g x12 (stock 0), Sunfeast Mom's Magic 75g x12 (stock 0), Bingo Mad Angles 66g x16 (stock 0), 'too yumm chips' asked 1x (not stocked), 'ragi hittu' asked 1x (not stocked), 'ragi flour' asked 1x (not stocked) | Amul Dairy Point HSR (SUP05): 'amul kool' asked 3x (not stocked) Draft for Venkateshwara Traders: Namaste Manjunath bhai, Lakshmi Akka Store se order: Britannia Marie Gold 250g x 12, Dettol Original 75g x 12, Pepsodent Germicheck 150g x 12, Ariel Matic 1kg x 8, Pril Bar 200g x 8, Britannia Bourbon 120g x 9. Kal tak bhej dijiye. Dhanyavaad.\n    speak: "
+   ]
+  },
+  {
+   "scenario": "shop-stock",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    2.8
+   ],
+   "transcript": [
+    "  > 24 Maggi aaye hain.\n    tools: ['update_stock']\n    reply: Maggi 2-Minute Masala Noodles 70g: stock 11 -> 35\n    speak: "
+   ]
+  },
+  {
+   "scenario": "shop-payment",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    4.3
+   ],
+   "transcript": [
+    "  > Sharma ji ne 300 diye.\n    tools: ['find_customer', 'record_payment']\n    reply: Sharma ji found. Udhaar ₹340, credit room ₹660. Usually buys: Maggi 2-Minute Masala Noodles 70g, Britannia Good Day Cashew 82.7g, Nandini Toned Milk 500ml. Lakshmi Akka member: price match + no fees. Sharma ji paid ₹300. Udhaar ₹340 -> ₹40\n    speak: "
+   ]
+  },
+  {
+   "scenario": "shop-summary",
+   "lang": "Tanglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    5.3
+   ],
+   "transcript": [
+    "  > Inniku kanakku sollunga.\n    tools: ['daily_summary']\n    reply: Today: 0 orders, ₹0 sales, ₹0 on udhaar, ₹0 collected.\n    speak: "
+   ]
+  }
+ ]
+}

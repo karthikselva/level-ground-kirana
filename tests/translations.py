@@ -81,6 +81,7 @@ TR = {
     "मैं प्रिया। दो मैगी, कैश।": ("Main Priya. Do Maggi, cash.", "I'm Priya. Two Maggi, cash."),
     "Hi, this is Priya. One Amul butter, cash.": (None, "(same, English)"),
     "அக்கா, ஒரு மேக்புக் ப்ரோ குடுங்க.": ("Akka, oru MacBook Pro kudunga.", "Akka, give me one MacBook Pro."),
+    "நான் லட்சுமி அக்கா மெம்பர் ஆகணும்.": ("Naan Lakshmi Akka member aaganum.", "I want to become a Lakshmi Akka member."),
 }
 
 

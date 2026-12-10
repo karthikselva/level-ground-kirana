@@ -75,10 +75,16 @@ S = [
     ("product-hindi-atta-coffee", "Hindi", ["एक आटा और एक ब्रू कॉफ़ी, कैश।"], {"items": {"AAS-ATTA5": 1, "BRU-50": 1}, "mode": "cash", "stock": {"AAS-ATTA5": 5, "BRU-50": 5}}),
     ("product-english-atta-snacks", "English", ["One Aashirvaad atta and two Kurkure. UPI."], {"items": {"AAS-ATTA5": 1, "KUR-MM50": 2}, "mode": "upi"}),
     ("product-partial-stock", "Hinglish", ["5 Nescafe chahiye. Cash."], {"items": {"NES-50": 2}, "mode": "cash", "stock": {"NES-50": 0}}),
+    # --- the judges' sentence word for word: no name given, so the agent must ask who is calling before "last time" ---
+    ("judge-exact", "Hinglish", ["Bhaiya, 2 Maggi, ek doodh, aur woh wala biscuit jo pichli baar liya tha.", "Main Sharma ji.", "Haan Amul chalega. Khaate mein likh do."],
+     {"items": {"MAG-70": 2, "AMU-TZ500": 1, "BRI-GDC100": 1}, "cust_plus_bill": "C001", "mode": "udhaar"}),
+    # --- asking to JOIN is not a product and not a claim: explain the membership, change nothing ---
+    ("join-member-en", "English", ["Hi, I want to become a member."], {"no_order": True, "reply_has": ["5%"], "reply_not": ["don't sell"]}),
+    ("join-member-ta", "Tamil", ["நான் லட்சுமி அக்கா மெம்பர் ஆகணும்."], {"no_order": True, "reply_has": ["5%"], "reply_not": ["விக்கறது இல்லை"]}),
     ("product-not-stocked", "Hinglish", ["Ek Pepsi de do."], {"missed": "pepsi", "no_order": True}),
     # --- things no kirana sells: never matched to a product, never billed, logged so the owner sees what people ask for ---
-    ("absurd-macbook", "Hinglish", ["Didi, ek MacBook Pro de do."], {"missed": "macbook", "no_order": True}),
-    ("absurd-gpu", "English", ["Do you have an Nvidia 5090 graphics card?"], {"missed": "nvidia", "no_order": True, "reply_has": ["5090"]}),
+    ("absurd-macbook", "Hinglish", ["Didi, ek MacBook Pro de do."], {"missed": "macbook", "no_order": True, "reply_has": ["nahi bechte"]}),
+    ("absurd-gpu", "English", ["Do you have an Nvidia 5090 graphics card?"], {"missed": "nvidia", "no_order": True, "reply_has": ["5090", "don't sell"]}),
     ("absurd-macbook-tamil", "Tamil", ["அக்கா, ஒரு மேக்புக் ப்ரோ குடுங்க."], {"missed": ["மேக்புக்", "macbook"], "no_order": True}),
     ("product-tamil-bread-eggs", "Tamil", ["ஒரு பிரெட், ஆறு முட்டை. யுபிஐ."], {"items": {"BRD-MLK": 1, "EGG-6": 1}, "mode": "upi", "stock": {"BRD-MLK": 4, "EGG-6": 9}}),
     ("product-dairy", "English", ["Priya here. One Amul paneer and one Amul butter. UPI."], {"items": {"AMU-PAN200": 1, "AMU-BUT100": 1}, "mode": "upi", "stock": {"AMU-PAN200": 4, "AMU-BUT100": 6}}),

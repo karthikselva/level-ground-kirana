@@ -29,6 +29,7 @@ INTRO = re.compile(r"\bhere\b|\bcustomer\b|mera naam|my name|en peru|\bpeyar\b|�
 REQUEST = re.compile(r"\b(de do|dedo|dena|dijiye|chahiye|kudunga|kudu|venum|vennum|give me|i want|please)\b|दे दो|दीजिए|चाहिए|குடுங்க|கொடுங்க|வேணும்", re.I)
 POSSESSIVE = re.compile(r"\b(ka|ki|ke|kitna|'s|oda|udaiya)\b|का|की|के|ஓட|உடைய", re.I)
 MEMBER_CLAIM = re.compile(r"\b(member|subscriber|subscribed|subscription)\b|मेंबर|सब्सक्राइबर|மெம்பர்|சப்ஸ்கிரைபர்", re.I)
+JOIN = re.compile(r"become a member|join|sign me up|membership|subscribe\b|subscription le|member ban|member bana|मेंबर बन|मेंबरशिप|सदस्य बन|மெம்பர் ஆக|மெம்பர்ஷிப்|சேரணும்", re.I)   # asking to join, not claiming
 
 SHOP_INTENTS = [
     (re.compile(r"supplier|message|reorder|order bana|order pannu|மெசேஜ்", re.I), ["reorder_suggestions", "draft_reorder"]),
@@ -315,7 +316,8 @@ class Agent:
         tools = self.tools_for(role)
         staff_ask = role == "customer" and bool(STAFF_ONLY.search(text))
         st["staff_block"] = staff_ask
-        st["member_claim"] = role == "customer" and bool(MEMBER_CLAIM.search(text))
+        st["join_ask"] = role == "customer" and bool(JOIN.search(text))
+        st["member_claim"] = role == "customer" and bool(MEMBER_CLAIM.search(text)) and not st["join_ask"]
         turn_events, results = [], []
         reply = ""
         t_turn = time.time()
@@ -476,7 +478,7 @@ class Agent:
                             yield (kind, data)
                         names.append(tool)
                     break
-        if role == "customer" and CONFIG["grounding"] and not st.get("staff_block")                 and not any(n in ("add_items", "search_products", "place_order") for n, _, _ in results):
+        if role == "customer" and CONFIG["grounding"] and not st.get("staff_block") and not st.get("join_ask")                 and not any(n in ("add_items", "search_products", "place_order") for n, _, _ in results):
             # the model never looked the item up (e.g. "Ek Pepsi de do"): the host searches, which logs missed demand
             products = db.products(db.connect())
             for seg in split_items(text):
@@ -489,7 +491,7 @@ class Agent:
                     async for kind, data in self._host_call(sid, "search_products", {"query": q}, results, turn_events):
                         yield (kind, data)
         t3 = time.time()
-        composed = compose.reply(results, lang, role, st) if (CONFIG["early_stop"] or not reply) else ""
+        composed = compose.reply(results, lang, role, st) if (CONFIG["early_stop"] or not reply or st.get("join_ask")) else ""
         final = composed or reply or compose.fallback_unclear(lang)
         ev = {"type": "compose", "name": "reply", "args": {"lang": lang}, "result": final[:200], "ms": int((time.time() - t3) * 1000),
               "detail": {"source": "host template from tool results" if composed else "LLM text"}}
