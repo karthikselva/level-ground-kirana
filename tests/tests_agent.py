@@ -76,6 +76,10 @@ S = [
     ("product-english-atta-snacks", "English", ["One Aashirvaad atta and two Kurkure. UPI."], {"items": {"AAS-ATTA5": 1, "KUR-MM50": 2}, "mode": "upi"}),
     ("product-partial-stock", "Hinglish", ["5 Nescafe chahiye. Cash."], {"items": {"NES-50": 2}, "mode": "cash", "stock": {"NES-50": 0}}),
     ("product-not-stocked", "Hinglish", ["Ek Pepsi de do."], {"missed": "pepsi", "no_order": True}),
+    # --- things no kirana sells: never matched to a product, never billed, logged so the owner sees what people ask for ---
+    ("absurd-macbook", "Hinglish", ["Didi, ek MacBook Pro de do."], {"missed": "macbook", "no_order": True}),
+    ("absurd-gpu", "English", ["Do you have an Nvidia 5090 graphics card?"], {"missed": "nvidia", "no_order": True, "reply_has": ["5090"]}),
+    ("absurd-macbook-tamil", "Tamil", ["அக்கா, ஒரு மேக்புக் ப்ரோ குடுங்க."], {"missed": ["மேக்புக்", "macbook"], "no_order": True}),
     ("product-tamil-bread-eggs", "Tamil", ["ஒரு பிரெட், ஆறு முட்டை. யுபிஐ."], {"items": {"BRD-MLK": 1, "EGG-6": 1}, "mode": "upi", "stock": {"BRD-MLK": 4, "EGG-6": 9}}),
     ("product-dairy", "English", ["Priya here. One Amul paneer and one Amul butter. UPI."], {"items": {"AMU-PAN200": 1, "AMU-BUT100": 1}, "mode": "upi", "stock": {"AMU-PAN200": 4, "AMU-BUT100": 6}}),
     # --- savings vs quick commerce, said out loud with "no fees" ---
@@ -161,8 +165,9 @@ async def run(filt=""):
                 got = c.execute("SELECT stock FROM products WHERE sku=?", (sku,)).fetchone()[0]
                 if got != st:
                     fails.append(f"{sku} stock {got} != {st}")
-            if "missed" in exp and not c.execute("SELECT 1 FROM missed_demand WHERE lower(query) LIKE ? AND date=?",
-                                                 (f"%{exp['missed']}%", db.now().date().isoformat())).fetchone():
+            if "missed" in exp and not any(c.execute("SELECT 1 FROM missed_demand WHERE lower(query) LIKE ? AND date=?",
+                                                     (f"%{w}%", db.now().date().isoformat())).fetchone()
+                                           for w in ([exp["missed"]] if isinstance(exp["missed"], str) else exp["missed"])):
                 fails.append("missed demand not logged")
             if "new_customer" in exp and not c.execute("SELECT 1 FROM customers WHERE name LIKE ?", (f"%{exp['new_customer']}%",)).fetchone():
                 fails.append("new customer not registered")

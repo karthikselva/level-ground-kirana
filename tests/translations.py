@@ -80,6 +80,7 @@ TR = {
     "நான் லட்சுமி. ஒரு அமுல் பால். கேஷ்.": ("Naan Lakshmi. Oru Amul paal. Cash.", "I'm Lakshmi. One Amul milk. Cash."),
     "मैं प्रिया। दो मैगी, कैश।": ("Main Priya. Do Maggi, cash.", "I'm Priya. Two Maggi, cash."),
     "Hi, this is Priya. One Amul butter, cash.": (None, "(same, English)"),
+    "அக்கா, ஒரு மேக்புக் ப்ரோ குடுங்க.": ("Akka, oru MacBook Pro kudunga.", "Akka, give me one MacBook Pro."),
 }
 
 

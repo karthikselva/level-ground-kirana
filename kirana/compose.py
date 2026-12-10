@@ -17,6 +17,15 @@ CUST_SCRIPT = {"Sharma ji": ("शर्मा जी", "ஷர்மா ஜி")
                "Anjali": ("अंजलि", "அஞ்சலி")}
 
 
+
+def item_name(q: str) -> str:
+    """'Ek Pepsi' -> 'Pepsi', but 'Nvidia 5090' stays 'Nvidia 5090' (only a leading quantity is dropped)."""
+    from .lang import parse_qty
+    q = (q or "").strip(" .,!?।")
+    rest = parse_qty(q)[1] or ""
+    keep = q[len(q) - len(rest):] if rest and q.lower().endswith(rest.lower()) else q   # keep the caller's casing
+    return keep[:1].upper() + keep[1:]
+
 def cname(n: str, lang: str) -> str:
     if lang in ("Hindi", "Tamil") and n in CUST_SCRIPT:
         return CUST_SCRIPT[n][0 if lang == "Hindi" else 1]
@@ -159,7 +168,7 @@ def reply(results, lang, role, st) -> str:
                     if alt:
                         out.append(t["oos"].format(item=x["query"], alt=name(alt["sku"], lang), price=alt["price"]))
                     else:
-                        out.append(t["missing"].format(item=(__import__("kirana.lang", fromlist=["parse_qty"]).parse_qty(x["query"])[1] or x["query"]).title()))
+                        out.append(t["missing"].format(item=item_name(x["query"])))
             tried = any(m == "place_order" for m, _, _ in results)
             if not placed and r["cart_total"] > 0:
                 out.append(t["total"].format(total=r["cart_total"]))
@@ -205,7 +214,7 @@ def reply(results, lang, role, st) -> str:
             else:
                 from .lang import parse_qty
                 sq = args.get("query", "")
-                out.append(t["missing"].format(item=(parse_qty(sq)[1] or sq).title()))
+                out.append(t["missing"].format(item=item_name(sq)))
         elif n == "get_purchase_history" and r.get("ok") and r.get("items") and not any(x[0] == "add_items" for x in results):
             out.append(f"{name(r['items'][0]['sku'], lang)} ({r['items'][0]['date']})")
     if all(n in ("find_customer", "register_customer", "get_purchase_history") for n, _, _ in results) and any(r.get("ok") for _, _, r in results):

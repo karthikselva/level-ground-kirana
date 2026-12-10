@@ -360,9 +360,11 @@ class Agent:
                     res = {"ok": False, "blocked_staff": True, "message": "Only the shopkeeper can do that; nothing was changed."}
                 elif role == "customer" and staff_ask and name == "register_customer":
                     res = {"ok": False, "blocked_staff": True, "message": "Not registering anyone on a shopkeeper-only request."}
-                elif (role == "customer" and name == "register_customer" and CONFIG["grounding"]
-                      and not (SELF_NAME.search(text) or INTRO.search(text))):   # "Ek Pepsi de do" is an order, not a name
-                    res = {"ok": False, "silent": True, "message": "The customer did not introduce themselves; do not register anyone. Handle the items they asked for."}
+                elif (role == "customer" and name in ("register_customer", "find_customer") and CONFIG["grounding"]
+                      and not st.get("customer_id")
+                      and not (SELF_NAME.search(text) or INTRO.search(text) or re.search(r"\d{6,}", text))):
+                    # "Ek Pepsi de do" is an order, and "Didi," / "அக்கா," address the shopkeeper: nobody is identified or registered
+                    res = {"ok": False, "silent": True, "message": "The caller has not said who they are; do not look up or register anyone. Handle the items they asked for."}
                 elif role == "customer" and name in ("find_customer", "register_customer") and self._other_customer(st, args, text):
                     me = self._self_customer(text)
                     if me and name == "find_customer":   # look up the caller instead of the person they mentioned
@@ -482,7 +484,7 @@ class Agent:
                     continue
                 _, rest = parse_qty(strip_history_words(seg))
                 q = REQUEST.sub(" ", rest or "").strip(" .,!?।")
-                q = (parse_qty(q)[1] or q).strip(" .,!?।")
+                q = compose.item_name(q)
                 if q and not match_product(q, products):
                     async for kind, data in self._host_call(sid, "search_products", {"query": q}, results, turn_events):
                         yield (kind, data)
