@@ -97,6 +97,26 @@ def dev_views(turns):
 
 
 # ---------------- customer ----------------
+def shelf_md():
+    """Side panel: items Zepto also sells (same pack) with our price vs Zepto's, and what's out of stock."""
+    import csv
+    from . import db
+    from .servers.orders import QC_FILE
+    qc = {r["sku"]: float(r["qc_price"]) for r in csv.DictReader(open(QC_FILE, encoding="utf-8"))} if QC_FILE.exists() else {}
+    rows = list(db.connect().execute("SELECT sku, name, unit_price, stock FROM products ORDER BY name"))
+    lines = ["| Item | Ours | Zepto | Stock |", "|---|---:|---:|---|"]
+    for r in rows:
+        if r["sku"] in qc:
+            st = "❌ out" if r["stock"] <= 0 else (f"⚠️ {r['stock']}" if r["stock"] <= 3 else f"✅ {r['stock']}")
+            lines.append(f"| {r['name']} | ₹{r['unit_price']:g} | ₹{qc[r['sku']]:g} | {st} |")
+    out = [r["name"] for r in rows if r["stock"] <= 0]
+    nl = chr(10)
+    md = "**Zepto price check (same brand, same pack)**" + nl * 2 + nl.join(lines)
+    md += nl * 2 + "_Zepto adds a ₹30 fee on orders under ₹99; we charge no fees._"
+    md += nl * 2 + "**❌ Out of stock:** " + (", ".join(out) or "none")
+    return md
+
+
 ANON = "📵 Unknown caller · not in database · number withheld"
 
 
@@ -493,6 +513,8 @@ def build():
                     gr.Markdown("### MCP tool calls (live)")
                     trace = gr.Markdown("_No tool calls yet._", height=420)
                     bill = gr.Markdown("_No bill yet._")
+                    with gr.Accordion("🏪 Our prices vs Zepto · stock (for reference)", open=True):
+                        shelf = gr.Markdown(shelf_md(), height=320)
             with gr.Group(visible=False) as devbox:
                 gr.Markdown("### 🛠 Developer mode: last turn")
                 with gr.Tabs():
@@ -502,14 +524,14 @@ def build():
                         log = gr.HTML(devview.event_log_html([]))
             outs = [chat, ev, turns, trace, bill, voice_out, txt, mic, flow, log]
             ins = [txt, mic, lang, mute, sid, chat, ev, turns]
-            send.click(customer_turn, ins, outs)
-            txt.submit(customer_turn, ins, outs)
+            send.click(customer_turn, ins, outs).then(shelf_md, None, shelf)
+            txt.submit(customer_turn, ins, outs).then(shelf_md, None, shelf)
             mic.stop_recording(customer_turn, ins, outs)
             nc_out = [sid, chat, ev, turns, trace, bill, voice_out, flow, log]
             newc.click(new_call, [lang, caller], nc_out)
-            caller.change(new_call, [lang, caller], nc_out)
+            caller.change(new_call, [lang, caller], nc_out).then(shelf_md, None, shelf)
             lang.change(new_call, [lang, caller], nc_out)
-            rst.click(reset_demo, [], [rst_out]).then(new_call, [lang, caller], nc_out)
+            rst.click(reset_demo, [], [rst_out]).then(new_call, [lang, caller], nc_out).then(shelf_md, None, shelf)
             demo.load(new_call, [lang], nc_out)
 
         with gr.Tab("🧑‍💼 Shopkeeper"):
