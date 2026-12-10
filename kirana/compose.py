@@ -204,8 +204,8 @@ def reply(results, lang, role, st) -> str:
                 out.append(f"{name(m0['sku'], lang)}: ₹{m0['price']}" + (" ✓" if m0["stock"] > 0 else " ✗"))
             else:
                 from .lang import parse_qty
-                q = args.get("query", "")
-                out.append(t["missing"].format(item=(parse_qty(q)[1] or q).title()))
+                sq = args.get("query", "")
+                out.append(t["missing"].format(item=(parse_qty(sq)[1] or sq).title()))
         elif n == "get_purchase_history" and r.get("ok") and r.get("items") and not any(x[0] == "add_items" for x in results):
             out.append(f"{name(r['items'][0]['sku'], lang)} ({r['items'][0]['date']})")
     if all(n in ("find_customer", "register_customer", "get_purchase_history") for n, _, _ in results) and any(r.get("ok") for _, _, r in results):
