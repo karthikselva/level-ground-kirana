@@ -1,0 +1,25 @@
+{
+ "model": "qwen3:1.7b",
+ "grounding": true,
+ "results": [
+  {
+   "scenario": "hinglish-main",
+   "lang": "Hinglish",
+   "ok": false,
+   "fails": [
+    "total None != 78",
+    "MAG-70 stock 11 != 9",
+    "AMU-TZ500 stock 18 != 17",
+    "BRI-GDC100 stock 14 != 13"
+   ],
+   "secs": [
+    69.3,
+    8.2
+   ],
+   "transcript": [
+    "  > Didi, main Sharma ji. 2 Maggi, ek doodh, aur woh wala biscuit jo pichli baar liya tha.\n    tools: ['find_customer', 'get_purchase_history', 'add_items']\n    reply: Namaste Sharma ji! 2 Maggi aur 1 Good Day Cashew add kar diya. Nandini milk khatam hai, Amul Taaza ₹29 chalega? Abhi tak ₹49.\n    speak: 2 मैगी और 1 गुड डे काजू जोड़ दिया। नंदिनी दूध ख़त्म है, अमूल ताज़ा 29 रुपये का चलेगा? अभी तक कुल 49 रुपये।",
+    "  > Haan Amul chalega. Khaate mein likh do.\n    tools: ['add_items', 'place_order']\n    reply: 1 Amul Taaza add kar diya. Abhi tak ₹29. Udhaar needs a known customer. Ask their name first.\n    speak: Udhaar needs a known customer. Ask their name first."
+   ]
+  }
+ ]
+}

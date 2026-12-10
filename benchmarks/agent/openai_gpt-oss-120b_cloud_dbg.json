@@ -1,0 +1,16 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "grounding": true,
+ "results": [
+  {
+   "scenario": "hinglish-main",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    9.4,
+    3.6
+   ]
+  }
+ ]
+}

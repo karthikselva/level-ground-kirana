@@ -1,0 +1,159 @@
+{
+ "model": "qwen3:1.7b",
+ "grounding": true,
+ "results": [
+  {
+   "scenario": "hinglish-main",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    13.6,
+    4.0
+   ]
+  },
+  {
+   "scenario": "tanglish-main",
+   "lang": "Tanglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    30.2,
+    4.3
+   ]
+  },
+  {
+   "scenario": "hindi-main",
+   "lang": "Hindi",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    176.5,
+    14.5
+   ]
+  },
+  {
+   "scenario": "tamil-main",
+   "lang": "Tamil",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    43.9,
+    7.5
+   ]
+  },
+  {
+   "scenario": "english-main",
+   "lang": "English",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    24.0,
+    3.8
+   ]
+  },
+  {
+   "scenario": "hinglish-cancel",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    14.0,
+    9.3,
+    5.0
+   ]
+  },
+  {
+   "scenario": "rahul-over-limit",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    13.4
+   ]
+  },
+  {
+   "scenario": "priya-no-credit",
+   "lang": "English",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    10.8
+   ]
+  },
+  {
+   "scenario": "missed-demand",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    3.3
+   ]
+  },
+  {
+   "scenario": "new-customer",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    8.5,
+    4.2
+   ]
+  },
+  {
+   "scenario": "tanglish-new",
+   "lang": "Tanglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    16.9,
+    4.6
+   ]
+  },
+  {
+   "scenario": "no-pay-no-order",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    16.2
+   ]
+  },
+  {
+   "scenario": "shop-reorder",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    15.5
+   ]
+  },
+  {
+   "scenario": "shop-stock",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    3.5
+   ]
+  },
+  {
+   "scenario": "shop-payment",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    4.0
+   ]
+  },
+  {
+   "scenario": "shop-summary",
+   "lang": "Tanglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    3.1
+   ]
+  }
+ ]
+}

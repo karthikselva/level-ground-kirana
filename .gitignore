@@ -1,0 +1,22 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+*.db
+.DS_Store
+bills/*
+!bills/.gitkeep
+models/
+node_modules/
+bench_audio/
+*.log
+!benchmarks/*.log
+kirana.db*
+bench.db*
+bench_bills/
+*.wav
+uv.lock.bak
+# Google / service-account keys never go in the repo
+*service-account*.json
+lakshmi-akka-store-*.json
+keys/

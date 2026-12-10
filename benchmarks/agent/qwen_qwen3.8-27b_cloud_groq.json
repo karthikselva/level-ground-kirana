@@ -1,0 +1,163 @@
+{
+ "model": "qwen/qwen3.8-27b",
+ "grounding": true,
+ "results": [
+  {
+   "scenario": "hinglish-main",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    1.8,
+    1.7
+   ]
+  },
+  {
+   "scenario": "tanglish-main",
+   "lang": "Tanglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    6.0,
+    14.7
+   ]
+  },
+  {
+   "scenario": "hindi-main",
+   "lang": "Hindi",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    17.5,
+    10.6
+   ]
+  },
+  {
+   "scenario": "tamil-main",
+   "lang": "Tamil",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    35.0,
+    10.6
+   ]
+  },
+  {
+   "scenario": "english-main",
+   "lang": "English",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    9.5,
+    22.1
+   ]
+  },
+  {
+   "scenario": "hinglish-cancel",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    21.1,
+    9.6,
+    11.6
+   ]
+  },
+  {
+   "scenario": "rahul-over-limit",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    20.2
+   ]
+  },
+  {
+   "scenario": "priya-no-credit",
+   "lang": "English",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    9.4
+   ]
+  },
+  {
+   "scenario": "missed-demand",
+   "lang": "Hinglish",
+   "ok": false,
+   "fails": [
+    "missed demand not logged"
+   ],
+   "secs": [
+    20.0
+   ]
+  },
+  {
+   "scenario": "new-customer",
+   "lang": "Hinglish",
+   "ok": false,
+   "fails": [
+    "new customer not registered"
+   ],
+   "secs": [
+    9.6,
+    9.5
+   ]
+  },
+  {
+   "scenario": "tanglish-new",
+   "lang": "Tanglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    20.6,
+    9.6
+   ]
+  },
+  {
+   "scenario": "no-pay-no-order",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    13.1
+   ]
+  },
+  {
+   "scenario": "shop-reorder",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    7.6
+   ]
+  },
+  {
+   "scenario": "shop-stock",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    7.8
+   ]
+  },
+  {
+   "scenario": "shop-payment",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    7.7
+   ]
+  },
+  {
+   "scenario": "shop-summary",
+   "lang": "Tanglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    8.8
+   ]
+  }
+ ]
+}

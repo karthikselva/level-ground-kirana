@@ -1,0 +1,165 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "grounding": true,
+ "results": [
+  {
+   "scenario": "hinglish-main",
+   "lang": "Hinglish",
+   "ok": false,
+   "fails": [
+    "total 58 != 88",
+    "C001 udhaar 398 != 428",
+    "BRI-GDC100 stock 14 != 13"
+   ],
+   "secs": [
+    3.4,
+    1.4
+   ]
+  },
+  {
+   "scenario": "tanglish-main",
+   "lang": "Tanglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    3.9,
+    18.5
+   ]
+  },
+  {
+   "scenario": "hindi-main",
+   "lang": "Hindi",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    13.9,
+    18.0
+   ]
+  },
+  {
+   "scenario": "tamil-main",
+   "lang": "Tamil",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    28.1,
+    10.8
+   ]
+  },
+  {
+   "scenario": "english-main",
+   "lang": "English",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    16.6,
+    6.8
+   ]
+  },
+  {
+   "scenario": "hinglish-cancel",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    13.1,
+    5.7,
+    17.9
+   ]
+  },
+  {
+   "scenario": "rahul-over-limit",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    9.6
+   ]
+  },
+  {
+   "scenario": "priya-no-credit",
+   "lang": "English",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    8.3
+   ]
+  },
+  {
+   "scenario": "missed-demand",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    7.2
+   ]
+  },
+  {
+   "scenario": "new-customer",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    19.9,
+    4.9
+   ]
+  },
+  {
+   "scenario": "tanglish-new",
+   "lang": "Tanglish",
+   "ok": false,
+   "fails": [
+    "total 116 != 58"
+   ],
+   "secs": [
+    7.6,
+    11.4
+   ]
+  },
+  {
+   "scenario": "no-pay-no-order",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    5.0
+   ]
+  },
+  {
+   "scenario": "shop-reorder",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    0.8
+   ]
+  },
+  {
+   "scenario": "shop-stock",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    3.8
+   ]
+  },
+  {
+   "scenario": "shop-payment",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    4.5
+   ]
+  },
+  {
+   "scenario": "shop-summary",
+   "lang": "Tanglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    1.3
+   ]
+  }
+ ]
+}

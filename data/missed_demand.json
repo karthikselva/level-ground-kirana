@@ -1,0 +1,13 @@
+{
+  "_notes": "Items customers asked for that the shop doesn't stock (or had none of). Feeds top_missed_items and reorder_suggestions.",
+  "misses": [
+    {"date": "2026-12-02", "query": "amul kool", "customer_id": "C004"},
+    {"date": "2026-12-03", "query": "too yumm chips", "customer_id": "C004"},
+    {"date": "2026-12-04", "query": "amul kool", "customer_id": null},
+    {"date": "2026-12-05", "query": "nandini doodh", "customer_id": "C001"},
+    {"date": "2026-12-06", "query": "ragi flour", "customer_id": "C003"},
+    {"date": "2026-12-07", "query": "amul kool", "customer_id": "C002"},
+    {"date": "2026-12-07", "query": "ragi hittu", "customer_id": null},
+    {"date": "2026-12-08", "query": "nandini milk", "customer_id": "C005"}
+  ]
+}

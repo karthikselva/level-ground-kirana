@@ -1,0 +1,20 @@
+{
+ "model": "qwen3:1.7b",
+ "grounding": true,
+ "results": [
+  {
+   "scenario": "hinglish-main",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    27.0,
+    4.6
+   ],
+   "transcript": [
+    "  > Didi, main Sharma ji. 2 Maggi, ek doodh, aur woh wala biscuit jo pichli baar liya tha.\n    tools: ['find_customer', 'get_purchase_history', 'add_items']\n    reply: Namaste Sharma ji! 2 Maggi aur 1 Good Day Cashew add kar diya. Nandini milk khatam hai, Amul Taaza ₹28 chalega? Abhi tak ₹60.\n    speak: 2 मैगी और 1 गुड डे काजू जोड़ दिया। नंदिनी दूध ख़त्म है, अमूल ताज़ा 28 रुपये का चलेगा? अभी तक कुल 60 रुपये।",
+    "  > Haan Amul chalega. Khaate mein likh do.\n    tools: ['add_items', 'place_order']\n    reply: 1 Amul Taaza add kar diya. Ho gaya! ₹88 khaate mein likh diya, ab udhaar ₹428. Dhanyavaad! Lakshmi Akka member ho aap: price match aur koi delivery, handling ya platform fee nahi. Inme se 2 cheezein yahan ₹58 ki, quick commerce pe fee ke saath ₹88: aapne ₹30 bachaye. Lakshmi Akka Store chunne ke liye shukriya!\n    speak: हो गया! 88 रुपये खाते में लिख दिए, अब उधार 428 रुपये। धन्यवाद! आप लक्ष्मी अक्का मेंबर हैं: प्राइस मैच, और कोई डिलीवरी, हैंडलिंग या प्लैटफ़ॉर्म फ़ीस नहीं। इनमें से 2 चीज़ें यहाँ 58 रुपये की, क्विक कॉमर्स पर फ़ीस के साथ 88 रुपये: आपने 30 रुपये बचाए। लक्ष्मी अक्का स्टोर चुनने के लिए शुक्रिया!"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "whisper-base (int8)": {
+  "ram_mb": 188,
+  "load_s": 15.6,
+  "note": "faster-whisper, CPU"
+ },
+ "whisper-small (int8)": {
+  "ram_mb": 324,
+  "load_s": 95.2,
+  "note": "faster-whisper, CPU"
+ },
+ "kokoro-82M onnx": {
+  "ram_mb": 378,
+  "load_s": 23.7,
+  "note": "Hindi/English voices"
+ },
+ "piper ta_IN-rasa_female-medium": {
+  "ram_mb": 96,
+  "load_s": 27.2,
+  "note": "per voice"
+ },
+ "piper en_GB-alba-medium": {
+  "ram_mb": 94,
+  "load_s": 12.2,
+  "note": "per voice"
+ },
+ "piper hi_IN-pratham-medium": {
+  "ram_mb": 0,
+  "load_s": 0.3,
+  "note": "per voice"
+ },
+ "ollama qwen3:4b-instruct-2507-q4_K_M": {
+  "ram_mb": 3889,
+  "load_s": null,
+  "note": "Ollama resident size, context 8192"
+ },
+ "ollama qwen3:1.7b": {
+  "ram_mb": 2428,
+  "load_s": null,
+  "note": "Ollama resident size, context 8192"
+ },
+ "ollama qwen3:8b": {
+  "ram_mb": 6680,
+  "load_s": null,
+  "note": "Ollama resident size, context 8192"
+ }
+}

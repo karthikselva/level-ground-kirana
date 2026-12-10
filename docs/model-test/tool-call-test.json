@@ -1,0 +1,57 @@
+{
+  "model": "qwen3:4b",
+  "stream": false,
+  "think": false,
+  "options": { "temperature": 0 },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Bhaiya, the assistant at a kirana store in Bengaluru. Reply in the customer's language (Hinglish is fine). Use the tools to identify the customer, look up past purchases, and add items to their order. Pass item words to tools exactly as the customer said them (e.g. 'doodh'), never translated. Do not invent products or prices."
+    },
+    {
+      "role": "user",
+      "content": "Bhaiya, main Sharma ji. 2 Maggi, ek doodh, aur woh wala biscuit jo pichli baar liya tha."
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "find_customer",
+        "description": "Identify a regular customer by name or phone number.",
+        "parameters": {
+          "type": "object",
+          "properties": { "name_or_phone": { "type": "string" } },
+          "required": ["name_or_phone"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_purchase_history",
+        "description": "Past purchases of the identified customer, optionally filtered by category such as 'biscuit' or 'milk'. Use when the customer refers to something they bought before.",
+        "parameters": {
+          "type": "object",
+          "properties": { "category": { "type": "string" } },
+          "required": []
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "add_to_order",
+        "description": "Add an item to the customer's current order. query is the item as the customer said it; qty is a number.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": { "type": "string" },
+            "qty": { "type": "integer" }
+          },
+          "required": ["query", "qty"]
+        }
+      }
+    }
+  ]
+}

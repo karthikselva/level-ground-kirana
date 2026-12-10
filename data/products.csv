@@ -1,0 +1,37 @@
+sku,name,brand,category,pack,unit_price,stock,reorder_level,supplier_id,aliases
+MAG-70,Maggi 2-Minute Masala Noodles 70g,Nestle,noodles,70 g,15,11,10,SUP01,maggi|magi|maggie|noodles|maggi packet|मैगी|மேகி
+MAG-280,Maggi Masala Noodles 4-pack 280g,Nestle,noodles,280 g,60,6,4,SUP01,maggi family pack|maggi 4 pack|bada maggi|मैगी फैमिली पैक|மேகி பெரிய பாக்கெட்
+YIP-70,Sunfeast YiPPee Magic Masala 70g,ITC,noodles,70 g,15,24,10,SUP02,yippee|yipee|yippie noodles|यिप्पी|யிப்பி
+CHI-150,Ching's Hakka Noodles 140g,Ching's,noodles,140 g,34,12,5,SUP03,chings|hakka noodles|chinese noodles|नूडल्स|நூடுல்ஸ்
+NAN-TM500,Nandini Toned Milk 500ml,Nandini,milk,500 ml,26,0,12,SUP04,doodh|dudh|milk|haalu|nandini|nandini milk|toned milk|दूध|பால்|paal|nandini paal|நந்தினி பால்
+NAN-SM500,Nandini Shubham Milk 500ml,Nandini,milk,500 ml,30,4,8,SUP04,shubham|full cream milk|gaadha doodh|शुभम दूध|சுபம் பால்|kettiyana paal
+AMU-TZ500,Amul Taaza Toned Milk 500ml,Amul,milk,500 ml,29,18,8,SUP05,amul|amul taaza|amul milk|taaza|अमूल दूध|அமுல் பால்|amul paal
+NAN-CRD200,Nandini Curd 200g,Nandini,dairy,200 g,15,10,6,SUP04,dahi|curd|mosaru|दही|தயிர்|thayir|tayir
+AMU-BUT100,Amul Butter 100g,Amul,dairy,100 g,63,7,5,SUP05,makhan|butter|amul butter|मक्खन|வெண்ணெய்|vennai|vennei
+AMU-PAN200,Amul Fresh Paneer 200g,Amul,dairy,200 g,100,5,4,SUP05,paneer|पनीर|பனீர்
+BRI-GDC100,Britannia Good Day Cashew 82.7g,Britannia,biscuit,82.7 g,19,14,6,SUP03,good day|goodday|cashew biscuit|kaju biscuit|गुड डे|குட் டே|good day kaju
+BRI-GDB100,Britannia Good Day Butter 150g,Britannia,biscuit,150 g,23,11,6,SUP03,good day butter|butter biscuit|गुड डे बटर|குட் டே பட்டர்
+PAR-G80,Parle-G Glucose Biscuits 80g,Parle,biscuit,80 g,10,40,15,SUP02,parle g|parleg|glucose biscuit|parle|पारले जी|பார்லே ஜி
+BRI-BOU100,Britannia Bourbon 120g,Britannia,biscuit,120 g,15,3,6,SUP03,bourbon|chocolate biscuit|बॉर्बन|போர்பன்
+SUN-DF75,Sunfeast Dark Fantasy Choco Fills 75g,ITC,biscuit,75 g,40,8,4,SUP02,dark fantasy|choco fills|डार्क फैंटसी|டார்க் ஃபேண்டஸி
+PAR-MON120,Parle Monaco 185.6g,Parle,biscuit,185.6 g,31,10,5,SUP02,monaco|salted biscuit|मोनाको|மொனாக்கோ
+TAT-SALT1,Tata Salt 1kg,Tata,staples,1 kg,30,20,8,SUP01,namak|salt|uppu|नमक|உப்பு
+AAS-ATTA5,Aashirvaad Whole Wheat Atta 5kg,ITC,staples,5 kg,275,6,4,SUP02,atta|aata|gehun ka atta|wheat flour|आटा|கோதுமை மாவு|godhumai maavu|gothumai mavu|maavu
+IND-SON5,India Gate Sona Masoori Rice 5kg,India Gate,staples,5 kg,420,5,3,SUP01,chawal|rice|akki|sona masoori|चावल|அரிசி|arisi|ponni|sona arisi
+TOO-DAL1,Tata Sampann Toor Dal 1kg,Tata,staples,1 kg,171,9,5,SUP01,toor dal|arhar dal|dal|togari bele|तूर दाल|अरहर दाल|துவரம் பருப்பு|paruppu|thuvaram paruppu|thuvarai
+FOR-OIL1,Fortune Sunflower Oil 1L,Fortune,staples,1 L,145,8,5,SUP01,tel|oil|sunflower oil|enne|तेल|எண்ணெய்|ennai|ennei|sunflower ennai
+GHE-AMU500,Amul Ghee 1L,Amul,staples,1 L,646,4,3,SUP05,ghee|desi ghee|tuppa|घी|நெய்|nei|ney
+SUG-1,Madhur Sugar 1kg,Madhur,staples,1 kg,74,15,6,SUP01,cheeni|chini|shakkar|sugar|sakkare|चीनी|शक्कर|சர்க்கரை|sakkarai|sarkarai|seeni
+BRO-RL250,Brooke Bond Red Label Tea 250g,HUL,beverages,250 g,143,7,4,SUP03,chai|chai patti|tea|red label|चाय पत्ती|டீ தூள்|tea thool|tea podi
+TAT-TEA250,Tata Tea Premium 250g,Tata,beverages,250 g,119,9,4,SUP01,tata tea|chai patti|टाटा चाय|டாடா டீ
+BRU-50,Bru Instant Coffee 50g,HUL,beverages,50 g,114,6,3,SUP03,coffee|bru|kaapi|कॉफ़ी|காபி|kaapi podi|coffee podi|bru coffee
+NES-50,Nescafe Classic 45g,Nestle,beverages,45 g,200,2,3,SUP01,nescafe|coffee|नेस्कैफे|நெஸ்கஃபே
+SUR-EX1,Surf Excel Easy Wash 1kg,HUL,household,1 kg,164,6,4,SUP03,surf|surf excel|washing powder|detergent|सर्फ|சர்ஃப்|soap podi
+VIM-BAR,Vim Dishwash Bar 250g,HUL,household,250 g,19,25,10,SUP03,vim|vim bar|bartan sabun|विम|விம்|paathiram soap|vim katti
+LIF-BAR,Lifebuoy Soap 100g,HUL,personal care,100 g,35,18,8,SUP03,lifebuoy|sabun|soap|साबुन|சோப்பு|soappu|lifebuoy soappu
+COL-TP100,Colgate Strong Teeth 150g,Colgate,personal care,150 g,95,10,5,SUP03,colgate|toothpaste|manjan|टूथपेस्ट|பற்பசை|paste|colgate paste
+KUR-MM50,Kurkure Masala Munch 50g,PepsiCo,snacks,50 g,20,16,8,SUP02,kurkure|कुरकुरे|குர்குரே
+LAY-MM50,Lay's Magic Masala 50g,PepsiCo,snacks,50 g,20,12,8,SUP02,lays|lays blue|chips|लेज़|லேஸ்
+HAL-BHU200,Haldiram's Bhujia 200g,Haldiram's,snacks,200 g,55,8,4,SUP02,bhujia|namkeen|haldiram|भुजिया|मिक्सचर|மிக்சர்|mixture|kaaram
+EGG-6,Farm Eggs (6),Local,eggs,6 pcs,70,10,6,SUP04,anda|ande|egg|eggs|motte|अंडा|अंडे|முட்டை|muttai|mutta
+BRD-MLK,Modern Milk Bread 350g,Modern,bakery,350 g,53,5,4,SUP04,bread|double roti|pav|ब्रेड|ரொட்டி|பிரெட்|rotti

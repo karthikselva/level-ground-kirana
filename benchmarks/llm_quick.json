@@ -1,0 +1,34 @@
+{
+ "_about": "Measured on the demo laptop (Intel i3-8145U, 2C/4T, 32 GB RAM, no GPU, Windows 11) on 9-10 Dec 2026 with Ollama 0.40, temperature 0, think=false. Test A = Hinglish -> JSON (docs/TONIGHT.md). Test B = single-turn tool call test (docs/model-test/tool-call-test.json). Loop = same demo sentence with stub tool results fed back for up to 4 rounds (benchmarks/loop_test.py): PASS needs find_customer + get_purchase_history + Maggi x2 + doodh + a final reply.",
+ "rows": [
+  {"model": "qwen3:1.7b", "disk_gb": 1.4, "test_a": "good JSON (items as phrases)", "test_a_s": 15.0, "eval_tok_s": 12.6,
+   "test_b": "0/3 (calls find_customer + get_purchase_history, waits for results before add_to_order)", "test_b_s": 6.4,
+   "loop": "3/3", "loop_s": 29, "notes": "Replies in English unless forced; fastest; tool choice good, arguments sometimes wrong (rendu -> qty 1)"},
+  {"model": "qwen3:4b (thinking build)", "disk_gb": 2.5, "test_a": "ran out of tokens thinking", "test_a_s": 72.4, "eval_tok_s": 5.7,
+   "test_b": "0/3 (ignores think=false, prose reasoning, no tool calls)", "test_b_s": 75, "loop": "not run", "loop_s": null,
+   "notes": "The current qwen3:4b tag is the thinking-only 2507 build: unusable on CPU"},
+  {"model": "qwen3:4b-instruct-2507-q4_K_M", "disk_gb": 2.5, "test_a": "not run", "test_a_s": null, "eval_tok_s": null,
+   "test_b": "not run", "test_b_s": null, "loop": "0/3 (skips history; chatty Hinglish replies)", "loop_s": 95,
+   "notes": "Best Hinglish wording, but ~95 s per turn on the i3"},
+  {"model": "qwen3:8b", "disk_gb": 5.2, "test_a": "best JSON (marks needs_history)", "test_a_s": 52.3, "eval_tok_s": 3.8,
+   "test_b": "0/3 (find_customer only, then waits)", "test_b_s": 8.9, "loop": "0/3 (every call correct but one per round: hit the 4-round cap)", "loop_s": 61,
+   "notes": "Most accurate tool arguments; 60-106 s per turn on CPU"}
+ ],
+ "hosted": {
+  "_about": "Free hosted models reachable from Hermes / OpenCode (opencode.ai Zen catalogue, 10 Dec 2026). Direct API calls without the OpenCode client return 'FreeUsageLimitError: Free models work in OpenCode'. So they cannot back this app's agent loop without a paid key; and only open-weights ones would satisfy the hackathon rule even then (grey area: hosted service).",
+  "rows": [
+   {"id": "deepseek-v4.1-flash-free", "canonical": "deepseek/deepseek-v4.1-flash-1017", "open_weights": true, "tools": true},
+   {"id": "nemotron-3.5-lightning-free", "canonical": "nvidia/nemotron-3.5-lightning", "open_weights": true, "tools": true},
+   {"id": "nemotron-3.5-super-vl-free", "canonical": "nvidia/nemotron-3.5-super-vl-120b-a12b", "open_weights": true, "tools": true},
+   {"id": "mimo-v2.6-flash-free", "canonical": "xiaomi/mimo-v2.6-flash", "open_weights": true, "tools": true},
+   {"id": "hy4-flash-free", "canonical": "tencent/hy4-flash", "open_weights": true, "tools": true},
+   {"id": "flint-40b-free", "canonical": "recursive/flint", "open_weights": true, "tools": true},
+   {"id": "big-pickle", "canonical": "-", "open_weights": false, "tools": true},
+   {"id": "iceman-free", "canonical": "-", "open_weights": false, "tools": true},
+   {"id": "seaglass-alpha-free", "canonical": "-", "open_weights": false, "tools": true},
+   {"id": "jev-1.13-free", "canonical": "typesafe/jev-1.13.0", "open_weights": false, "tools": false},
+   {"id": "subq-savant-1.4-free", "canonical": "subquadratic/subq-savant-1.4", "open_weights": false, "tools": true},
+   {"id": "muse-ember-1.1-free", "canonical": "meta/muse-ember-1.1", "open_weights": false, "tools": true}
+  ]
+ }
+}

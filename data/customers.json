@@ -1,0 +1,186 @@
+{
+  "customers": [
+    {
+      "customer_id": "C001",
+      "name": "Sharma ji",
+      "aliases": [
+        "sharma",
+        "sharma uncle",
+        "rajesh sharma"
+      ],
+      "phone": "919811100001",
+      "language": "Hinglish",
+      "notes": "Buys Maggi almost every Sunday for his kids. Pays monthly, keeps udhaar.",
+      "credit_limit": 1000,
+      "udhaar_balance": 340,
+      "subscribed": true,
+      "orders": [
+        {
+          "date": "2026-11-15",
+          "payment": "udhaar",
+          "items": [{"sku": "MAG-70", "qty": 2}, {"sku": "NAN-TM500", "qty": 1}, {"sku": "BRI-GDC100", "qty": 1}]
+        },
+        {
+          "date": "2026-11-22",
+          "payment": "upi",
+          "items": [{"sku": "MAG-70", "qty": 3}, {"sku": "NAN-TM500", "qty": 2}, {"sku": "TAT-TEA250", "qty": 1}]
+        },
+        {
+          "date": "2026-11-29",
+          "payment": "udhaar",
+          "items": [{"sku": "MAG-70", "qty": 2}, {"sku": "BRI-GDC100", "qty": 1}, {"sku": "EGG-6", "qty": 1}]
+        },
+        {
+          "date": "2026-12-06",
+          "payment": "udhaar",
+          "items": [{"sku": "MAG-70", "qty": 2}, {"sku": "NAN-TM500", "qty": 1}, {"sku": "BRI-GDC100", "qty": 2}, {"sku": "BRD-MLK", "qty": 1}]
+        }
+      ]
+    },
+    {
+      "customer_id": "C002",
+      "name": "Priya",
+      "aliases": [
+        "priya madam",
+        "priya didi",
+        "flat 302 priya"
+      ],
+      "phone": "919811100002",
+      "language": "English",
+      "notes": "Lives in the apartment opposite. Prefers Amul. Always pays UPI.",
+      "credit_limit": null,
+      "udhaar_balance": 0,
+      "subscribed": false,
+      "orders": [
+        {
+          "date": "2026-11-20",
+          "payment": "upi",
+          "items": [{"sku": "AMU-TZ500", "qty": 2}, {"sku": "AMU-PAN200", "qty": 1}, {"sku": "BRD-MLK", "qty": 1}]
+        },
+        {
+          "date": "2026-12-01",
+          "payment": "upi",
+          "items": [{"sku": "AMU-TZ500", "qty": 2}, {"sku": "SUN-DF75", "qty": 2}, {"sku": "NES-50", "qty": 1}]
+        },
+        {
+          "date": "2026-12-07",
+          "payment": "upi",
+          "items": [{"sku": "AMU-TZ500", "qty": 2}, {"sku": "AMU-BUT100", "qty": 1}, {"sku": "EGG-6", "qty": 1}]
+        }
+      ]
+    },
+    {
+      "customer_id": "C003",
+      "name": "Gowda sir",
+      "aliases": [
+        "gowda",
+        "gowdru",
+        "manjunath gowda"
+      ],
+      "phone": "919811100003",
+      "language": "Kannada/English",
+      "notes": "Monthly bulk staples on the 1st. Asks for akki and togari bele by name.",
+      "credit_limit": 2000,
+      "udhaar_balance": 0,
+      "subscribed": true,
+      "orders": [
+        {
+          "date": "2026-11-01",
+          "payment": "cash",
+          "items": [{"sku": "IND-SON5", "qty": 2}, {"sku": "TOO-DAL1", "qty": 2}, {"sku": "FOR-OIL1", "qty": 2}, {"sku": "SUG-1", "qty": 2}]
+        },
+        {
+          "date": "2026-12-01",
+          "payment": "cash",
+          "items": [{"sku": "IND-SON5", "qty": 2}, {"sku": "TOO-DAL1", "qty": 2}, {"sku": "FOR-OIL1", "qty": 2}, {"sku": "GHE-AMU500", "qty": 1}]
+        }
+      ]
+    },
+    {
+      "customer_id": "C004",
+      "name": "Rahul",
+      "aliases": [
+        "rahul bhai",
+        "college wala rahul"
+      ],
+      "phone": "919811100004",
+      "language": "Hinglish",
+      "notes": "Student in a PG nearby. Late-night snacks. Small udhaar, pays on the 1st.",
+      "credit_limit": 300,
+      "udhaar_balance": 120,
+      "subscribed": false,
+      "orders": [
+        {
+          "date": "2026-11-28",
+          "payment": "udhaar",
+          "items": [{"sku": "YIP-70", "qty": 4}, {"sku": "KUR-MM50", "qty": 2}, {"sku": "PAR-G80", "qty": 2}]
+        },
+        {
+          "date": "2026-12-05",
+          "payment": "cash",
+          "items": [{"sku": "MAG-70", "qty": 4}, {"sku": "LAY-MM50", "qty": 2}, {"sku": "BRI-BOU100", "qty": 1}]
+        }
+      ]
+    },
+    {
+      "customer_id": "C005",
+      "name": "Fatima aunty",
+      "aliases": [
+        "fatima",
+        "aunty"
+      ],
+      "phone": "919811100005",
+      "language": "Hinglish",
+      "notes": "Weekly household restock. Likes Red Label chai.",
+      "credit_limit": 500,
+      "udhaar_balance": 0,
+      "subscribed": false,
+      "orders": [
+        {
+          "date": "2026-11-24",
+          "payment": "upi",
+          "items": [{"sku": "BRO-RL250", "qty": 1}, {"sku": "SUR-EX1", "qty": 1}, {"sku": "VIM-BAR", "qty": 3}, {"sku": "AAS-ATTA5", "qty": 1}]
+        },
+        {
+          "date": "2026-12-03",
+          "payment": "upi",
+          "items": [{"sku": "BRO-RL250", "qty": 1}, {"sku": "LIF-BAR", "qty": 2}, {"sku": "NAN-CRD200", "qty": 2}, {"sku": "HAL-BHU200", "qty": 1}]
+        }
+      ]
+    },
+    {
+      "customer_id": "C006",
+      "name": "Lakshmi akka",
+      "aliases": [
+        "lakshmi",
+        "lakshmi amma",
+        "akka",
+        "லட்சுமி"
+      ],
+      "phone": "919811100006",
+      "language": "Tamil/Tanglish",
+      "notes": "Tamil-speaking regular. Morning paal and curd daily; Bru coffee every fortnight. Prefers Nandini.",
+      "credit_limit": 800,
+      "udhaar_balance": 150,
+      "subscribed": true,
+      "orders": [
+        {
+          "date": "2026-11-26",
+          "payment": "udhaar",
+          "items": [{"sku": "NAN-TM500", "qty": 2}, {"sku": "NAN-CRD200", "qty": 1}, {"sku": "BRI-GDB100", "qty": 1}]
+        },
+        {
+          "date": "2026-12-03",
+          "payment": "upi",
+          "items": [{"sku": "NAN-TM500", "qty": 2}, {"sku": "BRU-50", "qty": 1}, {"sku": "IND-SON5", "qty": 1}]
+        },
+        {
+          "date": "2026-12-08",
+          "payment": "udhaar",
+          "items": [{"sku": "NAN-TM500", "qty": 2}, {"sku": "MAG-70", "qty": 2}, {"sku": "BRI-GDB100", "qty": 1}]
+        }
+      ]
+    }
+  ],
+  "_notes": "credit_limit null = no udhaar allowed. Credit room = credit_limit - udhaar_balance - open udhaar orders."
+}

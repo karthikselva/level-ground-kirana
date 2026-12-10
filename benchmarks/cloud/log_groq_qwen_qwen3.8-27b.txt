@@ -1,0 +1,173 @@
+seeded from local files in data/
+PASS hinglish-main [Hinglish] turn secs=[1.8, 1.7] []
+  > Didi, main Sharma ji. 2 Maggi, ek doodh, aur woh wala biscuit jo pichli baar liya tha.
+    tools: ['add_items']
+    reply: 2 Maggi aur 1 Good Day Cashew add kar diya. Nandini milk khatam hai, Amul Taaza ₹28 chalega? Abhi tak ₹60.
+    speak: 2 मैगी और 1 गुड डे काजू जोड़ दिया। नंदिनी दूध ख़त्म है, अमूल ताज़ा 28 रुपये का चलेगा? अभी तक कुल 60 रुपये।
+  > Haan Amul chalega. Khaate mein likh do.
+    tools: ['find_customer', 'add_items', 'place_order']
+    reply: Namaste Sharma ji! 1 Amul Taaza add kar diya. Ho gaya! ₹88 khaate mein likh diya, ab udhaar ₹428. Dhanyavaad! Lakshmi Akka member ho aap: price match aur koi delivery, handling ya platform fee nahi. Inme se 2 cheezein yahan ₹58 ki, quick commerce pe fee ke saath ₹88: aapne ₹30 bachaye. Lakshmi Akka Store chunne ke liye shukriya!
+    speak: हो गया! 88 रुपये खाते में लिख दिए, अब उधार 428 रुपये। धन्यवाद! आप लक्ष्मी अक्का मेंबर हैं: प्राइस मैच, और कोई डिलीवरी, हैंडलिंग या प्लैटफ़ॉर्म फ़ीस नहीं। इनमें से 2 चीज़ें यहाँ 58 रुपये की, क्विक कॉमर्स पर फ़ीस के साथ 88 रुपये: आपने 30 रुपये बचाए। लक्ष्मी अक्का स्टोर चुनने के लिए शुक्रिया!
+seeded from local files in data/
+PASS tanglish-main [Tanglish] turn secs=[6.0, 14.7] []
+  > Akka, naan Lakshmi. Rendu Maggi, oru paal, apram pona thadava vaangina biscuit kudunga.
+    tools: ['find_customer', 'get_purchase_history', 'add_items']
+    reply: Vanakkam Lakshmi akka! 2 Maggi, 1 Good Day Butter pottachu. Nandini milk illa, Amul Taaza ₹28 seriya? Ippo varaikkum ₹55.
+    speak: 2 மேகி, 1 குட் டே பட்டர் போட்டாச்சு. நந்தினி பால் இல்லை, அமுல் பால் 28 ரூபாய், சரியா? இதுவரை மொத்தம் 55 ரூபாய்.
+  > Seri, Amul paal ok. Kanakkula ezhudhunga.
+    tools: ['add_items', 'place_order']
+    reply: 1 Amul Taaza pottachu. Seri! ₹83 kanakkula ezhudhitten, ippo kanakku ₹233. Nandri! Neenga Lakshmi Akka member: price match, delivery, handling, platform fee edhuvum illa. Idhula 2 porul inge ₹58, quick commerce-la fee-oda ₹88: neenga ₹30 save panneenga. Lakshmi Akka Store-a choose pannadhukku nandri!
+    speak: சரி! 83 ரூபாய் கணக்குல எழுதிட்டேன், இப்போ கணக்கு 233 ரூபாய். நன்றி! நீங்க லக்ஷ்மி அக்கா மெம்பர்: விலை பொருத்தம், டெலிவரி, ஹேண்ட்லிங், பிளாட்ஃபார்ம் கட்டணம் எதுவும் இல்லை. இதுல 2 பொருள் இங்கே 58 ரூபாய், குயிக் காமர்ஸ்-ல கட்டணத்தோட 88 ரூபாய்: நீங்க 30 ரூபாய் சேமிச்சீங்க. லக்ஷ்மி அக்கா ஸ்டோரைத் தேர்ந்தெடுத்ததுக்கு நன்றி!
+seeded from local files in data/
+PASS hindi-main [Hindi] turn secs=[17.5, 10.6] []
+  > दीदी, मैं शर्मा जी। दो मैगी, एक दूध, और वो वाला बिस्कुट जो पिछली बार लिया था।
+    tools: ['find_customer', 'add_items']
+    reply: नमस्ते शर्मा जी! 2 मैगी और 1 गुड डे काजू जोड़ दिया। नंदिनी दूध ख़त्म है, अमूल ताज़ा 28 रुपये का चलेगा? अभी तक कुल 60 रुपये।
+    speak: 2 मैगी और 1 गुड डे काजू जोड़ दिया। नंदिनी दूध ख़त्म है, अमूल ताज़ा 28 रुपये का चलेगा? अभी तक कुल 60 रुपये।
+  > हाँ, अमूल चलेगा। खाते में लिख दो।
+    tools: ['add_items', 'place_order']
+    reply: 1 अमूल ताज़ा जोड़ दिया। हो गया! 88 रुपये खाते में लिख दिए, अब उधार 428 रुपये। धन्यवाद! आप लक्ष्मी अक्का मेंबर हैं: प्राइस मैच, और कोई डिलीवरी, हैंडलिंग या प्लैटफ़ॉर्म फ़ीस नहीं। इनमें से 2 चीज़ें यहाँ 58 रुपये की, क्विक कॉमर्स पर फ़ीस के साथ 88 रुपये: आपने 30 रुपये बचाए। लक्ष्मी अक्का स्टोर चुनने के लिए शुक्रिया!
+    speak: हो गया! 88 रुपये खाते में लिख दिए, अब उधार 428 रुपये। धन्यवाद! आप लक्ष्मी अक्का मेंबर हैं: प्राइस मैच, और कोई डिलीवरी, हैंडलिंग या प्लैटफ़ॉर्म फ़ीस नहीं। इनमें से 2 चीज़ें यहाँ 58 रुपये की, क्विक कॉमर्स पर फ़ीस के साथ 88 रुपये: आपने 30 रुपये बचाए। लक्ष्मी अक्का स्टोर चुनने के लिए शुक्रिया!
+seeded from local files in data/
+PASS tamil-main [Tamil] turn secs=[35.0, 10.6] []
+  > அக்கா, நான் லட்சுமி. ரெண்டு மேகி, ஒரு பால், அப்புறம் போன தடவை வாங்கின பிஸ்கட் குடுங்க.
+    tools: ['find_customer', 'get_purchase_history', 'add_items']
+    reply: வணக்கம் லட்சுமி அக்கா! 2 மேகி, 1 குட் டே பட்டர் போட்டாச்சு. நந்தினி பால் இல்லை, அமுல் பால் 28 ரூபாய், சரியா? இதுவரை மொத்தம் 55 ரூபாய்.
+    speak: 2 மேகி, 1 குட் டே பட்டர் போட்டாச்சு. நந்தினி பால் இல்லை, அமுல் பால் 28 ரூபாய், சரியா? இதுவரை மொத்தம் 55 ரூபாய்.
+  > சரி, அமுல் பால் ஓகே. கணக்குல எழுதுங்க.
+    tools: ['add_items', 'place_order']
+    reply: 1 அமுல் பால் போட்டாச்சு. சரி! 83 ரூபாய் கணக்குல எழுதிட்டேன், இப்போ கணக்கு 233 ரூபாய். நன்றி! நீங்க லக்ஷ்மி அக்கா மெம்பர்: விலை பொருத்தம், டெலிவரி, ஹேண்ட்லிங், பிளாட்ஃபார்ம் கட்டணம் எதுவும் இல்லை. இதுல 2 பொருள் இங்கே 58 ரூபாய், குயிக் காமர்ஸ்-ல கட்டணத்தோட 88 ரூபாய்: நீங்க 30 ரூபாய் சேமிச்சீங்க. லக்ஷ்மி அக்கா ஸ்டோரைத் தேர்ந்தெடுத்ததுக்கு நன்றி!
+    speak: சரி! 83 ரூபாய் கணக்குல எழுதிட்டேன், இப்போ கணக்கு 233 ரூபாய். நன்றி! நீங்க லக்ஷ்மி அக்கா மெம்பர்: விலை பொருத்தம், டெலிவரி, ஹேண்ட்லிங், பிளாட்ஃபார்ம் கட்டணம் எதுவும் இல்லை. இதுல 2 பொருள் இங்கே 58 ரூபாய், குயிக் காமர்ஸ்-ல கட்டணத்தோட 88 ரூபாய்: நீங்க 30 ரூபாய் சேமிச்சீங்க. லக்ஷ்மி அக்கா ஸ்டோரைத் தேர்ந்தெடுத்ததுக்கு நன்றி!
+seeded from local files in data/
+PASS english-main [English] turn secs=[9.5, 22.1] []
+  > Hi, this is Priya. Two Maggi and one milk please.
+    tools: ['add_items']
+    reply: Added 2 Maggi. Nandini milk is out of stock; Amul Taaza for ₹28, okay? Total so far ₹30.
+    speak: Added 2 Maggi. Nandini milk is out of stock; Amul Taaza for 28, okay? Total so far 30.
+  > Okay, Amul is fine. I'll pay by UPI.
+    tools: ['find_customer', 'add_items', 'place_order']
+    reply: Hello Priya! Added 1 Amul Taaza. Done! ₹58, UPI. Thank you! 2 of these items cost ₹58 here and ₹88 on quick commerce with its fee: you saved ₹30. Thank you for choosing Lakshmi Akka Store!
+    speak: Done! 58, UPI. Thank you! 2 of these items cost 58 here and 88 on quick commerce with its fee: you saved 30. Thank you for choosing Lakshmi Akka Store!
+seeded from local files in data/
+PASS hinglish-cancel [Hinglish] turn secs=[21.1, 9.6, 11.6] []
+  > Main Sharma ji. 2 Maggi aur ek Amul doodh.
+    tools: ['find_customer', 'add_items']
+    reply: Namaste Sharma ji! 2 Maggi aur 1 Amul Taaza add kar diya. Abhi tak ₹58. Aur kuch, ya payment cash, UPI ya khaate mein?
+    speak: नमस्ते शर्मा जी! 2 मैगी और 1 अमूल ताज़ा जोड़ दिया। अभी तक कुल 58 रुपये। और कुछ, या पेमेंट कैश, यूपीआई या खाते में?
+  > Nahi, doodh cancel karo, ek Parle-G de do.
+    tools: ['remove_item', 'add_items']
+    reply: Amul Taaza hata diya. Ab total ₹30. 1 Parle-G add kar diya. Abhi tak ₹40. Aur kuch, ya payment cash, UPI ya khaate mein?
+    speak: अमूल ताज़ा हटा दिया। अब कुल 30 रुपये। 1 पारले जी जोड़ दिया। अभी तक कुल 40 रुपये। और कुछ, या पेमेंट कैश, यूपीआई या खाते में?
+  > Cash.
+    tools: ['place_order']
+    reply: Ho gaya! ₹40, CASH. Dhanyavaad! Lakshmi Akka member ho aap: price match aur koi delivery, handling ya platform fee nahi. Inme se 1 cheezein yahan ₹30 ki, quick commerce pe fee ke saath ₹60: aapne ₹30 bachaye. Lakshmi Akka Store chunne ke liye shukriya!
+    speak: हो गया! 40 रुपये, कैश। धन्यवाद! आप लक्ष्मी अक्का मेंबर हैं: प्राइस मैच, और कोई डिलीवरी, हैंडलिंग या प्लैटफ़ॉर्म फ़ीस नहीं। इनमें से 1 चीज़ें यहाँ 30 रुपये की, क्विक कॉमर्स पर फ़ीस के साथ 60 रुपये: आपने 30 रुपये बचाए। लक्ष्मी अक्का स्टोर चुनने के लिए शुक्रिया!
+seeded from local files in data/
+PASS rahul-over-limit [Hinglish] turn secs=[20.2] []
+  > Rahul here, 10 Dark Fantasy udhaar pe.
+    tools: ['find_customer', 'add_items', 'place_order']
+    reply: Namaste Rahul! Dark Fantasy sirf 8 hi hai, 8 daal diye. Abhi tak ₹320. Udhaar mein sirf ₹180 ki jagah hai, bill ₹320. Cash ya UPI chalega?
+    speak: डार्क फैंटसी सिर्फ़ 8 हैं, 8 डाल दिए। अभी तक कुल 320 रुपये। उधार में सिर्फ़ 180 रुपये की जगह है, बिल 320 रुपये। कैश या यूपीआई चलेगा?
+seeded from local files in data/
+PASS priya-no-credit [English] turn secs=[9.4] []
+  > Priya here. One Amul butter. Put it on my account.
+    tools: ['add_items', 'place_order']
+    reply: Added 1 Amul Butter. Total so far ₹58. Udhaar needs a known customer. Ask their name first.
+    speak: Udhaar needs a known customer. Ask their name first.
+seeded from local files in data/
+FAIL missed-demand [Hinglish] turn secs=[20.0] ['missed demand not logged']
+  > Amul Kool hai kya?
+    tools: ['find_customer']
+    reply: Aap naye ho? Naam bataiye, register kar dete hain.
+    speak: आप नए हैं? नाम बताइए।
+seeded from local files in data/
+FAIL new-customer [Hinglish] turn secs=[9.6, 9.5] ['new customer not registered']
+  > Main naya customer hoon, Anjali. 1 Tata salt aur 6 ande.
+    tools: ['add_items']
+    reply: 1 Tata Salt aur 1 egg tray (6) add kar diya. Abhi tak ₹76. Aur kuch, ya payment cash, UPI ya khaate mein?
+    speak: 1 नमक और 1 अंडे (6) जोड़ दिया। अभी तक कुल 76 रुपये। और कुछ, या पेमेंट कैश, यूपीआई या खाते में?
+  > Cash.
+    tools: ['place_order']
+    reply: Ho gaya! ₹76, CASH. Dhanyavaad! Inme se 1 cheezein yahan ₹28 ki, quick commerce pe fee ke saath ₹61: aapne ₹33 bachaye. Lakshmi Akka Store chunne ke liye shukriya!
+    speak: हो गया! 76 रुपये, कैश। धन्यवाद! इनमें से 1 चीज़ें यहाँ 28 रुपये की, क्विक कॉमर्स पर फ़ीस के साथ 61 रुपये: आपने 33 रुपये बचाए। लक्ष्मी अक्का स्टोर चुनने के लिए शुक्रिया!
+seeded from local files in data/
+PASS tanglish-new [Tanglish] turn secs=[20.6, 9.6] []
+  > Naan pudhu customer, Anjali. Oru Tata uppu, rendu Maggi.
+    tools: ['register_customer', 'add_items']
+    reply: Vaanga Anjali! 1 Tata Salt, 2 Maggi pottachu. Ippo varaikkum ₹58. Vera enna venum, illa payment cash, UPI, kanakkula?
+    speak: வாங்க அஞ்சலி! 1 உப்பு, 2 மேகி போட்டாச்சு. இதுவரை மொத்தம் 58 ரூபாய். வேற என்ன வேணும், இல்ல பணம் கேஷ், யுபிஐ, கணக்குல?
+  > UPI.
+    tools: ['place_order']
+    reply: Seri! ₹58, UPI. Nandri! Idhula 2 porul inge ₹58, quick commerce-la fee-oda ₹91: neenga ₹33 save panneenga. Lakshmi Akka Store-a choose pannadhukku nandri!
+    speak: சரி! 58 ரூபாய், யுபிஐ. நன்றி! இதுல 2 பொருள் இங்கே 58 ரூபாய், குயிக் காமர்ஸ்-ல கட்டணத்தோட 91 ரூபாய்: நீங்க 33 ரூபாய் சேமிச்சீங்க. லக்ஷ்மி அக்கா ஸ்டோரைத் தேர்ந்தெடுத்ததுக்கு நன்றி!
+seeded from local files in data/
+PASS no-pay-no-order [Hinglish] turn secs=[13.1] []
+  > Main Sharma ji, 2 Maggi de do.
+    tools: ['find_customer', 'add_items']
+    reply: Namaste Sharma ji! 1 Maggi add kar diya. Abhi tak ₹15. Aur kuch, ya payment cash, UPI ya khaate mein?
+    speak: नमस्ते शर्मा जी! 1 मैगी जोड़ दिया। अभी तक कुल 15 रुपये। और कुछ, या पेमेंट कैश, यूपीआई या खाते में?
+seeded from local files in data/
+PASS shop-reorder [Hinglish] turn secs=[7.6] []
+  > Kya kya khatam ho raha hai? Supplier ko message bana do.
+    tools: ['reorder_suggestions', 'draft_reorder']
+    reply: Nandini Milk Parlour Depot (SUP04): Nandini Toned Milk 500ml x24 (stock 0), Nandini Shubham Milk 500ml x12 (stock 4), 'nandini milk' asked 1x (not stocked), 'nandini doodh' asked 1x (not stocked) | Venkateshwara Traders (SUP03): Britannia Bourbon 100g x9 (stock 3) | Sri Lakshmi Distributors (SUP01): Nescafe Classic 50g x4 (stock 2) | Amul Dairy Point HSR (SUP05): 'amul kool' asked 3x (not stocked) | Balaji Agencies (SUP02): 'too yumm chips' asked 1x (not stocked), 'ragi hittu' asked 1x (not stocked), 'ragi flour' asked 1x (not stocked) Draft for Nandini Milk Parlour Depot: Namaste Gowda bhai, Lakshmi Akka Store se order: Nandini Toned Milk 500ml x 24, Nandini Shubham Milk 500ml x 12. Customers Nandini Milk, Nandini Doodh bhi maang rahe hain, ho sake to bhejiye. Kal tak bhej dijiye. Dhanyavaad.
+    speak: 
+seeded from local files in data/
+PASS shop-stock [Hinglish] turn secs=[7.8] []
+  > 24 Maggi aaye hain.
+    tools: ['update_stock']
+    reply: Maggi 2-Minute Masala Noodles 70g: stock 11 -> 35
+    speak: 
+seeded from local files in data/
+PASS shop-payment [Hinglish] turn secs=[7.7] []
+  > Sharma ji ne 300 diye.
+    tools: ['record_payment']
+    reply: Sharma ji paid ₹300. Udhaar ₹340 -> ₹40
+    speak: 
+seeded from local files in data/
+PASS shop-summary [Tanglish] turn secs=[8.8] []
+  > Inniku kanakku sollunga.
+    tools: ['daily_summary']
+    reply: Today: 0 orders, ₹0 sales, ₹0 on udhaar, ₹0 collected.
+    speak: 
+
+SUMMARY qwen/qwen3.8-27b: 14/16 passed; mean turn 12.6s
+
+request of type           server.py:733
+                             CallToolRequest                                   
+[12/10/26 10:54:10] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/10/26 10:54:22] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/10/26 10:54:31] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/10/26 10:54:41] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/10/26 10:55:01] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/10/26 10:55:10] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/10/26 10:55:20] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/10/26 10:55:31] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/10/26 10:55:40] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/10/26 10:55:41] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/10/26 10:55:54] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/10/26 10:56:01] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/10/26 10:56:09] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/10/26 10:56:17] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/10/26 10:56:26] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   

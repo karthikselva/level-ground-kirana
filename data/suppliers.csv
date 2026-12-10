@@ -1,0 +1,6 @@
+supplier_id,name,contact_person,phone,language,delivery_days,min_order_value
+SUP01,Sri Lakshmi Distributors,Ramesh,919800000001,Hinglish,"Mon,Thu",1000
+SUP02,Balaji Agencies,Suresh,919800000002,Hinglish,"Tue,Fri",800
+SUP03,Venkateshwara Traders,Manjunath,919800000003,Kannada/English,"Wed,Sat",1000
+SUP04,Nandini Milk Parlour Depot,Gowda,919800000004,Kannada/English,Daily,300
+SUP05,Amul Dairy Point HSR,Patel,919800000005,Hinglish,"Mon,Wed,Fri",500

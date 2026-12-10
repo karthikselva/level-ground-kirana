@@ -1,0 +1,190 @@
+{
+ "model": "qwen3:1.7b",
+ "grounding": false,
+ "results": [
+  {
+   "scenario": "hinglish-main",
+   "lang": "Hinglish",
+   "ok": false,
+   "fails": [
+    "total 60 != 88",
+    "C001 udhaar 340 != 428",
+    "AMU-TZ500 stock 18 != 17"
+   ],
+   "secs": [
+    19.8,
+    5.1
+   ]
+  },
+  {
+   "scenario": "tanglish-main",
+   "lang": "Tanglish",
+   "ok": false,
+   "fails": [
+    "total 40 != 83",
+    "C006 udhaar 190 != 233",
+    "MAG-70 stock 10 != 9"
+   ],
+   "secs": [
+    24.0,
+    5.2
+   ]
+  },
+  {
+   "scenario": "hindi-main",
+   "lang": "Hindi",
+   "ok": false,
+   "fails": [
+    "total None != 88",
+    "C001 udhaar 340 != 428"
+   ],
+   "secs": [
+    34.5,
+    9.8
+   ]
+  },
+  {
+   "scenario": "tamil-main",
+   "lang": "Tamil",
+   "ok": false,
+   "fails": [
+    "total None != 83",
+    "C006 udhaar 150 != 233"
+   ],
+   "secs": [
+    31.9,
+    33.5
+   ]
+  },
+  {
+   "scenario": "english-main",
+   "lang": "English",
+   "ok": false,
+   "fails": [
+    "total 30 != 58"
+   ],
+   "secs": [
+    28.3,
+    5.0
+   ]
+  },
+  {
+   "scenario": "hinglish-cancel",
+   "lang": "Hinglish",
+   "ok": false,
+   "fails": [
+    "total 10 != 40"
+   ],
+   "secs": [
+    30.4,
+    12.3,
+    5.8
+   ]
+  },
+  {
+   "scenario": "rahul-over-limit",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    15.9
+   ]
+  },
+  {
+   "scenario": "priya-no-credit",
+   "lang": "English",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    43.1
+   ]
+  },
+  {
+   "scenario": "missed-demand",
+   "lang": "Hinglish",
+   "ok": false,
+   "fails": [
+    "missed demand not logged"
+   ],
+   "secs": [
+    19.4
+   ]
+  },
+  {
+   "scenario": "new-customer",
+   "lang": "Hinglish",
+   "ok": false,
+   "fails": [
+    "total None != 76",
+    "EGG-6 stock 10 != 9"
+   ],
+   "secs": [
+    12.1,
+    5.5
+   ]
+  },
+  {
+   "scenario": "tanglish-new",
+   "lang": "Tanglish",
+   "ok": false,
+   "fails": [
+    "total None != 58"
+   ],
+   "secs": [
+    32.4,
+    5.4
+   ]
+  },
+  {
+   "scenario": "no-pay-no-order",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    26.9
+   ]
+  },
+  {
+   "scenario": "shop-reorder",
+   "lang": "Hinglish",
+   "ok": false,
+   "fails": [
+    "draft_reorder not called"
+   ],
+   "secs": [
+    16.8
+   ]
+  },
+  {
+   "scenario": "shop-stock",
+   "lang": "Hinglish",
+   "ok": false,
+   "fails": [
+    "MAG-70 stock 11 != 35"
+   ],
+   "secs": [
+    3.8
+   ]
+  },
+  {
+   "scenario": "shop-payment",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    4.5
+   ]
+  },
+  {
+   "scenario": "shop-summary",
+   "lang": "Tanglish",
+   "ok": false,
+   "fails": [
+    "daily_summary not called"
+   ],
+   "secs": [
+    3.7
+   ]
+  }
+ ]
+}

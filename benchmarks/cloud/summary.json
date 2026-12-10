@@ -1,0 +1,77 @@
+{
+ "run_at": "2026-12-10 10:43",
+ "llm": [
+  {
+   "provider": "groq",
+   "model": "openai/gpt-oss-20b",
+   "summary": "SUMMARY openai/gpt-oss-20b: 13/16 passed; mean turn 8.3s",
+   "fails": [
+    "FAIL tamil-main [Tamil] turn secs=[6.3, 9.0] ['total None != 83', 'C006 udhaar 150 != 233']",
+    "FAIL hinglish-cancel [Hinglish] turn secs=[13.6, 4.5, 9.7] ['total 30 != 40', 'PAR-G80 stock 40 != 39']",
+    "FAIL shop-payment [Hinglish] turn secs=[4.7] ['C001 udhaar 340 != 40']"
+   ]
+  },
+  {
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "summary": "SUMMARY openai/gpt-oss-120b: 14/16 passed; mean turn 9.7s",
+   "fails": [
+    "FAIL hinglish-main [Hinglish] turn secs=[3.4, 1.4] ['total 58 != 88', 'C001 udhaar 398 != 428', 'BRI-GDC100 stock 14 != 13']",
+    "FAIL tanglish-new [Tanglish] turn secs=[7.6, 11.4] ['total 116 != 58']"
+   ]
+  },
+  {
+   "provider": "groq",
+   "model": "qwen/qwen3.8-27b",
+   "summary": "SUMMARY qwen/qwen3.8-27b: 14/16 passed; mean turn 12.6s",
+   "fails": [
+    "FAIL missed-demand [Hinglish] turn secs=[20.0] ['missed demand not logged']",
+    "FAIL new-customer [Hinglish] turn secs=[9.6, 9.5] ['new customer not registered']"
+   ]
+  }
+ ],
+ "stt": [
+  {
+   "provider": "groq",
+   "model": "whisper-large-v3-turbo",
+   "audio": "utt_Hindi.wav",
+   "seconds": 0.43,
+   "heard": " भैया मैं शर्मा जी दो मैगी, एक दूध और वो वाला बिस्कुट जो पिछली बार लिया था।"
+  },
+  {
+   "provider": "groq",
+   "model": "whisper-large-v3-turbo",
+   "audio": "utt_Tanglish.wav",
+   "seconds": 0.35,
+   "heard": " அன்னா, நலக்ஷுமி, ரெண்டு மேகி, ஒரு பால் அப்பிறம் போன தடவ வாங்கினே, பிஸ்கித் குடுங்க"
+  },
+  {
+   "provider": "groq",
+   "model": "whisper-large-v3-turbo",
+   "audio": "utt_English.wav",
+   "seconds": 0.32,
+   "heard": " Hi this is Priya, two Maggie and one milk please."
+  },
+  {
+   "provider": "groq",
+   "model": "whisper-large-v3",
+   "audio": "utt_Hindi.wav",
+   "seconds": 0.82,
+   "heard": " भैया मैं शर्मा जी दो मैगी, एक दूध और वो वाला बिसकुट जो पिछली बार लिया था"
+  },
+  {
+   "provider": "groq",
+   "model": "whisper-large-v3",
+   "audio": "utt_Tanglish.wav",
+   "seconds": 0.53,
+   "heard": " அன்னா, நான் லக்ஷிமி ரெண்டு மேகி, ஒரு பால் அப்புறம் போன தடவை வாங்கின பிஸ்கெட் கொடுங்க"
+  },
+  {
+   "provider": "groq",
+   "model": "whisper-large-v3",
+   "audio": "utt_English.wav",
+   "seconds": 0.38,
+   "heard": " Hi, this is Priya. Two Maggie and one milk, please."
+  }
+ ]
+}

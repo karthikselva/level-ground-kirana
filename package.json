@@ -1,0 +1,9 @@
+{
+  "name": "kirana-mcp-node-deps",
+  "private": true,
+  "description": "Node-side MCP pieces: the filesystem MCP server (receipts) and MCP Inspector. 2.4.2 of server-filesystem is broken on Windows (missing @modelcontextprotocol/node build), so it is pinned.",
+  "dependencies": {
+    "@modelcontextprotocol/inspector": "^2.18.0",
+    "@modelcontextprotocol/server-filesystem": "2.4.1"
+  }
+}
