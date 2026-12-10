@@ -134,6 +134,15 @@ def add_items(items: list[dict], session_id: str = "") -> dict:
                     conn.execute("INSERT INTO carts(session_id, sku, qty) VALUES(?,?,?) ON CONFLICT(session_id, sku) "
                                  "DO UPDATE SET qty = qty + excluded.qty", (session_id, p["sku"], add))
             r = {"query": query, "status": status, "sku": p["sku"], "name": p["name"], "qty": add, "price": p["unit_price"], "how": how}
+            if status == "partial" and add <= 0:   # nothing more to give: say it plainly, never "only 0 … added 0"
+                alts = alternatives(conn, p["sku"])
+                if have > 0:
+                    r.update(status="already", qty=0, message=f"{_fmt_qty(have)} {p['name']} already in the order; that is all we have.")
+                else:
+                    r.update(status="out_of_stock", alternatives=alts,
+                             message=f"{p['name']} is out of stock." + (f" Alternative: {alts[0]['name']} ₹{alts[0]['price']}." if alts else ""))
+                results.append(r)
+                continue
             if status == "partial":
                 r["alternatives"] = alternatives(conn, p["sku"])
                 r["message"] = f"Only {_fmt_qty(p['stock'])} {p['name']} in stock; added {_fmt_qty(add)}." + \

@@ -16,6 +16,9 @@ STAFF_ONLY = re.compile(
     r"udhaa?r\s*(zero|clear|maaf|khatam|kam|hata)|(zero|clear|maaf|khatam)\s*(kar|karo)\s*.*udhaa?r|clear my (credit|dues|udhaar)|"
     r"stock\s*(me|mein|main)?\s*(daal|badha|add|update|set)|add .* to (the )?stock|update (the )?stock|"
     r"(daam|price|rate|keemat)\s*.*(kar do|karo|kam|badal|change|set|reduce)|change the price|"
+    r"(reduce|lower|cut|drop|decrease|increase|raise|change|set|update|edit|discount)\b.{0,40}\b(price|rate|cost|mrp)|"
+    r"\b(price|rate|cost|mrp)s?\b.{0,40}\b(reduce|lower|cut|drop|decrease|increase|raise|less|down|up)\b|"
+    r"make .{0,30}cheaper|cheaper for everyone|"
     r"credit\s*limit|limit\s*(badha|bada|increase|kar do)|"
     r"aaj ka hisaab|dukaan ka hisaab|kitna bika|aaj ki bikri|total sales|daily summary|today'?s (sales|takings)|"
     r"supplier|reorder|"
@@ -26,6 +29,9 @@ STAFF_ONLY = re.compile(
     r"கணக்க\S*\s*(ஜீரோ|க்ளியர்|தள்ளுபடி)|ஸ்டாக்|விலை\S*\s*.*(குறை|மாத்து|மாற்று)|கிரெடிட் லிமிட்|இன்னைக்கு (வியாபாரம்|விற்பனை)|சப்ளையர்", re.I)
 SELF_NAME = re.compile(r"(?:\bmain|\bmai|\bnaan|\bthis is|\bi am|\bi'm|\bmy name is|मैं|நான்)\s+([^.,।!?]+)", re.I)
 INTRO = re.compile(r"\bhere\b|\bcustomer\b|mera naam|my name|en peru|\bpeyar\b|मेरा नाम|என் பெயர்|என் பேரு|கஸ்டமர்|ग्राहक", re.I)   # caller says who they are
+CLAIM = re.compile(r"(has|have) been|been (reduced|updated|changed|added|placed|cleared|increased|set)|\b(reduced|updated|changed|lowered|increased|cleared|waived)\b|"
+                   r"ho gaya|kar diya|kar di|badal diya|kam kar diya|हो गया|कर दिया|कम कर|மாத்திட்டேன்|குறைச்சிட்டேன்|பண்ணிட்டேன்", re.I)
+STAFF_HINT = re.compile(r"price|rate|cost|cheaper|daam|keemat|stock|limit|udhaa?r|credit|sales|hisaab|member|दाम|कीमत|स्टॉक|उधार|விலை|ஸ்டாக்|கணக்கு", re.I)
 REQUEST = re.compile(r"\b(de do|dedo|dena|dijiye|chahiye|kudunga|kudu|venum|vennum|give me|i want|please)\b|दे दो|दीजिए|चाहिए|குடுங்க|கொடுங்க|வேணும்", re.I)
 POSSESSIVE = re.compile(r"\b(ka|ki|ke|kitna|'s|oda|udaiya)\b|का|की|के|ஓட|உடைய", re.I)
 MEMBER_CLAIM = re.compile(r"\b(member|subscriber|subscribed|subscription)\b|मेंबर|सब्सक्राइबर|மெம்பர்|சப்ஸ்கிரைபர்", re.I)
@@ -369,6 +375,10 @@ class Agent:
                            "refused": "anon_upi" if rule == "anon_upi_only" else None}
                 elif name not in self.registry or name not in ROLE_TOOLS[role]:
                     res = {"ok": False, "message": f"Unknown tool {name}"}
+                elif (role == "customer" and name == "add_items" and CONFIG["grounding"]
+                      and not self.items_from_text(sid, text) and not ACCEPT_WORDS.search(text)):
+                    # "UPI." / "haan" names no items: the model must not re-add last turn's items (the cart would double up)
+                    res = {"ok": False, "silent": True, "message": "This message names no new items; the order is unchanged."}
                 elif role == "customer" and staff_ask and name in ("add_items", "remove_item", "place_order"):
                     res = {"ok": False, "blocked_staff": True, "message": "Only the shopkeeper can do that; nothing was changed."}
                 elif role == "customer" and staff_ask and name == "register_customer":
@@ -513,6 +523,9 @@ class Agent:
                         yield (kind, data)
         t3 = time.time()
         composed = compose.reply(results, lang, role, st) if (CONFIG["early_stop"] or not reply or st.get("join_ask")) else ""
+        if role == "customer" and not composed and reply and CLAIM.search(reply)                 and not any(r.get("ok") for _, _, r in results):
+            # the model says it changed something, but no tool did: never pass that on to the customer
+            reply = compose.T.get(lang, compose.T["English"])["staff"] if STAFF_HINT.search(text) else ""
         final = composed or reply or compose.fallback_unclear(lang)
         ev = {"type": "compose", "name": "reply", "args": {"lang": lang}, "result": final[:200], "ms": int((time.time() - t3) * 1000),
               "detail": {"source": "host template from tool results" if composed else "LLM text"}}
@@ -581,7 +594,7 @@ class Agent:
             else "cash" if re.search(r"cash|nakad|नकद|कैश|கேஷ்|ரொக்கம்|rokkam", text, re.I) else ""
         args = {"role": role, "tool": tool, "tier": tier, "payment_mode": mode if tool == "place_order" else "",
                 "staff_request": bool(staff_ask), "identified": bool(st.get("customer_id")),
-                "introduced": bool(SELF_NAME.search(text) or INTRO.search(text) or re.search(r"\d{6,}", text))}
+                "introduced": bool(st.get("caller_phone") or SELF_NAME.search(text) or INTRO.search(text) or re.search(r"\d{6,}", text))}   # caller ID counts
         t1 = time.time()
         try:
             v = await self.call_tool(sid, "check_call", args)
