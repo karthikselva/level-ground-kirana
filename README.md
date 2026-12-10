@@ -3,6 +3,21 @@
 **Lakshmi Akka Store**: members pay app prices or less, with no fees and 5% back, ordered by a phone call.
 A kirana phone-order agent on MCP, in Hinglish, Tanglish, Hindi, Tamil and English, running on a 7-year-old i3 with a local 1.7B model.
 
+## Demo
+
+![Demo: a Hinglish phone order, start to bill](docs/media/demo.gif)
+
+*Recorded live on the i3 laptop (CPU only), sped up. Sharma ji, a premium member, orders 2 Maggi, milk and "the biscuit I bought last time".
+Milk is out of stock, so the agent offers Amul Taaza; he accepts and puts it on credit. The bill shows the 5% member discount,
+how much he saved against quick commerce, and that there are no convenience or platform fees.*
+[Watch as MP4](docs/media/demo.mp4)
+
+| Customer call | Developer mode: who handled what |
+|---|---|
+| ![Customer call with live MCP tool calls and the bill](docs/media/customer-call.jpg) | ![Flow diagram of the last turn](docs/media/dev-flow.jpg) |
+| **Raw MCP log (every JSON-RPC call)** | **Architecture with RAM and CPU per part** |
+| ![Event log of MCP calls](docs/media/mcp-event-log.jpg) | ![Architecture diagram incl. Google Sheets and Zepto MCP](docs/media/architecture.jpg) |
+
 Entry for **Bangalore Hackathon: Beyond Tool Calling with MCP** (Hackmamba × KNOTiC, 10 Dec 2026),
 Problem Statement 3: *Kirana Store Agent*.
 
