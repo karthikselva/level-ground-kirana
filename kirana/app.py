@@ -118,10 +118,10 @@ def shelf_md():
     for r in sorted((r for r in rows if r["stock"] <= 0), key=lambda r: (-asked.get(r["sku"], 0), r["name"])):
         alt = alternatives(conn, r["sku"])
         b.append(f"| {r['name']} | unavailable | {alt[0]['name'] if alt else '-'} | {asked.get(r['sku'], 0)}× |")
-    md = f"**✅ In stock: our price vs Zepto ({len(instock)})**" + nl * 2 + nl.join(a)
-    md += nl * 2 + "_Same brand, same pack. Zepto adds ₹30 below ₹99; we charge no fees._"
-    md += nl * 2 + f"**❌ Out of stock ({len(b) - 2}) · restock priority = times asked**" + nl * 2 + nl.join(b)
-    return md
+    md_in = f"**✅ In stock: our price vs Zepto ({len(instock)})**" + nl * 2 + nl.join(a)
+    md_in += nl * 2 + "_Same brand, same pack. Zepto adds ₹30 below ₹99; we charge no fees._"
+    md_out = f"**❌ Out of stock ({len(b) - 2}) · restock priority = times asked**" + nl * 2 + nl.join(b)
+    return md_in, md_out
 
 
 ANON = "📵 Unknown caller · not in database · number withheld"
@@ -494,11 +494,10 @@ def build():
         with gr.Tab("📞 Customer call"):
             sid = gr.State(); ev = gr.State([]); turns = gr.State([])
             with gr.Row():
-                with gr.Column(scale=3):
-                    with gr.Row():
-                        lang = gr.Radio(LANGS, value="Hinglish", label="Language", scale=3)
-                        caller = gr.Dropdown(caller_choices(), value="", label="📞 Calling as (caller ID)", scale=2)
-                    chat = gr.Chatbot(height=420, label="📞 Calling Lakshmi Akka Store…")
+                with gr.Column(scale=4):
+                    lang = gr.Radio(LANGS, value="Hinglish", label="Language")
+                    caller = gr.Dropdown(caller_choices(), value="", label="📞 Calling as (caller ID)")
+                    chat = gr.Chatbot(height=460, label="📞 Calling Lakshmi Akka Store…")
                     with gr.Row():
                         txt = gr.Textbox(placeholder="Type like a customer… e.g. Didi, main Sharma ji. 2 Maggi, ek doodh…", scale=5, show_label=False)
                         send = gr.Button("Send", variant="primary", scale=1)
@@ -516,12 +515,15 @@ def build():
                                  ["दीदी, मैं शर्मा जी। दो मैगी, एक दूध, और वो वाला बिस्कुट जो पिछली बार लिया था।"],
                                  ["அக்கா, நான் லட்சுமி. ரெண்டு மேகி, ஒரு பால், அப்புறம் போன தடவை வாங்கின பிஸ்கட் குடுங்க."],
                                  ["Hi, this is Priya. Two Maggi and one milk please."], ["Amul Kool hai kya?"]], [txt], label="Demo lines")
-                with gr.Column(scale=2):
+                with gr.Column(scale=3):
+                    gr.Markdown("### 🏪 Shop shelf")
+                    _si, _so = shelf_md()
+                    shelf_in = gr.Markdown(_si, height=520)
+                    shelf_out = gr.Markdown(_so)
+                with gr.Column(scale=3):
                     gr.Markdown("### MCP tool calls (live)")
-                    trace = gr.Markdown("_No tool calls yet._", height=420)
+                    trace = gr.Markdown("_No tool calls yet._", height=520)
                     bill = gr.Markdown("_No bill yet._")
-                    with gr.Accordion("🏪 Our prices vs Zepto · stock (for reference)", open=True):
-                        shelf = gr.Markdown(shelf_md(), height=320)
             with gr.Group(visible=False) as devbox:
                 gr.Markdown("### 🛠 Developer mode: last turn")
                 with gr.Tabs():
@@ -531,14 +533,14 @@ def build():
                         log = gr.HTML(devview.event_log_html([]))
             outs = [chat, ev, turns, trace, bill, voice_out, txt, mic, flow, log]
             ins = [txt, mic, lang, mute, sid, chat, ev, turns]
-            send.click(customer_turn, ins, outs).then(shelf_md, None, shelf)
-            txt.submit(customer_turn, ins, outs).then(shelf_md, None, shelf)
+            send.click(customer_turn, ins, outs).then(shelf_md, None, [shelf_in, shelf_out])
+            txt.submit(customer_turn, ins, outs).then(shelf_md, None, [shelf_in, shelf_out])
             mic.stop_recording(customer_turn, ins, outs)
             nc_out = [sid, chat, ev, turns, trace, bill, voice_out, flow, log]
             newc.click(new_call, [lang, caller], nc_out)
-            caller.change(new_call, [lang, caller], nc_out).then(shelf_md, None, shelf)
+            caller.change(new_call, [lang, caller], nc_out).then(shelf_md, None, [shelf_in, shelf_out])
             lang.change(new_call, [lang, caller], nc_out)
-            rst.click(reset_demo, [], [rst_out]).then(new_call, [lang, caller], nc_out).then(shelf_md, None, shelf)
+            rst.click(reset_demo, [], [rst_out]).then(new_call, [lang, caller], nc_out).then(shelf_md, None, [shelf_in, shelf_out])
             demo.load(new_call, [lang], nc_out)
 
         with gr.Tab("🧑‍💼 Shopkeeper"):

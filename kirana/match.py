@@ -73,7 +73,7 @@ def match_product(query: str, products: list[dict], limit: int = 3, threshold: f
             best = max(best, s)
         best -= 25 * unmatched          # "amul kool": 'kool' matches nothing -> not Amul Taaza
         if best >= threshold:
-            scored.append((p, round(best, 1)))
+            scored.append((p, round(best, 2)))   # keep the longer-exact-alias tie-break (0.01 per char)
     scored.sort(key=lambda x: (-x[1], x[0]["stock"] <= 0))
     return scored[:limit]
 
