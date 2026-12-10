@@ -3,22 +3,15 @@
  "grounding": true,
  "results": [
   {
-   "scenario": "hinglish-main",
-   "lang": "Hinglish",
-   "ok": false,
-   "fails": [
-    "total None != 78",
-    "MAG-70 stock 11 != 9",
-    "AMU-TZ500 stock 18 != 17",
-    "BRI-GDC100 stock 14 != 13"
-   ],
+   "scenario": "product-tamil-bread-eggs",
+   "lang": "Tamil",
+   "ok": true,
+   "fails": [],
    "secs": [
-    69.3,
-    8.2
+    31.4
    ],
    "transcript": [
-    "  > Didi, main Sharma ji. 2 Maggi, ek doodh, aur woh wala biscuit jo pichli baar liya tha.\n    tools: ['find_customer', 'get_purchase_history', 'add_items']\n    reply: Namaste Sharma ji! 2 Maggi aur 1 Good Day Cashew add kar diya. Nandini milk khatam hai, Amul Taaza ₹29 chalega? Abhi tak ₹49.\n    speak: 2 मैगी और 1 गुड डे काजू जोड़ दिया। नंदिनी दूध ख़त्म है, अमूल ताज़ा 29 रुपये का चलेगा? अभी तक कुल 49 रुपये।",
-    "  > Haan Amul chalega. Khaate mein likh do.\n    tools: ['add_items', 'place_order']\n    reply: 1 Amul Taaza add kar diya. Abhi tak ₹29. Udhaar needs a known customer. Ask their name first.\n    speak: Udhaar needs a known customer. Ask their name first."
+    "  > ஒரு பிரெட், ஆறு முட்டை. யுபிஐ.\n    tools: ['register_customer', 'find_customer', 'add_items', 'place_order']\n    reply: 1 ரொட்டி, 1 முட்டை (6) போட்டாச்சு. சரி! 123 ரூபாய், யுபிஐ. நன்றி! நீங்க 5 ரூபாய் சேமிச்சீங்க: இந்த 2 பொருள் குயிக் காமர்ஸ்-ல கட்டணத்தோட 128 ரூபாய், இங்கே 123 ரூபாய். கன்வீனியன்ஸ் கட்டணம், பிளாட்ஃபார்ம் கட்டணம், மறைமுக கட்டணம் எதுவும் இல்லை. லக்ஷ்மி அக்கா ஸ்டோரைத் தேர்ந்தெடுத்ததுக்கு நன்றி! லக்ஷ்மி அக்கா சப்ஸ்கிரிப்ஷன் இருந்தா இந்த பில்லுல 6 ரூபாய் (5%) இன்னும் சேமிச்சிருக்கலாம்.\n    speak: சரி! 123 ரூபாய், யுபிஐ. நன்றி! நீங்க 5 ரூபாய் சேமிச்சீங்க: இந்த 2 பொருள் குயிக் காமர்ஸ்-ல கட்டணத்தோட 128 ரூபாய், இங்கே 123 ரூபாய். கன்வீனியன்ஸ் கட்டணம், பிளாட்ஃபார்ம் கட்டணம், மறைமுக கட்டணம் எதுவும் இல்லை. லக்ஷ்மி அக்கா ஸ்டோரைத் தேர்ந்தெடுத்ததுக்கு நன்றி! லக்ஷ்மி அக்கா சப்ஸ்கிரிப்ஷன் இருந்தா இந்த பில்லுல 6 ரூபாய் (5%) இன்னும் சேமிச்சிருக்கலாம்."
    ]
   }
  ]

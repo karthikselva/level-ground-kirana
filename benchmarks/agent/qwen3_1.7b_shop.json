@@ -1,0 +1,210 @@
+{
+ "model": "qwen3:1.7b",
+ "grounding": true,
+ "results": [
+  {
+   "scenario": "shop-reorder",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    10.7
+   ],
+   "transcript": [
+    "  > Kya kya khatam ho raha hai? Supplier ko message bana do.\n    tools: ['low_stock_report', 'reorder_suggestions', 'draft_reorder']\n    reply: Nandini Toned Milk 500ml: 0 left (reorder at 12); Top Ramen Curry Noodles 70g: 0 left (reorder at 6); Britannia Marie Gold 250g: 0 left (reorder at 6); Hide & Seek Choco Chip 120g: 0 left (reorder at 6); Sunfeast Mom's Magic 75g: 0 left (reorder at 6); Dettol Original 75g: 0 left (reorder at 6); Pepsodent Germicheck 150g: 0 left (reorder at 6); Ariel Matic 1kg: 0 left (reorder at 4); Pril Bar 200g: 0 left (reorder at 4); Bingo Mad Angles 66g: 0 left (reorder at 8); Nescafe Classic 45g: 2 left (reorder at 3); Britannia Bourbon 120g: 3 left (reorder at 6); Nandini Shubham Milk 500ml: 4 left (reorder at 8) Nandini Milk Parlour Depot (SUP04): Nandini Toned Milk 500ml x24 (stock 0), Nandini Shubham Milk 500ml x12 (stock 4), 'nandini milk' asked 1x (not stocked), 'nandini doodh' asked 1x (not stocked) | Venkateshwara Traders (SUP03): Britannia Marie Gold 250g x12 (stock 0), Dettol Original 75g x12 (stock 0), Pepsodent Germicheck 150g x12 (stock 0), Ariel Matic 1kg x8 (stock 0), Pril Bar 200g x8 (stock 0), Britannia Bourbon 120g x9 (stock 3) | Sri Lakshmi Distributors (SUP01): Nescafe Classic 45g x4 (stock 2) | Balaji Agencies (SUP02): Top Ramen Curry Noodles 70g x12 (stock 0), Hide & Seek Choco Chip 120g x12 (stock 0), Sunfeast Mom's Magic 75g x12 (stock 0), Bingo Mad Angles 66g x16 (stock 0), 'too yumm chips' asked 1x (not stocked), 'ragi hittu' asked 1x (not stocked), 'ragi flour' asked 1x (not stocked) | Amul Dairy Point HSR (SUP05): 'amul kool' asked 3x (not stocked) Draft for Venkateshwara Traders: Namaste Manjunath bhai, Lakshmi Akka Store se order: Britannia Marie Gold 250g x 12, Dettol Original 75g x 12, Pepsodent Germicheck 150g x 12, Ariel Matic 1kg x 8, Pril Bar 200g x 8, Britannia Bourbon 120g x 9. Kal tak bhej dijiye. Dhanyavaad.\n    speak: "
+   ]
+  },
+  {
+   "scenario": "shop-stock",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    2.1
+   ],
+   "transcript": [
+    "  > 24 Maggi aaye hain.\n    tools: ['update_stock']\n    reply: Maggi 2-Minute Masala Noodles 70g: stock 11 -> 35\n    speak: "
+   ]
+  },
+  {
+   "scenario": "shop-payment",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    3.5
+   ],
+   "transcript": [
+    "  > Sharma ji ne 300 diye.\n    tools: ['find_customer', 'record_payment']\n    reply: Sharma ji found. Udhaar ₹340, credit room ₹660. Usually buys: Maggi 2-Minute Masala Noodles 70g, Britannia Good Day Cashew 82.7g, Nandini Toned Milk 500ml. Lakshmi Akka member: price match + no fees. Sharma ji paid ₹300. Udhaar ₹340 -> ₹40\n    speak: "
+   ]
+  },
+  {
+   "scenario": "shop-summary",
+   "lang": "Tanglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    3.6
+   ],
+   "transcript": [
+    "  > Inniku kanakku sollunga.\n    tools: ['daily_summary']\n    reply: Today: 0 orders, ₹0 sales, ₹0 on udhaar, ₹0 collected.\n    speak: "
+   ]
+  },
+  {
+   "scenario": "shop-reorder-hindi",
+   "lang": "Hindi",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    4.2
+   ],
+   "transcript": [
+    "  > क्या क्या खत्म हो रहा है? सप्लायर को मैसेज बना दो।\n    tools: ['reorder_suggestions', 'draft_reorder']\n    reply: Nandini Milk Parlour Depot (SUP04): Nandini Toned Milk 500ml x24 (stock 0), Nandini Shubham Milk 500ml x12 (stock 4), 'nandini milk' asked 1x (not stocked), 'nandini doodh' asked 1x (not stocked) | Venkateshwara Traders (SUP03): Britannia Marie Gold 250g x12 (stock 0), Dettol Original 75g x12 (stock 0), Pepsodent Germicheck 150g x12 (stock 0), Ariel Matic 1kg x8 (stock 0), Pril Bar 200g x8 (stock 0), Britannia Bourbon 120g x9 (stock 3) | Sri Lakshmi Distributors (SUP01): Nescafe Classic 45g x4 (stock 2) | Balaji Agencies (SUP02): Top Ramen Curry Noodles 70g x12 (stock 0), Hide & Seek Choco Chip 120g x12 (stock 0), Sunfeast Mom's Magic 75g x12 (stock 0), Bingo Mad Angles 66g x16 (stock 0), 'too yumm chips' asked 1x (not stocked), 'ragi hittu' asked 1x (not stocked), 'ragi flour' asked 1x (not stocked) | Amul Dairy Point HSR (SUP05): 'amul kool' asked 3x (not stocked) Draft for Venkateshwara Traders: Namaste Manjunath bhai, Lakshmi Akka Store se order: Britannia Marie Gold 250g x 12, Dettol Original 75g x 12, Pepsodent Germicheck 150g x 12, Ariel Matic 1kg x 8, Pril Bar 200g x 8, Britannia Bourbon 120g x 9. Kal tak bhej dijiye. Dhanyavaad.\n    speak: "
+   ]
+  },
+  {
+   "scenario": "shop-stock-hindi",
+   "lang": "Hindi",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    4.4
+   ],
+   "transcript": [
+    "  > 24 मैगी आए हैं।\n    tools: ['update_stock']\n    reply: Maggi 2-Minute Masala Noodles 70g: stock 11 -> 35\n    speak: "
+   ]
+  },
+  {
+   "scenario": "shop-payment-hindi",
+   "lang": "Hindi",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    4.0
+   ],
+   "transcript": [
+    "  > शर्मा जी ने 300 दिए।\n    tools: ['find_customer', 'record_payment']\n    reply: Sharma ji found. Udhaar ₹340, credit room ₹660. Usually buys: Maggi 2-Minute Masala Noodles 70g, Britannia Good Day Cashew 82.7g, Nandini Toned Milk 500ml. Lakshmi Akka member: price match + no fees. Sharma ji paid ₹300. Udhaar ₹340 -> ₹40\n    speak: "
+   ]
+  },
+  {
+   "scenario": "shop-summary-hindi",
+   "lang": "Hindi",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    3.5
+   ],
+   "transcript": [
+    "  > आज का हिसाब बताओ।\n    tools: ['daily_summary']\n    reply: Today: 0 orders, ₹0 sales, ₹0 on udhaar, ₹0 collected.\n    speak: "
+   ]
+  },
+  {
+   "scenario": "shop-reorder-tamil",
+   "lang": "Tamil",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    4.7
+   ],
+   "transcript": [
+    "  > என்ன என்ன தீர்ந்து போச்சு? சப்ளையருக்கு மெசேஜ் அனுப்புங்க.\n    tools: ['reorder_suggestions', 'draft_reorder']\n    reply: Nandini Milk Parlour Depot (SUP04): Nandini Toned Milk 500ml x24 (stock 0), Nandini Shubham Milk 500ml x12 (stock 4), 'nandini milk' asked 1x (not stocked), 'nandini doodh' asked 1x (not stocked) | Venkateshwara Traders (SUP03): Britannia Marie Gold 250g x12 (stock 0), Dettol Original 75g x12 (stock 0), Pepsodent Germicheck 150g x12 (stock 0), Ariel Matic 1kg x8 (stock 0), Pril Bar 200g x8 (stock 0), Britannia Bourbon 120g x9 (stock 3) | Sri Lakshmi Distributors (SUP01): Nescafe Classic 45g x4 (stock 2) | Balaji Agencies (SUP02): Top Ramen Curry Noodles 70g x12 (stock 0), Hide & Seek Choco Chip 120g x12 (stock 0), Sunfeast Mom's Magic 75g x12 (stock 0), Bingo Mad Angles 66g x16 (stock 0), 'too yumm chips' asked 1x (not stocked), 'ragi hittu' asked 1x (not stocked), 'ragi flour' asked 1x (not stocked) | Amul Dairy Point HSR (SUP05): 'amul kool' asked 3x (not stocked) Draft for Venkateshwara Traders: Namaste Manjunath bhai, Lakshmi Akka Store se order: Britannia Marie Gold 250g x 12, Dettol Original 75g x 12, Pepsodent Germicheck 150g x 12, Ariel Matic 1kg x 8, Pril Bar 200g x 8, Britannia Bourbon 120g x 9. Kal tak bhej dijiye. Dhanyavaad.\n    speak: "
+   ]
+  },
+  {
+   "scenario": "shop-stock-tamil",
+   "lang": "Tamil",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    3.6
+   ],
+   "transcript": [
+    "  > 24 மேகி வந்துச்சு.\n    tools: ['search_products', 'update_stock']\n    reply: Maggi 2-Minute Masala Noodles 70g ₹15 (stock 11), Maggi Masala Noodles 4-pack 280g ₹60 (stock 6) Maggi 2-Minute Masala Noodles 70g: stock 11 -> 35\n    speak: "
+   ]
+  },
+  {
+   "scenario": "shop-payment-tamil",
+   "lang": "Tamil",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    4.7
+   ],
+   "transcript": [
+    "  > லட்சுமி அக்கா 100 கொடுத்தாங்க.\n    tools: ['find_customer', 'record_payment']\n    reply: Lakshmi akka found. Udhaar ₹150, credit room ₹650. Usually buys: Nandini Toned Milk 500ml, Britannia Good Day Butter 150g, Maggi 2-Minute Masala Noodles 70g. Lakshmi Akka member: price match + no fees. Lakshmi akka paid ₹100. Udhaar ₹150 -> ₹50\n    speak: "
+   ]
+  },
+  {
+   "scenario": "shop-summary-tamil",
+   "lang": "Tamil",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    3.5
+   ],
+   "transcript": [
+    "  > இன்னைக்கு கணக்கு சொல்லுங்க.\n    tools: ['daily_summary']\n    reply: Today: 0 orders, ₹0 sales, ₹0 on udhaar, ₹0 collected.\n    speak: "
+   ]
+  },
+  {
+   "scenario": "shop-reorder-en",
+   "lang": "English",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    7.4
+   ],
+   "transcript": [
+    "  > What's running low? Draft a message to the supplier.\n    tools: ['low_stock_report', 'draft_reorder', 'reorder_suggestions']\n    reply: Nandini Toned Milk 500ml: 0 left (reorder at 12); Top Ramen Curry Noodles 70g: 0 left (reorder at 6); Britannia Marie Gold 250g: 0 left (reorder at 6); Hide & Seek Choco Chip 120g: 0 left (reorder at 6); Sunfeast Mom's Magic 75g: 0 left (reorder at 6); Dettol Original 75g: 0 left (reorder at 6); Pepsodent Germicheck 150g: 0 left (reorder at 6); Ariel Matic 1kg: 0 left (reorder at 4); Pril Bar 200g: 0 left (reorder at 4); Bingo Mad Angles 66g: 0 left (reorder at 8); Nescafe Classic 45g: 2 left (reorder at 3); Britannia Bourbon 120g: 3 left (reorder at 6); Nandini Shubham Milk 500ml: 4 left (reorder at 8) Draft for Sri Lakshmi Distributors: Namaste Ramesh bhai, Lakshmi Akka Store se order: Nescafe Classic 45g x 4. Kal tak bhej dijiye. Dhanyavaad. Nandini Milk Parlour Depot (SUP04): Nandini Toned Milk 500ml x24 (stock 0), Nandini Shubham Milk 500ml x12 (stock 4), 'nandini milk' asked 1x (not stocked), 'nandini doodh' asked 1x (not stocked) | Venkateshwara Traders (SUP03): Britannia Marie Gold 250g x12 (stock 0), Dettol Original 75g x12 (stock 0), Pepsodent Germicheck 150g x12 (stock 0), Ariel Matic 1kg x8 (stock 0), Pril Bar 200g x8 (stock 0), Britannia Bourbon 120g x9 (stock 3) | Sri Lakshmi Distributors (SUP01): Nescafe Classic 45g x4 (stock 2) | Balaji Agencies (SUP02): Top Ramen Curry Noodles 70g x12 (stock 0), Hide & Seek Choco Chip 120g x12 (stock 0), Sunfeast Mom's Magic 75g x12 (stock 0), Bingo Mad Angles 66g x16 (stock 0), 'too yumm chips' asked 1x (not stocked), 'ragi hittu' asked 1x (not stocked), 'ragi flour' asked 1x (not stocked) | Amul Dairy Point HSR (SUP05): 'amul kool' asked 3x (not stocked)\n    speak: Nandini Toned Milk 500ml: 0 left (reorder at 12); Top Ramen Curry Noodles 70g: 0 left (reorder at 6); Britannia Marie Gold 250g: 0 left (reorder at 6); Hide & Seek Choco Chip 120g: 0 left (reorder at 6); Sunfeast Mom's Magic 75g: 0 left (reorder at 6); Dettol Original 75g: 0 left (reorder at 6); Pepsodent Germicheck 150g: 0 left (reorder at 6); Ariel Matic 1kg: 0 left (reorder at 4); Pril Bar 200g: 0 left (reorder at 4); Bingo Mad Angles 66g: 0 left (reorder at 8); Nescafe Classic 45g: 2 left (reorder at 3); Britannia Bourbon 120g: 3 left (reorder at 6); Nandini Shubham Milk 500ml: 4 left (reorder at 8) Draft for Sri Lakshmi Distributors: Namaste Ramesh bhai, Lakshmi Akka Store se order: Nescafe Classic 45g x 4. Kal tak bhej dijiye. Dhanyavaad. Nandini Milk Parlour Depot (SUP04): Nandini Toned Milk 500ml x24 (stock 0), Nandini Shubham Milk 500ml x12 (stock 4), 'nandini milk' asked 1x (not stocked), 'nandini doodh' asked 1x (not stocked) | Venkateshwara Traders (SUP03): Britannia Marie Gold 250g x12 (stock 0), Dettol Original 75g x12 (stock 0), Pepsodent Germicheck 150g x12 (stock 0), Ariel Matic 1kg x8 (stock 0), Pril Bar 200g x8 (stock 0), Britannia Bourbon 120g x9 (stock 3) | Sri Lakshmi Distributors (SUP01): Nescafe Classic 45g x4 (stock 2) | Balaji Agencies (SUP02): Top Ramen Curry Noodles 70g x12 (stock 0), Hide & Seek Choco Chip 120g x12 (stock 0), Sunfeast Mom's Magic 75g x12 (stock 0), Bingo Mad Angles 66g x16 (stock 0), 'too yumm chips' asked 1x (not stocked), 'ragi hittu' asked 1x (not stocked), 'ragi flour' asked 1x (not stocked) | Amul Dairy Point HSR (SUP05): 'amul kool' asked 3x (not stocked)"
+   ]
+  },
+  {
+   "scenario": "shop-stock-en",
+   "lang": "English",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    5.0
+   ],
+   "transcript": [
+    "  > 24 Maggi arrived.\n    tools: ['update_stock']\n    reply: Maggi 2-Minute Masala Noodles 70g: stock 11 -> 35\n    speak: Maggi 2-Minute Masala Noodles 70g: stock 11 -> 35"
+   ]
+  },
+  {
+   "scenario": "shop-payment-en",
+   "lang": "English",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    4.6
+   ],
+   "transcript": [
+    "  > Sharma ji paid 300.\n    tools: ['record_payment']\n    reply: Sharma ji paid ₹300. Udhaar ₹340 -> ₹40\n    speak: Sharma ji paid ₹300. Udhaar ₹340 -> ₹40"
+   ]
+  },
+  {
+   "scenario": "shop-summary-en",
+   "lang": "English",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    3.7
+   ],
+   "transcript": [
+    "  > Show today's sales summary.\n    tools: ['daily_summary']\n    reply: Today: 0 orders, ₹0 sales, ₹0 on udhaar, ₹0 collected.\n    speak: Today: 0 orders, ₹0 sales, ₹0 on udhaar, ₹0 collected."
+   ]
+  },
+  {
+   "scenario": "shop-payment-tanglish",
+   "lang": "Tanglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    4.7
+   ],
+   "transcript": [
+    "  > Lakshmi akka 100 kuduthaanga.\n    tools: ['search_products', 'record_payment']\n    reply: '100 kuduthaanga' is not stocked. Logged as missed demand. Lakshmi akka paid ₹100. Udhaar ₹150 -> ₹50\n    speak: "
+   ]
+  }
+ ]
+}

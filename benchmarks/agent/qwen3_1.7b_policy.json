@@ -1,0 +1,18 @@
+{
+ "model": "qwen3:1.7b",
+ "grounding": true,
+ "results": [
+  {
+   "scenario": "anon-cash",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    8.8
+   ],
+   "transcript": [
+    "  > 2 Maggi de do. Cash on delivery.\n    tools: ['register_customer', 'add_items', 'place_order']\n    reply: 2 Maggi add kar diya. Abhi tak ₹30. Naye caller ke liye sirf UPI chalta hai, cash on delivery ya udhaar nahi. UPI se pay karenge, ya apna naam bataiye?\n    speak: नए कॉलर के लिए सिर्फ़ UPI चलता है, कैश ऑन डिलीवरी या उधार नहीं। UPI से पे करेंगे, या अपना नाम बताइए?"
+   ]
+  }
+ ]
+}

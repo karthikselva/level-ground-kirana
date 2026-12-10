@@ -1,0 +1,22 @@
+{
+ "model": "qwen3:1.7b",
+ "grounding": true,
+ "results": [
+  {
+   "scenario": "judge-exact",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    18.5,
+    25.6,
+    6.9
+   ],
+   "transcript": [
+    "  > Bhaiya, 2 Maggi, ek doodh, aur woh wala biscuit jo pichli baar liya tha.\n    tools: ['find_customer', 'add_items']\n    reply: 2 Maggi aur 1 Good Day Cashew add kar diya. Nandini milk khatam hai, Amul Taaza ₹29 chalega? Abhi tak ₹49.\n    speak: 2 मैगी और 1 गुड डे काजू जोड़ दिया। नंदिनी दूध ख़त्म है, अमूल ताज़ा 29 रुपये का चलेगा? अभी तक कुल 49 रुपये।",
+    "  > Main Sharma ji.\n    tools: ['find_customer', 'get_purchase_history', 'view_order']\n    reply: Namaste Sharma ji! Lakshmi Akka premium member ka swagat hai. Udhaar ₹340 hai. Nandini milk (2026-12-06) Aapka order: 1 Good Day Cashew, 2 Maggi. Total ₹49.\n    speak: नमस्ते शर्मा जी! लक्ष्मी अक्का प्रीमियम मेंबर का स्वागत है। उधार 340 रुपये है। नंदिनी दूध (2026-12-06) आपका ऑर्डर: 1 गुड डे काजू, 2 मैगी। कुल 49 रुपये।",
+    "  > Haan Amul chalega. Khaate mein likh do.\n    tools: ['add_items', 'place_order']\n    reply: 1 Amul Taaza add kar diya. Ho gaya! ₹74 khaate mein likh diya, ab udhaar ₹414. Dhanyavaad! Lakshmi Akka member ho aap: price match aur koi delivery, handling ya platform fee nahi. Member discount 5%: ₹4 kam. Aapne ₹35 bachaye: yahi 3 cheezein quick commerce pe fee ke saath ₹109 ki padti, yahan ₹74. Koi convenience fee, platform fee ya hidden charge nahi. Lakshmi Akka Store chunne ke liye shukriya!\n    speak: हो गया! 74 रुपये खाते में लिख दिए, अब उधार 414 रुपये। धन्यवाद! आप लक्ष्मी अक्का मेंबर हैं: प्राइस मैच, और कोई डिलीवरी, हैंडलिंग या प्लैटफ़ॉर्म फ़ीस नहीं। मेंबर डिस्काउंट 5%: 4 रुपये कम। आपने 35 रुपये बचाए: यही 3 चीज़ें क्विक कॉमर्स पर फ़ीस के साथ 109 रुपये की पड़तीं, यहाँ 74 रुपये। कोई कन्वीनियंस फ़ीस, प्लैटफ़ॉर्म फ़ीस या छुपा चार्ज नहीं। लक्ष्मी अक्का स्टोर चुनने के लिए शुक्रिया!"
+   ]
+  }
+ ]
+}

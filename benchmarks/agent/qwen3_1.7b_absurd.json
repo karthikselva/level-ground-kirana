@@ -1,0 +1,42 @@
+{
+ "model": "qwen3:1.7b",
+ "grounding": true,
+ "results": [
+  {
+   "scenario": "absurd-macbook",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    58.6
+   ],
+   "transcript": [
+    "  > Didi, ek MacBook Pro de do.\n    tools: ['register_customer', 'find_customer', 'add_items']\n    reply: MacBook Pro nahi milta, note kar liya.\n    speak: MacBook Pro नहीं है, नोट कर लिया।"
+   ]
+  },
+  {
+   "scenario": "absurd-gpu",
+   "lang": "English",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    14.7
+   ],
+   "transcript": [
+    "  > Do you have an Nvidia 5090 graphics card?\n    tools: ['search_products']\n    reply: We don't have Nvidia 5090 graphics card; noted.\n    speak: We don't have Nvidia 5090 graphics card; noted."
+   ]
+  },
+  {
+   "scenario": "absurd-macbook-tamil",
+   "lang": "Tamil",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    22.1
+   ],
+   "transcript": [
+    "  > அக்கா, ஒரு மேக்புக் ப்ரோ குடுங்க.\n    tools: ['register_customer', 'search_products']\n    reply: மேக்புக் ப்ரோ இல்லை, குறிச்சுக்கிட்டேன்.\n    speak: மேக்புக் ப்ரோ இல்லை, குறிச்சுக்கிட்டேன்."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "model": "qwen3:1.7b",
+ "grounding": true,
+ "results": [
+  {
+   "scenario": "product-not-stocked",
+   "lang": "Hinglish",
+   "ok": true,
+   "fails": [],
+   "secs": [
+    13.5
+   ],
+   "transcript": [
+    "  > Ek Pepsi de do.\n    tools: ['register_customer', 'find_customer', 'add_items']\n    reply: Hum Pepsi nahi bechte; aapki request note kar li.\n    speak: हम Pepsi नहीं बेचते; आपकी माँग नोट कर ली।"
+   ]
+  }
+ ]
+}
