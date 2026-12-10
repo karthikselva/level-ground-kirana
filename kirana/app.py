@@ -114,10 +114,10 @@ def shelf_md():
     for r in sorted(instock, key=lambda r: r["name"]):
         st = f"⚠️ {r['stock']}" if r["stock"] <= 3 else f"✅ {r['stock']}"
         a.append(f"| {r['name']} | ₹{r['unit_price']:g} | ₹{qc[r['sku']]:g} | {st} |")
-    b = ["| Unavailable | Zepto | Try instead | Asked |", "|---|---|---|---:|"]
+    b = ["| Unavailable | Try instead | Asked |", "|---|---|---:|"]
     for r in sorted((r for r in rows if r["stock"] <= 0), key=lambda r: (-asked.get(r["sku"], 0), r["name"])):
         alt = alternatives(conn, r["sku"])
-        b.append(f"| {r['name']} | unavailable | {alt[0]['name'] if alt else '-'} | {asked.get(r['sku'], 0)}× |")
+        b.append(f"| {r['name']} | {alt[0]['name'] if alt else '-'} | {asked.get(r['sku'], 0)}× |")
     md_in = f"**✅ In stock: our price vs Zepto ({len(instock)})**" + nl * 2 + nl.join(a)
     md_in += nl * 2 + "_Same brand, same pack. Zepto adds ₹30 below ₹99; we charge no fees._"
     md_out = f"**❌ Out of stock ({len(b) - 2}) · restock priority = times asked**" + nl * 2 + nl.join(b)
