@@ -4,6 +4,7 @@ import asyncio, json, os, queue, sys, threading, time, uuid
 from pathlib import Path
 
 import gradio as gr
+import numpy as np
 import psutil
 import qrcode
 
@@ -151,7 +152,18 @@ def new_call(lang, caller=""):
             RUN.agent.sessions[sid]["caller_phone"] = str(r["phone"])
             greet = f"📞 Caller ID: {r['name']}{' ⭐ member' if r['subscribed'] else ''}. " + greet
     f, l = dev_views([])
-    return sid, [{"role": "assistant", "content": greet}], [], [], "_No tool calls yet._", "_No bill yet._", None, f, l
+    return sid, [{"role": "assistant", "content": greet}], [], [], "_No tool calls yet._", "_No bill yet._", "", f, l
+
+
+def voice_html(sr, audio) -> str:
+    """The spoken reply as a plain <audio autoplay> element (Gradio's Audio autoplay doesn't fire reliably on streamed updates)."""
+    import base64, io
+    import soundfile as sf
+    buf = io.BytesIO()
+    sf.write(buf, np.clip(np.asarray(audio, dtype="float32"), -1, 1), int(sr), format="WAV", subtype="PCM_16")
+    b64 = base64.b64encode(buf.getvalue()).decode()
+    return (f'<audio autoplay controls style="width:100%" src="data:audio/wav;base64,{b64}"></audio>'
+            f'<script>document.currentScript && document.currentScript.previousElementSibling.play().catch(()=>{{}})</script>')
 
 
 def customer_turn(text, audio, lang, mute, sid, chat, events, turns):
@@ -168,24 +180,24 @@ def customer_turn(text, audio, lang, mute, sid, chat, events, turns):
     text = (text or "").strip() or heard
     K = gr.update()
     if not text:
-        yield (chat, events, turns, trace_md(events), K, None, "", None, K, K)
+        yield (chat, events, turns, trace_md(events), K, "", "", None, K, K)
         return
     chat.append({"role": "user", "content": text + (" 🎤" if heard else "")})
     turns.append({"user": text, "events": turn_events, "typed": not heard})
     t0 = time.time()
     f, l = dev_views(turns)
-    yield (chat, events, turns, trace_md(events, 0), K, None, "", None, f, l)   # clears the textbox once
+    yield (chat, events, turns, trace_md(events, 0), K, "", "", None, f, l)   # clears the textbox once
     for kind, data in RUN.stream(sid, "customer", text, lang):
         if kind in ("event", "thinking"):
             if kind == "event":
                 events.append(data); turn_events.append(data)
             f, l = dev_views(turns) if kind == "event" else (K, K)
-            yield (chat, events, turns, trace_md(events, time.time() - t0), K, None, K, K, f, l)
+            yield (chat, events, turns, trace_md(events, time.time() - t0), K, K, K, K, f, l)
         elif kind == "done":
             chat.append({"role": "assistant", "content": f"{data['reply']}  \n<sub>⏱ {data['seconds']} s · {CONFIG['llm_model']}</sub>"})
             bill = data.get("bill")
             f, l = dev_views(turns)
-            yield (chat, events, turns, trace_md(events), bill_md(bill) if bill else K, None, K, K, f, l)
+            yield (chat, events, turns, trace_md(events), bill_md(bill) if bill else K, "", K, K, f, l)
             if VOICE and not mute and data.get("speak"):
                 try:
                     sr, audio_out, secs = speech.tts(data["speak"], lang)
@@ -194,11 +206,11 @@ def customer_turn(text, audio, lang, mute, sid, chat, events, turns):
                           "result": data["speak"], "ms": int(secs * 1000)}
                     events.append(ev); turn_events.append(ev)
                     f, l = dev_views(turns)
-                    yield (chat, events, turns, trace_md(events), K, (sr, audio_out), K, K, f, l)
+                    yield (chat, events, turns, trace_md(events), K, voice_html(sr, audio_out), K, K, f, l)
                 except Exception as e:
                     ev = {"type": "tool", "server": "speech", "name": "tts", "args": {}, "result": f"error {e}", "ms": 0}
                     events.append(ev); turn_events.append(ev)
-                    yield (chat, events, turns, trace_md(events), K, None, K, K, *dev_views(turns))
+                    yield (chat, events, turns, trace_md(events), K, "", K, K, *dev_views(turns))
 
 
 # ---------------- shopkeeper ----------------
@@ -518,7 +530,8 @@ def build():
                         newc = gr.Button("New call")
                         rst = gr.Button("Reset demo data")
                     rst_out = gr.Markdown()
-                    voice_out = gr.Audio(label="🔊 Lakshmi Akka says", autoplay=True, interactive=False)
+                    gr.Markdown("🔊 **Lakshmi Akka says** (plays automatically; press ▶ to replay)")
+                    voice_out = gr.HTML("")
                     gr.Examples([["Didi, main Sharma ji. 2 Maggi, ek doodh, aur woh wala biscuit jo pichli baar liya tha."],
                                  ["Haan Amul chalega. Khaate mein likh do."],
                                  ["Akka, naan Lakshmi. Rendu Maggi, oru paal, apram pona thadava vaangina biscuit kudunga."],
